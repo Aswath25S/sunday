@@ -1,0 +1,13 @@
+{
+  "name": "table-radar",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "test": "npm --prefix web test",
+    "pipeline": "PYTHONPATH=pipeline .venv/bin/python -m radar.cli",
+    "export:data": "PYTHONPATH=pipeline .venv/bin/python -m radar.cli export",
+    "test:pipeline": "PYTHONPATH=pipeline .venv/bin/python -m pytest pipeline/tests -q",
+    "preview:data": "PYTHONPATH=pipeline .venv/bin/python -m radar.cli export --preview"
+  }
+}

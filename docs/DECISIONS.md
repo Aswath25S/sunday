@@ -1,0 +1,85 @@
+# Current completion run — 3 November 2026
+
+The user supplied Foursquare and OpenAI credentials and explicitly requested completion. They were moved to ignored `.env`, and placeholders were restored in `.env.example`. Build-time API calls and static publishing are now authorized. All earlier notes below describe historical state and are superseded where they conflict with this section.
+
+- Authenticated to the free Foursquare OS Places Iceberg catalog with PyIceberg; downloaded five city-bounded extracts, converted telephone data to a boolean before persistence, and merged by source ID/spatial/name/domain rules. The direct table loads even though catalog table listing is empty.
+- Recovered actual Overture release 2026-10-21.0 from official CLI download state files. No local paths are exported.
+- Used the official Census 2023 bulk ZIP after anonymous API requests failed. No Census key or paid data service is necessary.
+- Expanded the crawl from the original small demonstration to multi-venue domains, retaining robots/rate limits and source failures. This is still not a full venue crawl and does not meet the 70% all-website-venues acceptance target. Generic directories and known quick-service chains are excluded from the shortlist.
+- Generated outreach, SQL, competitor classification, findings and all digest periods locally using verified GPT-5.4 mini/nano prices. Reservations precede calls, usage settles afterward, and cached outputs avoid repeated charges. An initial outreach prompt failed citation/length checks; it was corrected and all 60 final drafts pass. No failed draft is public.
+- Google News RSS was unavailable under robots checks. Collected announcements from accessible primary newsrooms instead; missing companies and history remain explicit unknowns. No full-year completeness or human editorial review is claimed.
+- Generated findings received an agent copyedit against actual SQL; independent reader review is pending. SQL is validated computationally, not represented as human-reviewed.
+- Vercel CLI temporary deployment was unavailable for this attempt and requires account login. Device login was initiated for the user while local checks continued. No alternate hosting platform was silently substituted.
+
+See BUILD_REPORT.md and VALIDATION.md for the final snapshot and checks.
+
+---
+
+# Historical implementation notes (superseded where noted above)
+
+# Decisions and evidence
+
+## Restored two-source scope — 3 November 2026
+
+The user subsequently requested that Foursquare be included again and the Overture-only change be reverted. **Current scope: Overture primary + Foursquare OS Places secondary**, matching the original spec. The `sources foursquare` CLI command, source policy and completion requirement are restored. No Foursquare records have been collected yet; the Method page labels this source as pending. The existing snapshot collection date and observations are preserved. See FOURSQUARE_SETUP.md for access and import instructions.
+
+## Earlier Overture-only decision — superseded on 3 November 2026
+
+The user initially approved continuing with **Overture alone for venue enumeration**. This earlier decision has been superseded by the restored two-source scope above. At that time, it superseded the original spec's Foursquare ingestion and Overture/Foursquare cross-check requirements. No Foursquare account, token, extract or direct dataset attribution is required for this build. The pipeline CLI, source-policy metadata, Method page and completion checklist reflect this decision. Overture's embedded per-source attribution requirements still apply. Restaurant website evidence, Census market counts and competitor sources remain in scope. Without a second venue directory, coverage gaps and record errors have no independent directory cross-check; classification and grouping still need human validation.
+
+## Status — 2 November 2026
+
+This is a working static application and local pipeline with a **preliminary real-data snapshot**. It is not the completed research study or deployed application described in the full spec. See `MILESTONES.md` for explicit remaining acceptance work.
+
+- The user requested this project in `/Users/aswathsuresh/Documents/Projects/sunday`; that folder is the repository root. The Next.js app is under `web/`, the Python package under `pipeline/`.
+- The attached spec is treated as the product requirements. This build stays in the requested local folder; no external publishing or messaging was requested separately. No external publishing, messaging, or paid model calls occurred.
+- UI fixtures are in `data/seed/preview.json`, explicitly `_mock: true`, and can be exported with `radar export --preview`. **The default committed snapshot is real, preliminary data.**
+
+## Data acquisition and scope
+
+- Used official `overturemaps` 1.0.2 CLI, which resolves the current release through its STAC catalog. Downloaded the five configured city bounding boxes on 2 November 2026. Place records include source versions from October 2026. The complete raw GeoJSON sequence files and per-source provenance remain in ignored local caches; no release date is invented.
+- Official documentation: https://docs.overturemaps.org/getting-data/overturemaps-py/
+- Current records expose `basic_category` and `taxonomy.primary`; the classifier prefers the latter for specificity. A regression test prevents the token `pub` matching `public_transport`.
+- Scan boxes are coarse city-core rectangles, not exact administrative polygons. NYC covers Manhattan and Brooklyn plus incidental adjacent points; Miami covers Miami / Miami Beach; Dallas covers the city core; LA includes Santa Monica, West Hollywood and Beverly Hills and incidental adjacent points; Chicago is reference-only. These are sampled scan areas, not metro totals.
+- Classification is rule-based and **has not passed the required independent 30-venue spot check**. Generic restaurant categories can retain quick-service businesses. Only a bounded set of recognised restaurant domains enters the current prospect shortlist. Open-data totals must not be read as validated full-service market counts.
+- Group display-name overrides carry a source URL. Venue counts are observed open-data records within the configured active-city boxes, not the group's total estate. Shared-domain grouping is provisional and needs human review. Multi-city groups are counted in each applicable city's yield.
+- Crawled 20 selected group domains, with a maximum of seven pages per site, per-host rate limiting, cached robots checks, fail-closed behaviour on robots errors, and a stop on HTTP 403/429. Some domains returned no usable pages. Shared-site signals are associated with all observed venues on that domain; **they are not independently verified for each location**. Sampling is neither random nor complete. The domain list and outcomes are retained in snapshot collection metadata.
+- Menu price extraction is limited to menu/food/lunch/dinner URLs; wine and drinks pages are excluded. A homepage price list or wine list must not be treated as main-course evidence.
+- Raw open-data downloads can contain source contact fields. Parsed and published records discard phone/email values; only a phone-present boolean is retained. Raw caches are ignored and never included in the site export.
+
+## Source changes that conflict with the spec
+
+- Historical access finding: Foursquare documents a **Places Portal / Iceberg catalog**, rather than the old public S3 Parquet bucket. No Foursquare data was collected. The user briefly removed this direct source, then restored it to scope on 3 November 2026. Source: https://docs.foursquare.com/data-products/docs/access-fsq-os-places
+- The free Census API redirected all attempted 2023 CBP metro requests to `missing_key.html`. Contrary to the spec's expectation of anonymous low-volume access, this environment needs a free Census key. The importer supports `CENSUS_API_KEY`; counts remain null. 2023 was the verified schema used, **not claimed as the latest available year**. Source: https://api.census.gov/data/2023/cbp/variables.html
+- No expansion candidate has a verified Census denominator yet. Expansion refuses to invent a ranking and records no activation until such counts exist.
+
+## Signals, matching and scoring
+
+- Website vendor links are evidence of a possible relationship, not proof of an installation. Unknowns remain null. Price imputation uses the configured neutral unknown value; no category-based price guess is published.
+- Group/customer matching is conservative: supplied public customer seeds cause exclusion even when their seed verification flag is false. A source assertion is not silently upgraded to independently verified evidence. Entire groups inherit a venue-level sunday signal.
+- Current group-name overrides correctly identify Hogsalt and Lettuce Entertain You so their reference observations are excluded. The full public seed list has not been independently reverified.
+- Scoring uses `scoring.yaml`. The unspecified “majority private dining bonus” in the spec is set to zero, rather than inventing a weight. Local proof is zero unless explicitly supported by same-city confirmed evidence. No weights have been tuned against the sample.
+- Case study matching uses supplied profile hints only. Public case study claims remain marked unverified in this build. Their claims are not promised outcomes.
+- Real-world detector precision/recall requires human labels. The labelling page and CSV sample exist, but no builder labels have been fabricated. Tests establish software behaviour, not field accuracy.
+
+## Competitor coverage and AI
+
+- Four competitor events were curated from primary-source announcements (Toast, Square, Lightspeed), with concise original summaries and source links in `data/seed/reviewed_events.json`. This is a source-reviewed sample, **not a 12-month backfill** and not AI-generated digests. Importance and implications are editorial judgements.
+- Ask's 25 starter queries are build-authored, executed against the same DuckDB views at export, and labelled accordingly. The interface never falsely claims they were AI-written.
+- No OpenAI calls have been made. Models and prices remain unconfigured; optional generation fails closed until official pricing and model names are verified. The local ledger reserves a conservative worst-case cost before calls, disables SDK retries, and stops at the smaller of the configured budget and $9. External project billing settings cannot be configured here, and are not claimed as a hard cap.
+
+## Static browser SQL
+
+- Next.js 16 static export; all known detail routes are generated at build time. Fonts are self-hosted. No API routes, scheduler or server runtime.
+- DuckDB-WASM 1.32.0 embeds DuckDB 1.4.3 and loads the Parquet extension separately. Official matching extensions are bundled for `wasm_eh` and `wasm_mvp`, served from the same static origin. Browser queries require no third-party extension CDN.
+- Browser database materialises only bundled Parquet views, then disables external access. The SQL guard accepts a conservative SELECT/WITH subset, blocks external table functions and mutations, and wraps results in LIMIT 500. Some valid DuckDB SQL is deliberately unsupported.
+- The first SQL run includes worker/WASM startup and static asset download. The spec's two-second target must distinguish cold startup from warm query execution.
+
+## Verification boundaries
+
+- In-app browser runtime initialization failed (`node:process` disallowed during import). Local browser QA uses the installed Playwright runner and Chromium instead.
+- The local Home Lighthouse audit scored 100 performance and 100 accessibility. Axe and Playwright checks are recorded in VALIDATION.md. No claims are made about two independent reader tests, a public Vercel deployment, a human-reviewed evaluation set, or a configured OpenAI project cap.
+
+## Optional generation commands
+
+Implemented local CLI orchestration for guarded outreach, resumable 52/12/4 digests, generated SQL validation/review, and Responses Batch classification. These paths have dry-run and unit checks but no paid live-API acceptance. The matching strict-output SDK format was checked against official OpenAI documentation: https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses . Pricing must identify the exact model configured in the environment; no alias may silently use another model’s rates. Successful drafts are checkpointed locally before moving to the next item.

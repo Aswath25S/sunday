@@ -1,0 +1,20 @@
+version: v1
+fit:
+  venues: 0.30
+  price: 0.20
+  sit_down: 0.20
+  pos: 0.30
+opportunity:
+  private_dining: 0.35
+  loyalty: 0.20
+  reservations: 0.15
+  service: 0.15
+  multi_city: 0.15
+private_dining_majority_bonus: 0
+integrated_pos: [toast, clover, lightspeed, ncr_aloha, micros]
+integrated_loyalty: [paytronix, thanx, como, leat]
+competition_multiplier: 0.75
+proof_bonus: 3
+threshold: 60
+blend: {fit: 0.6, opportunity: 0.4}
+pricing: {standard: 199, premium: 299, source_url: 'https://sundayapp.com/pricing/', verified: false}

@@ -1,0 +1,186 @@
+[
+  {
+    "id": "toast",
+    "slug": "toast",
+    "name": "Toast",
+    "category": "partner_and_rival",
+    "website": "https://pos.toasttab.com",
+    "initial": "T",
+    "markets": [
+      "US"
+    ],
+    "verified": true,
+    "status": "tracked",
+    "description": "An integration partner with overlapping restaurant payment products."
+  },
+  {
+    "id": "square",
+    "slug": "square",
+    "name": "Square",
+    "category": "pos_platform",
+    "website": "https://squareup.com",
+    "initial": "\u25a1",
+    "markets": [
+      "US",
+      "UK",
+      "France"
+    ],
+    "verified": true,
+    "status": "tracked",
+    "description": "A point-of-sale platform in the restaurant technology market."
+  },
+  {
+    "id": "lightspeed",
+    "slug": "lightspeed",
+    "name": "Lightspeed",
+    "category": "partner_and_rival",
+    "website": "https://www.lightspeedhq.com",
+    "initial": "L",
+    "markets": [
+      "US"
+    ],
+    "verified": true,
+    "status": "tracked",
+    "description": "An integration partner with overlapping restaurant payment products."
+  },
+  {
+    "id": "meandu",
+    "slug": "meandu",
+    "name": "me&u",
+    "category": "pat_specialist",
+    "website": "https://www.meandu.com",
+    "initial": "m",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "A specialist in mobile ordering and pay-at-table."
+  },
+  {
+    "id": "clover",
+    "slug": "clover",
+    "name": "Clover",
+    "category": "pos_platform",
+    "website": "https://www.clover.com",
+    "initial": "c",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "A point-of-sale platform in the restaurant technology market."
+  },
+  {
+    "id": "ncr-voyix",
+    "slug": "ncr-voyix",
+    "name": "NCR Voyix",
+    "category": "partner_and_rival",
+    "website": "https://www.ncrvoyix.com",
+    "initial": "N",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "An integration partner with overlapping restaurant payment products."
+  },
+  {
+    "id": "spoton",
+    "slug": "spoton",
+    "name": "SpotOn",
+    "category": "pos_platform",
+    "website": "https://www.spoton.com",
+    "initial": "S",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "A point-of-sale platform in the restaurant technology market."
+  },
+  {
+    "id": "shift4",
+    "slug": "shift4",
+    "name": "Shift4 / SkyTab",
+    "category": "payments",
+    "website": "https://www.skytab.com",
+    "initial": "4",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "A restaurant payments and point-of-sale provider."
+  },
+  {
+    "id": "olo",
+    "slug": "olo",
+    "name": "Olo",
+    "category": "partner_and_rival",
+    "website": "https://www.olo.com",
+    "initial": "o",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "An integration partner with overlapping restaurant payment products."
+  },
+  {
+    "id": "qodeup",
+    "slug": "qodeup",
+    "name": "Qodeup",
+    "category": "pat_specialist",
+    "website": "https://qodeup.com",
+    "initial": "Q",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "A specialist in mobile ordering and pay-at-table."
+  },
+  {
+    "id": "upngo",
+    "slug": "upngo",
+    "name": "Up n\u2019 Go",
+    "category": "pat_specialist",
+    "website": "https://www.upngo.com",
+    "initial": "u",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "A specialist in mobile ordering and pay-at-table."
+  },
+  {
+    "id": "eats365",
+    "slug": "eats365",
+    "name": "Eats365",
+    "category": "pos_platform",
+    "website": "https://www.eats365pos.com",
+    "initial": "e",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "A point-of-sale platform in the restaurant technology market."
+  },
+  {
+    "id": "qu",
+    "slug": "qu",
+    "name": "Qu",
+    "category": "pos_platform",
+    "website": "https://www.qubeyond.com",
+    "initial": "Q",
+    "markets": [
+      "US"
+    ],
+    "verified": false,
+    "status": "tracked",
+    "description": "A point-of-sale platform in the restaurant technology market."
+  }
+]

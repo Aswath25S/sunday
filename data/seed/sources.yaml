@@ -1,0 +1,6 @@
+venue_sources:
+  - overture
+  - foursquare
+independent_venue_cross_check: true
+scope_approved_on: '2026-11-03'
+scope_note: 'User restored the original two-source scope: Overture primary, Foursquare OS Places secondary. Foursquare was collected through the free Iceberg catalog on 3 November 2026 and conflated with Overture. Source matching is automated and needs spot checks.'

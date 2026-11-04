@@ -1,0 +1,11 @@
+reference:
+  - {id: chicago, name: Chicago, state: IL, cbsa_code: '16980', bbox: [-87.85, 41.64, -87.52, 42.02]}
+initial:
+  - {id: nyc, name: New York, state: NY, cbsa_code: '35620', bbox: [-74.05, 40.57, -73.83, 40.88]}
+  - {id: miami, name: Miami, state: FL, cbsa_code: '33100', bbox: [-80.32, 25.70, -80.11, 25.88]}
+  - {id: dallas, name: Dallas, state: TX, cbsa_code: '19100', bbox: [-96.98, 32.65, -96.65, 32.95]}
+  - {id: la, name: Los Angeles, state: CA, cbsa_code: '31080', bbox: [-118.55, 33.93, -118.15, 34.20]}
+expansion_candidates:
+  - {id: houston, name: Houston, state: TX, cbsa_code: '26420', bbox: [-95.65, 29.55, -95.1, 30.0]}
+  - {id: boston, name: Boston, state: MA, cbsa_code: '14460', bbox: [-71.2, 42.23, -70.92, 42.4]}
+rules: {min_qualified_groups_per_city: 25, target_total_qualified_groups: 150, max_active_cities: 8}

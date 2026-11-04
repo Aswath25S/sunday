@@ -1,0 +1,23 @@
+pos:
+  toast: ['toasttab\.com', 'toast-?tab']
+  clover: ['clover\.com/online-ordering', '\bclover\.com\b']
+  lightspeed: ['lightspeedhq\.com', 'order\.lightspeed']
+  ncr_aloha: ['ncrvoyix\.com', 'aloha ?online ?ordering', 'alohaenterprise']
+  micros: ['simphony', '\bmicros\b']
+  square: ['squareup\.com', 'square\.site']
+  spoton: ['spoton\.com']
+  upserve: ['upserve\.com']
+ordering: {olo: ['olo\.com'], chownow: ['chownow\.com']}
+reservations: {opentable: ['opentable\.com'], resy: ['resy\.com'], sevenrooms: ['sevenrooms\.com'], tock: ['exploretock\.com'], yelp_res: ['yelp\.com/reservations']}
+loyalty: {paytronix: ['paytronix'], thanx: ['thanx\.com'], como: ['como\.com'], leat: ['leat\.com']}
+pay_at_table: {meandu: ['meandu\.', 'mryum\.com'], qodeup: ['qodeup\.com'], toast_order_pay: ['toasttab\.com/[^\s"<>]*order-and-pay']}
+sunday_link: ['sundayapp\.(com|restaurant)']
+aloha_pay_at_table: ['aloha pay[- ]at[- ]table']
+text_signals:
+  private_dining: ['private dining', 'private room', 'private events?', 'buy-?outs?']
+  large_party: ['large parties', 'large groups?', 'parties of (?:8|10|12)', 'group dining', 'groups? of \d+']
+  events: ['host your event', 'event space', 'celebrations', 'rehearsal dinner']
+  brunch: ['\bbrunch\b']
+  bar_program: ['happy hour', 'cocktail menu', 'craft cocktails', 'sports bar', 'game day']
+  gift_cards: ['gift cards?']
+  locations_page: ['our locations', 'find a location', '\blocations\b']

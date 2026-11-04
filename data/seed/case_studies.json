@@ -1,0 +1,42 @@
+[
+  {
+    "id": "parched",
+    "name": "Parched Hospitality Group",
+    "city": "New York",
+    "fact": "10% top-line revenue growth",
+    "url": "https://sundayapp.com/how-parched-hospitality-group-grew-top-line-revenue-10-with-sunday/",
+    "verified": false
+  },
+  {
+    "id": "four-corners",
+    "name": "Four Corners",
+    "city": "Chicago",
+    "fact": "6 minutes saved per table",
+    "url": "https://sundayapp.com/how-90-of-four-corners-google-reviews-are-generated-by-sunday/",
+    "verified": false
+  },
+  {
+    "id": "lettuce",
+    "name": "Lettuce Entertain You",
+    "city": "Chicago",
+    "fact": "550,000 emails in 6 months",
+    "url": "https://sundayapp.com/how-lettuce-entertain-you-built-a-550000-email-database-with-sunday/",
+    "verified": false
+  },
+  {
+    "id": "dineamic",
+    "name": "DineAmic Hospitality",
+    "city": "Chicago",
+    "fact": "4,239 five-star reviews",
+    "url": "https://sundayapp.com/how-dineamic-hospitality-went-from-4-3-to-4-8-stars-on-google-with-sunday/",
+    "verified": false
+  },
+  {
+    "id": "parker",
+    "name": "Parker Hospitality",
+    "city": "Multiple cities",
+    "fact": "17,000+ five-star reviews",
+    "url": "https://sundayapp.com/how-parker-hospitality-maintains-excellence-at-scale-with-sunday/",
+    "verified": false
+  }
+]

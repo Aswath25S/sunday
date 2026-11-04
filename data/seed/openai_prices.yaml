@@ -1,0 +1,14 @@
+verified: true
+verified_on: '2026-11-03'
+source_url: https://developers.openai.com/api/docs/models/gpt-5.4-mini
+fast:
+  model: gpt-5.4-nano
+  input_per_million: 0.20
+  output_per_million: 1.25
+  source_url: https://developers.openai.com/api/docs/models/gpt-5.4-nano
+smart:
+  model: gpt-5.4-mini
+  input_per_million: 0.75
+  output_per_million: 4.50
+  source_url: https://developers.openai.com/api/docs/models/gpt-5.4-mini
+batch_discount: 0.5

@@ -1,0 +1,101 @@
+{
+  "_mock": false,
+  "as_of": "2026-11-03",
+  "rows": [
+    {
+      "id": "nyc",
+      "name": "New York",
+      "state": "NY",
+      "cbsa_code": "35620",
+      "bbox": [
+        -74.05,
+        40.57,
+        -73.83,
+        40.88
+      ],
+      "status": "active",
+      "qualified_groups": 214,
+      "groups": 742,
+      "venues_total": 64987,
+      "scanned": 2938,
+      "est_arr": 4686348,
+      "market_full_service_establishments": 19706
+    },
+    {
+      "id": "miami",
+      "name": "Miami",
+      "state": "FL",
+      "cbsa_code": "33100",
+      "bbox": [
+        -80.32,
+        25.7,
+        -80.11,
+        25.88
+      ],
+      "status": "active",
+      "qualified_groups": 90,
+      "groups": 240,
+      "venues_total": 11074,
+      "scanned": 641,
+      "est_arr": 2454000,
+      "market_full_service_establishments": 5621
+    },
+    {
+      "id": "dallas",
+      "name": "Dallas",
+      "state": "TX",
+      "cbsa_code": "19100",
+      "bbox": [
+        -96.98,
+        32.65,
+        -96.65,
+        32.95
+      ],
+      "status": "active",
+      "qualified_groups": 81,
+      "groups": 293,
+      "venues_total": 10670,
+      "scanned": 873,
+      "est_arr": 2286504,
+      "market_full_service_establishments": 5669
+    },
+    {
+      "id": "la",
+      "name": "Los Angeles",
+      "state": "CA",
+      "cbsa_code": "31080",
+      "bbox": [
+        -118.55,
+        33.93,
+        -118.15,
+        34.2
+      ],
+      "status": "active",
+      "qualified_groups": 140,
+      "groups": 539,
+      "venues_total": 31798,
+      "scanned": 2148,
+      "est_arr": 3680880,
+      "market_full_service_establishments": 11133
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "state": "IL",
+      "cbsa_code": "16980",
+      "bbox": [
+        -87.85,
+        41.64,
+        -87.52,
+        42.02
+      ],
+      "status": "reference",
+      "qualified_groups": 0,
+      "groups": 0,
+      "venues_total": 23471,
+      "scanned": 1576,
+      "est_arr": 0,
+      "market_full_service_establishments": 7371
+    }
+  ]
+}

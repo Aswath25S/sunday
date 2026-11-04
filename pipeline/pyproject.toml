@@ -1,0 +1,17 @@
+[project]
+name = "table-radar-pipeline"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["python-dotenv", "pyiceberg[pyarrow]", "duckdb", "httpx", "beautifulsoup4", "pyyaml", "rapidfuzz", "tldextract", "pypdf", "feedparser", "typer", "pydantic>=2", "openai", "overturemaps"]
+[project.scripts]
+radar = "radar.cli:app"
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+[project.optional-dependencies]
+dev = ["pytest"]
+[tool.hatch.build.targets.wheel]
+packages = ["radar"]

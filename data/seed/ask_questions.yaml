@@ -1,0 +1,202 @@
+[
+  {
+    "id": "q1",
+    "topic": "Sales",
+    "question": "Who should we call first?",
+    "sql": "SELECT name, city, venues, pos, total, est_arr FROM v_groups WHERE qualified ORDER BY total DESC LIMIT 10;",
+    "explanation": "Qualified groups ranked by fit, opportunity and detected competition.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q2",
+    "topic": "Sales",
+    "question": "Which groups have private dining and integrated loyalty?",
+    "sql": "SELECT name, city, venues, loyalty, total FROM v_groups WHERE private_dining AND loyalty IN ('paytronix','thanx','como','leat') ORDER BY total DESC LIMIT 25;",
+    "explanation": "Private dining and integrated loyalty suggest a stronger use case.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q3",
+    "topic": "Sales",
+    "question": "Which Miami groups have 4+ venues and use Toast?",
+    "sql": "SELECT name, venues, total FROM v_groups WHERE city = 'Miami' AND venues >= 4 AND pos = 'toast' ORDER BY total DESC LIMIT 25;",
+    "explanation": "Groups with scale and an integrated point of sale in Miami.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q4",
+    "topic": "Sales",
+    "question": "Which groups already show another pay-at-table product?",
+    "sql": "SELECT name, city, competitor, total FROM v_groups WHERE competitor IS NOT NULL LIMIT 25;",
+    "explanation": "Detected competition reduces the score with a multiplier.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q5",
+    "topic": "Sales",
+    "question": "What is the subscription opportunity?",
+    "sql": "SELECT city, SUM(est_arr) AS estimated_arr FROM v_groups WHERE qualified GROUP BY city ORDER BY estimated_arr DESC LIMIT 25;",
+    "explanation": "Subscription at list price; excludes payment revenue.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q6",
+    "topic": "Sales",
+    "question": "Which groups have at least 6 venues?",
+    "sql": "SELECT name, city, venues, total FROM v_groups WHERE venues >= 6 ORDER BY venues DESC LIMIT 25;",
+    "explanation": "Venues counted within the configured scan areas.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q7",
+    "topic": "Sales",
+    "question": "Which qualified groups have no detected competition?",
+    "sql": "SELECT name, city, total FROM v_groups WHERE qualified AND competitor IS NULL ORDER BY total DESC LIMIT 25;",
+    "explanation": "No detected signal is not proof that a product is absent.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q8",
+    "topic": "Sales",
+    "question": "Which groups have the strongest operational fit?",
+    "sql": "SELECT name, city, fit FROM v_groups ORDER BY fit DESC LIMIT 10;",
+    "explanation": "Fit combines scale, price, sit-down evidence and POS integration.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q9",
+    "topic": "Sales",
+    "question": "Where is the biggest operational opportunity?",
+    "sql": "SELECT name, city, opportunity FROM v_groups ORDER BY opportunity DESC LIMIT 10;",
+    "explanation": "Opportunity combines group dining, loyalty, reservations and service patterns.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q10",
+    "topic": "Sales",
+    "question": "Which groups are below the qualification threshold?",
+    "sql": "SELECT name, city, total FROM v_groups WHERE NOT qualified ORDER BY total DESC LIMIT 25;",
+    "explanation": "The configured threshold is 60 points.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q11",
+    "topic": "Cities",
+    "question": "How do the cities compare?",
+    "sql": "SELECT * FROM v_cities ORDER BY qualified_groups DESC;",
+    "explanation": "Yield is a snapshot of the areas scanned, not complete metro coverage.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q12",
+    "topic": "Cities",
+    "question": "Where are the most qualified groups?",
+    "sql": "SELECT city, COUNT(*) AS qualified_groups FROM v_groups WHERE qualified GROUP BY city ORDER BY qualified_groups DESC LIMIT 25;",
+    "explanation": "Counts only groups that meet the configured score threshold.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q13",
+    "topic": "Cities",
+    "question": "What is the average group size by city?",
+    "sql": "SELECT city, ROUND(AVG(venues), 1) AS average_venues FROM v_groups GROUP BY city LIMIT 25;",
+    "explanation": "Average observed venue count per group in each city.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q14",
+    "topic": "Cities",
+    "question": "Which city has the highest average score?",
+    "sql": "SELECT city, ROUND(AVG(total), 1) AS average_score FROM v_groups GROUP BY city ORDER BY average_score DESC LIMIT 25;",
+    "explanation": "Compare average scores within the collected snapshot.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q15",
+    "topic": "Cities",
+    "question": "What market-size data is available?",
+    "sql": "SELECT name, market_full_service_establishments FROM v_cities LIMIT 25;",
+    "explanation": "Unknown Census counts are null, not estimated.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q16",
+    "topic": "POS & signals",
+    "question": "Which POS vendors appear most?",
+    "sql": "SELECT pos, COUNT(*) AS groups FROM v_groups GROUP BY pos ORDER BY groups DESC LIMIT 25;",
+    "explanation": "Vendor detection is evidence from websites, not a confirmed installation.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q17",
+    "topic": "POS & signals",
+    "question": "Which groups show Toast?",
+    "sql": "SELECT name, city, venues, total FROM v_groups WHERE pos = 'toast' ORDER BY total DESC LIMIT 25;",
+    "explanation": "Toast is a publicly listed integration partner in the supplied context.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q18",
+    "topic": "POS & signals",
+    "question": "What loyalty vendors are detected?",
+    "sql": "SELECT loyalty, COUNT(*) AS groups FROM v_groups WHERE loyalty IS NOT NULL GROUP BY loyalty LIMIT 25;",
+    "explanation": "Counts detected loyalty vendors at group level.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q19",
+    "topic": "POS & signals",
+    "question": "Which groups have no loyalty signal?",
+    "sql": "SELECT name, city, total FROM v_groups WHERE loyalty IS NULL LIMIT 25;",
+    "explanation": "A missing website signal does not confirm the absence of a program.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q20",
+    "topic": "POS & signals",
+    "question": "Show the evidence behind the scores",
+    "sql": "SELECT * FROM v_signals_by_group LIMIT 50;",
+    "explanation": "Each real signal includes a short snippet and its evidence URL.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q21",
+    "topic": "Competitors",
+    "question": "What are the latest competitor moves?",
+    "sql": "SELECT * FROM v_competitor_events ORDER BY event_date DESC LIMIT 200;",
+    "explanation": "Only source-backed, reviewed events appear in a real snapshot.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q22",
+    "topic": "Competitors",
+    "question": "What did Toast do recently?",
+    "sql": "SELECT event_date, title, summary, url FROM v_competitor_events WHERE competitor_id = 'toast' ORDER BY event_date DESC LIMIT 25;",
+    "explanation": "Events retained for the selected competitor in this snapshot.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q23",
+    "topic": "Competitors",
+    "question": "Which moves are most important?",
+    "sql": "SELECT competitor_id, title, importance FROM v_competitor_events WHERE importance >= 4 ORDER BY importance DESC LIMIT 25;",
+    "explanation": "Importance reflects the overlap with sunday\u2019s core product.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q24",
+    "topic": "Competitors",
+    "question": "Who is a partner and a rival?",
+    "sql": "SELECT name, website FROM v_competitors WHERE category = 'partner_and_rival' LIMIT 25;",
+    "explanation": "Partner relationships can coexist with overlapping products.",
+    "chart_hint": "table"
+  },
+  {
+    "id": "q25",
+    "topic": "Entrants",
+    "question": "Which new entrants have been approved?",
+    "sql": "SELECT name, website, what_they_do FROM v_entrants WHERE status = 'approved' LIMIT 25;",
+    "explanation": "Candidates only appear after a human approval.",
+    "chart_hint": "table"
+  }
+]

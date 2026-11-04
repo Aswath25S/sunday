@@ -1,0 +1,744 @@
+{
+  "_mock": true,
+  "groups": [
+    {
+      "id": "juniper-hospitality",
+      "slug": "juniper-hospitality",
+      "name": "Juniper Hospitality",
+      "city": "New York",
+      "cities": [
+        "New York"
+      ],
+      "venues": 8,
+      "pos": "toast",
+      "price_band": "$$$",
+      "private_dining": true,
+      "loyalty": "thanx",
+      "reservations": "resy",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 28704,
+      "case_study": "parched",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "toast",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "resy",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "loyalty",
+          "value": "thanx",
+          "snippet": "Join our rewards program.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 40.73,
+      "lng": -73.99,
+      "_mock": true
+    },
+    {
+      "id": "paloma-dining-co",
+      "slug": "paloma-dining-co",
+      "name": "Paloma Dining Co.",
+      "city": "Miami",
+      "cities": [
+        "Miami"
+      ],
+      "venues": 6,
+      "pos": "ncr_aloha",
+      "price_band": "$$$",
+      "private_dining": true,
+      "loyalty": "paytronix",
+      "reservations": "opentable",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 21528,
+      "case_study": "four-corners",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "ncr_aloha",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "opentable",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "loyalty",
+          "value": "paytronix",
+          "snippet": "Join our rewards program.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 25.78,
+      "lng": -80.19,
+      "_mock": true
+    },
+    {
+      "id": "good-company-collective",
+      "slug": "good-company-collective",
+      "name": "Good Company Collective",
+      "city": "Dallas",
+      "cities": [
+        "Dallas"
+      ],
+      "venues": 11,
+      "pos": "toast",
+      "price_band": "$$",
+      "private_dining": true,
+      "loyalty": "thanx",
+      "reservations": "resy",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 39468,
+      "case_study": "lettuce",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "toast",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "resy",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "loyalty",
+          "value": "thanx",
+          "snippet": "Join our rewards program.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 32.79,
+      "lng": -96.8,
+      "_mock": true
+    },
+    {
+      "id": "westward-restaurant-group",
+      "slug": "westward-restaurant-group",
+      "name": "Westward Restaurant Group",
+      "city": "Los Angeles",
+      "cities": [
+        "Los Angeles"
+      ],
+      "venues": 5,
+      "pos": "lightspeed",
+      "price_band": "$$$",
+      "private_dining": true,
+      "loyalty": "como",
+      "reservations": "opentable",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 17940,
+      "case_study": "dineamic",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "lightspeed",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "opentable",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "loyalty",
+          "value": "como",
+          "snippet": "Join our rewards program.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 34.05,
+      "lng": -118.28,
+      "_mock": true
+    },
+    {
+      "id": "sunday-house-collective",
+      "slug": "sunday-house-collective",
+      "name": "Sunday House Collective",
+      "city": "New York",
+      "cities": [
+        "New York"
+      ],
+      "venues": 4,
+      "pos": "clover",
+      "price_band": "$$$",
+      "private_dining": true,
+      "loyalty": "leat",
+      "reservations": "resy",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 14352,
+      "case_study": "parker",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "clover",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "resy",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "loyalty",
+          "value": "leat",
+          "snippet": "Join our rewards program.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 40.73,
+      "lng": -73.99,
+      "_mock": true
+    },
+    {
+      "id": "copper-salt",
+      "slug": "copper-salt",
+      "name": "Copper & Salt",
+      "city": "Dallas",
+      "cities": [
+        "Dallas"
+      ],
+      "venues": 3,
+      "pos": "toast",
+      "price_band": "$$",
+      "private_dining": true,
+      "loyalty": null,
+      "reservations": "opentable",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 7164,
+      "case_study": "parched",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "toast",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "opentable",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 25.78,
+      "lng": -80.19,
+      "_mock": true
+    },
+    {
+      "id": "little-coast-hospitality",
+      "slug": "little-coast-hospitality",
+      "name": "Little Coast Hospitality",
+      "city": "Miami",
+      "cities": [
+        "Miami"
+      ],
+      "venues": 5,
+      "pos": "toast",
+      "price_band": "$$$",
+      "private_dining": true,
+      "loyalty": "thanx",
+      "reservations": "resy",
+      "competitor": "meandu",
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 17940,
+      "case_study": "four-corners",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "toast",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "resy",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "loyalty",
+          "value": "thanx",
+          "snippet": "Join our rewards program.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 32.79,
+      "lng": -96.8,
+      "_mock": true
+    },
+    {
+      "id": "the-common-table-co",
+      "slug": "the-common-table-co",
+      "name": "The Common Table Co.",
+      "city": "Los Angeles",
+      "cities": [
+        "Los Angeles"
+      ],
+      "venues": 3,
+      "pos": "square",
+      "price_band": "$$",
+      "private_dining": false,
+      "loyalty": null,
+      "reservations": "opentable",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 7164,
+      "case_study": "lettuce",
+      "proof_reasons": [
+        "Multi-venue format"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "square",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "opentable",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 34.05,
+      "lng": -118.28,
+      "_mock": true
+    },
+    {
+      "id": "orchard-dining-group",
+      "slug": "orchard-dining-group",
+      "name": "Orchard Dining Group",
+      "city": "New York",
+      "cities": [
+        "New York"
+      ],
+      "venues": 6,
+      "pos": "toast",
+      "price_band": "$$$",
+      "private_dining": true,
+      "loyalty": null,
+      "reservations": "resy",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 21528,
+      "case_study": "dineamic",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "toast",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "resy",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 40.73,
+      "lng": -73.99,
+      "_mock": true
+    },
+    {
+      "id": "mesa-social",
+      "slug": "mesa-social",
+      "name": "Mesa Social",
+      "city": "Dallas",
+      "cities": [
+        "Dallas"
+      ],
+      "venues": 4,
+      "pos": "ncr_aloha",
+      "price_band": "$$",
+      "private_dining": true,
+      "loyalty": "paytronix",
+      "reservations": "opentable",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 14352,
+      "case_study": "parker",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "ncr_aloha",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "opentable",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "loyalty",
+          "value": "paytronix",
+          "snippet": "Join our rewards program.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 25.78,
+      "lng": -80.19,
+      "_mock": true
+    },
+    {
+      "id": "marina-main",
+      "slug": "marina-main",
+      "name": "Marina & Main",
+      "city": "Miami",
+      "cities": [
+        "Miami"
+      ],
+      "venues": 2,
+      "pos": "clover",
+      "price_band": "$$$",
+      "private_dining": true,
+      "loyalty": null,
+      "reservations": "resy",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 4776,
+      "case_study": "parched",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "clover",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "resy",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 32.79,
+      "lng": -96.8,
+      "_mock": true
+    },
+    {
+      "id": "fieldwork-kitchens",
+      "slug": "fieldwork-kitchens",
+      "name": "Fieldwork Kitchens",
+      "city": "Los Angeles",
+      "cities": [
+        "Los Angeles"
+      ],
+      "venues": 4,
+      "pos": "lightspeed",
+      "price_band": "$$$",
+      "private_dining": true,
+      "loyalty": "thanx",
+      "reservations": "opentable",
+      "competitor": null,
+      "customer_status": "none_found",
+      "fit": 0,
+      "opportunity": 0,
+      "total": 0,
+      "qualified": false,
+      "est_arr": 14352,
+      "case_study": "four-corners",
+      "proof_reasons": [
+        "Multi-venue, full-service format",
+        "Group dining program"
+      ],
+      "method": "Illustrative grouping",
+      "signals": [
+        {
+          "type": "pos",
+          "value": "lightspeed",
+          "snippet": "Ordering vendor detected in a website link.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "reservations",
+          "value": "opentable",
+          "snippet": "Book a table online.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "private_dining",
+          "value": "yes",
+          "snippet": "A space for your next private dining event.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        },
+        {
+          "type": "loyalty",
+          "value": "thanx",
+          "snippet": "Join our rewards program.",
+          "url": null,
+          "confidence": 0.95,
+          "_mock": true
+        }
+      ],
+      "lat": 34.05,
+      "lng": -118.28,
+      "_mock": true
+    }
+  ]
+}
