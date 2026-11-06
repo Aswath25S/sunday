@@ -80,14 +80,14 @@ export default async function Page({
           <div className="eyebrow">OPERATIONAL FIT</div>
           <b>
             {g.fit ?? "—"}
-            <small style={{ fontSize: 13, color: "#888" }}> / 100</small>
+            <small style={{ fontSize: 14, color: "#888" }}> / 100</small>
           </b>
         </div>
         <div>
           <div className="eyebrow">OPPORTUNITY</div>
           <b>
             {g.opportunity ?? "—"}
-            <small style={{ fontSize: 13, color: "#888" }}> / 100</small>
+            <small style={{ fontSize: 14, color: "#888" }}> / 100</small>
           </b>
         </div>
         <div>

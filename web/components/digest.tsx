@@ -212,7 +212,7 @@ export default function Digest() {
                   </Link>
                 ))}
             </div>
-            <p style={{ marginTop: 15, fontSize: 10 }}>
+            <p style={{ marginTop: 15, fontSize: 14 }}>
               “Quiet” refers to this snapshot’s coverage, not the company’s
               activity.
             </p>

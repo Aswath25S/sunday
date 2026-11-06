@@ -8,13 +8,12 @@ import {
   Layers,
   Target,
   ChevronRight,
-  Radio,
   Check,
   Globe2,
   Code2,
   MoveUpRight,
 } from "lucide-react";
-import { data, money, label } from "@/lib/data";
+import { data, money } from "@/lib/data";
 import {
   Button,
   SectionTitle,
@@ -29,128 +28,70 @@ export default function Home() {
   const overview = data.queries.overview?.rows[0];
   return (
     <div className="home">
-      <section className="hero container">
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="pink-dot" /> RESTAURANT INTELLIGENCE, WITH RECEIPTS
-          </div>
-          <h1>
-            The right tables.
-            <br />
-            The next <span>move.</span>
-          </h1>
-          <p>
-            Who sunday should call next.
-            <br />
-            What the competition just did.
-            <br />
-            All the evidence in one place.
-          </p>
-          <div className="hero-actions">
-            <Button href="/prospects/">Explore the radar</Button>
-            <button className="text-button hero-tour" onClick={startTour}>
-              Take the 60-second tour <ArrowRight size={17} />
-            </button>
-          </div>
-          <div className="hero-footnote">
-            <span className="tiny-radar" /> Open data. Clear reasoning. No black
-            boxes.
-          </div>
-        </div>
-        <div className="hero-visual">
-          <div className="visual-topline">
-            <span>
-              <Radio size={14} /> THE OPPORTUNITY RADAR
-            </span>
-            <span className="live-chip">
-              {data._mock ? "PREVIEW" : "SNAPSHOT"}
-            </span>
-          </div>
-          <div className="radar-graphic" aria-hidden="true">
-            <div className="radar-ring ring-one" />
-            <div className="radar-ring ring-two" />
-            <div className="radar-ring ring-three" />
-            <div className="radar-ring ring-four" />
-            <div className="radar-cross horizontal" />
-            <div className="radar-cross vertical" />
-            <div className="radar-sweep" />
-            <div className="radar-center" />
-            <div className="radar-point point-one">
-              <i />
-              <span>NEW YORK</span>
+      <div className="hero-band">
+        <section className="hero container">
+          <div className="hero-copy">
+            <div className="eyebrow">
+              <span className="pink-dot" /> RESTAURANT PROSPECTS & COMPETITOR
+              UPDATES
             </div>
-            <div className="radar-point point-two">
-              <i />
-              <span>DALLAS</span>
+            <h1>
+              Find restaurant prospects.
+              <br />
+              Follow the <span>competition.</span>
+            </h1>
+            <p>
+              Table Radar helps sunday find and rank restaurant groups to
+              contact, prepare outreach, and follow competitor news. Explore the
+              public data behind each recommendation, ask questions, and bring
+              the findings together in a brief.
+            </p>
+            <div className="hero-actions">
+              <Button href="/prospects/">Explore the radar</Button>
+              <button className="text-button hero-tour" onClick={startTour}>
+                Take the 60-second tour <ArrowRight size={17} />
+              </button>
             </div>
-            <div className="radar-point point-three">
-              <i />
-              <span>MIAMI</span>
-            </div>
-            <div className="radar-point point-four">
-              <i />
-              <span>LOS ANGELES</span>
+            <div className="hero-footnote">
+              <span className="tiny-radar" /> Open data. Clear reasoning. No
+              black boxes.
             </div>
           </div>
-          <Link
-            className="radar-lead"
-            href={"/prospects/" + (qualified[0]?.slug || "") + "/"}
-          >
-            <div className="lead-icon">
-              <Target size={23} />
-            </div>
-            <div>
-              <span className="eyebrow">
-                {data._mock ? "EXAMPLE HIGH-FIT GROUP" : "HIGH-FIT GROUP"}
-              </span>
-              <strong>{qualified[0]?.name || "Awaiting verified leads"}</strong>
-              <small>
-                {qualified[0]?.venues || "—"} venues ·{" "}
-                {label(qualified[0]?.pos)} ·{" "}
-                {qualified[0]?.private_dining
-                  ? "private dining"
-                  : "website signals"}
-              </small>
-            </div>
-            <ArrowUpRight size={20} />
-          </Link>
-          <div className="visual-bottom">
-            <span>FIND THE FIT. FOLLOW THE SIGNAL.</span>
-            <span>01 — 04</span>
-          </div>
-        </div>
-      </section>
-      <section className="container stat-row" id="overview">
-        <Stat
-          value={(overview?.qualified_groups as number) ?? "—"}
-          caption="Qualified groups"
-          detail="Groups scoring at least 60, with no sunday customer signal."
-        />
-        <Stat
-          value={(overview?.cities as number) ?? "—"}
-          caption="Cities in scope"
-          detail="Distinct cities represented in the group snapshot."
-        />
-        <Stat
-          value={money(overview?.est_arr as number)}
-          caption="Est. subscription ARR"
-          detail="Qualified venues × monthly list subscription × 12. Excludes payment revenue."
-        />
-        <Stat
-          value={
-            data.events.filter(
-              (e) =>
-                e.event_date >=
-                new Date(new Date(data.as_of).getTime() - 30 * 86400000)
-                  .toISOString()
-                  .slice(0, 10),
-            ).length
-          }
-          caption="Moves in the last 30 days"
-          id="events"
-          detail="Reviewed competitor events within 30 days of this snapshot."
-        />
-      </section>
+        </section>
+      </div>
+      <div className="overview-band">
+        <section className="container stat-row" id="overview">
+          <Stat
+            value={(overview?.qualified_groups as number) ?? "—"}
+            caption="Qualified groups"
+            detail="Groups scoring at least 60, with no sunday customer signal."
+          />
+          <Stat
+            value={(overview?.cities as number) ?? "—"}
+            caption="Cities in scope"
+            detail="Distinct cities represented in the group snapshot."
+          />
+          <Stat
+            value={money(overview?.est_arr as number)}
+            caption="Est. subscription ARR"
+            detail="Qualified venues × monthly list subscription × 12. Excludes payment revenue."
+          />
+          <Stat
+            value={
+              data.events.filter(
+                (e) =>
+                  e.event_date >=
+                  new Date(new Date(data.as_of).getTime() - 30 * 86400000)
+                    .toISOString()
+                    .slice(0, 10),
+              ).length
+            }
+            caption="Moves in the last 30 days"
+            id="events"
+            detail="Reviewed competitor events within 30 days of this snapshot."
+          />
+        </section>
+      </div>
       <section className="section container how-section">
         <SectionTitle
           eyebrow="FROM A PUBLIC SIGNAL TO A SALES CONVERSATION"

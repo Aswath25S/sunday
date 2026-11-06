@@ -98,7 +98,7 @@ export default function Ask() {
             </div>
           ))}
           {!filtered.length && (
-            <p className="muted" style={{ fontSize: 11 }}>
+            <p className="muted" style={{ fontSize: 14 }}>
               No matching questions. Try “city” or “Toast”.
             </p>
           )}
