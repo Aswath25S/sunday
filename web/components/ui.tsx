@@ -3,8 +3,6 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowUpRight,
-  ArrowRight,
-  Code2,
   Copy,
   Check,
   X,
@@ -105,69 +103,13 @@ export function Empty({
     </div>
   );
 }
-export function SQL({
-  id,
-  children = "Show SQL",
-}: {
-  id: string;
-  children?: React.ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-  const q = data.queries[id];
-  return (
-    <>
-      <button className="text-button sql-link" onClick={() => setOpen(true)}>
-        <Code2 size={14} />
-        {children}
-      </button>
-      {open && (
-        <div className="modal-backdrop" onClick={() => setOpen(false)}>
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-label="Source and SQL"
-            className="modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              className="icon-button modal-close"
-              aria-label="Close SQL"
-              onClick={() => setOpen(false)}
-            >
-              <X size={20} />
-            </button>
-            <div className="eyebrow">Behind the number</div>
-            <h2>Evidence, all the way down.</h2>
-            <p className="muted">
-              {data._mock
-                ? "Illustrative fixture, not collected market data."
-                : "Pipeline snapshot."}{" "}
-              Exported {data.as_of}. This is the exact query used by the Python
-              exporter.
-            </p>
-            <pre>{q?.sql || "-- Query not available"}</pre>
-            <Link
-              className="button"
-              href={"/ask/?query=" + id}
-              onClick={() => setOpen(false)}
-            >
-              Run in your browser <ArrowRight size={16} />
-            </Link>
-          </section>
-        </div>
-      )}
-    </>
-  );
-}
 export function Stat({
   value,
   caption,
-  id = "overview",
   detail,
 }: {
   value: string | number;
   caption: string;
-  id?: string;
   detail: string;
 }) {
   return (
@@ -181,13 +123,11 @@ export function Stat({
           <span className="info-popover">
             {detail}
             <br />
-            {data._mock ? "Illustrative data. " : ""}As of {data.as_of}.<br />
-            <SQL id={id} />
+            {data._mock ? "Illustrative data. " : ""}As of {data.as_of}.
           </span>
         </span>
       </div>
       <div className="stat-value">{value}</div>
-      <SQL id={id} />
     </div>
   );
 }

@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { data, label, dateLabel } from "@/lib/data";
-import { PageHeading, SQL, Empty, Pill, SourceLink } from "@/components/ui";
-export const metadata = { title: "Method, sources & limits" };
+import { PageHeading, Empty, Pill, SourceLink } from "@/components/ui";
+export const metadata = {
+  title: "How the data and scores work",
+  description:
+    "Review data sources, restaurant grouping and scoring, collection coverage, costs, and checks still needed.",
+};
 export default function Page() {
   const sources = [
     [
@@ -46,8 +50,8 @@ export default function Page() {
     <div className="container page-body">
       <PageHeading
         eyebrow="METHOD & SOURCES"
-        title="No mystery in the model."
-        description="A one-time public-data snapshot. Small rules, visible evidence, and limits that stay in the open."
+        title="How the data and scores work"
+        description="See where the restaurant and competitor data comes from, how restaurant groups are matched and scored, and what still needs checking. Review the source links, collection coverage, costs, and known limitations."
       />
       <div className="article-layout">
         <nav className="toc" aria-label="In this page">
@@ -68,7 +72,7 @@ export default function Page() {
         </nav>
         <div className="article-body">
           <section className="article-section" id="pipeline">
-            <h2>From places to a next step.</h2>
+            <h2>How the data is collected</h2>
             <div
               className="pipeline-flow"
               aria-label="Pipeline: Find, Classify, Read, Group, Customer check, Score, Draft, Watch, Digest"
@@ -118,7 +122,7 @@ export default function Page() {
             </p> : null}
           </section>
           <section className="article-section" id="sources">
-            <h2>Know where it came from.</h2>
+            <h2>Data sources and licences</h2>
             <div className="table-scroll">
               <table className="source-table">
                 <thead>
@@ -188,7 +192,7 @@ export default function Page() {
             </p>
           </section>
           <section className="article-section" id="scoring">
-            <h2>Fit × context. With the workings.</h2>
+            <h2>How restaurant groups are scored</h2>
             <div className="score-breakdown">
               {[
                 ["Fit", data.scoring.fit],
@@ -232,10 +236,9 @@ export default function Page() {
               monthly list price × 12. It excludes payment revenue. Pricing
               supplied in the spec has not been reverified in this build.
             </p>
-            <SQL id="prospects" />
           </section>
           <section className="article-section" id="validation">
-            <h2>Accuracy must be earned.</h2>
+            <h2>Data checks and accuracy</h2>
             <div className="signal-grid">
               <Empty title="Detector evaluation pending">
                 A human-labelled sample is required. Precision and recall are
@@ -250,7 +253,7 @@ export default function Page() {
             </p>
           </section>
           <section className="article-section" id="customers">
-            <h2>Check before calling.</h2>
+            <h2>Checking for existing sunday customers</h2>
             <p>
               Customer matching checks group, venue and brand names against
               public seeds, then website links to sunday, then Aloha
@@ -279,7 +282,7 @@ export default function Page() {
             )}
           </section>
           <section className="article-section" id="cost">
-            <h2>A small budget. A static site.</h2>
+            <h2>Build cost and hosting</h2>
             <div
               className="profile-stat-grid"
               style={{ gridTemplateColumns: "1fr 1fr" }}
@@ -306,7 +309,7 @@ export default function Page() {
             </p>
           </section>
           <section className="limits" id="limits">
-            <h2>What this can’t tell you.</h2>
+            <h2>Data limitations</h2>
             <ul>
               {[
                 "Open data does not cover every restaurant.",

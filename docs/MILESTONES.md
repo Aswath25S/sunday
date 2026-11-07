@@ -14,7 +14,7 @@ The production app and local collection/generation pipeline work. Full research 
 | M7 Competitors | 13 seeds, accessible primary-source backfill, paid batch classification, careers/discovery adapters, approval flow | Blocked newsrooms/RSS limit completeness; no verified historical page changes or collected relevant roles |
 | M8 Digests | All 68 periods generated/empty as appropriate; reference checks; historical selector; custom dates; printable brief | Independent editorial review |
 | M9 Ask | 25 generated queries executed at export; browser SQL; 49 guard tests | Independent human library review |
-| M10 Explanation | SQL provenance, score dialogs, findings copyedit, sources/licences/cost/limits, browser QA | Two independent cold-reader tests |
+| M10 Explanation | Source links, score dialogs, findings copyedit, sources/licences/cost/limits, browser QA | Two independent cold-reader tests |
 | M11 Deployment | Static export and exact-secret scanner; Vercel-ready output; teardown | Vercel sign-in/public deployment; external OpenAI project cap not verified |
 
 No human labels, independent reviews, coverage claims or hosting results are invented.

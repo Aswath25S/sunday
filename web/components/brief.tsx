@@ -19,8 +19,8 @@ export default function Brief() {
     <div className="container page-body">
       <PageHeading
         eyebrow="THE LEADERSHIP BRIEF"
-        title="Your next move, on one page."
-        description={`Prospect priorities and competitor context. ${dateLabel(from)} — ${dateLabel(data.as_of)}.`}
+        title="Sales and competitor summary"
+        description={`Review the highest-ranked restaurant groups, competitor news, and suggested actions in one printable summary. Choose a news period or print the page to share it. News covers ${dateLabel(from)} to ${dateLabel(data.as_of)}.`}
       >
         <button className="button no-print" onClick={() => window.print()}>
           <Printer size={15} /> Print brief
@@ -46,7 +46,7 @@ export default function Brief() {
       </div>
       <SectionTitle
         eyebrow="SALES PRIORITIES"
-        title="The first conversations."
+        title="Restaurant groups to contact"
       />
       <div className="table-card">
         <GroupTable
@@ -57,7 +57,7 @@ export default function Brief() {
       <section style={{ padding: "35px 0" }}>
         <SectionTitle
           eyebrow="MARKET CONTEXT"
-          title="The moves to keep in mind."
+          title="Competitor news in this period"
         />
         <div className="event-feed">
           {events.length ? (
@@ -69,7 +69,7 @@ export default function Brief() {
       </section>
       <SectionTitle
         eyebrow="RECOMMENDED ACTIONS"
-        title="Three useful next steps."
+        title="Suggested next steps"
       />
       <div className="brief-actions">
         {[

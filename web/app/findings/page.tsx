@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { data, money } from "@/lib/data";
-import { PageHeading, SQL, Pill } from "@/components/ui";
-export const metadata = { title: "Findings & next steps" };
+import { PageHeading, Pill } from "@/components/ui";
+export const metadata = {
+  title: "What the data suggests",
+  description:
+    "Read observations from the collected restaurant and competitor data and review suggested next steps with supporting calculations.",
+};
 export default function Page() {
   const top = data.groups.filter((g) => g.qualified)[0];
   const toastQualified = data.groups.filter(
@@ -104,11 +108,11 @@ export default function Page() {
     <div className="container page-body">
       <PageHeading
         eyebrow="FINDINGS & NEXT STEPS"
-        title="Follow the evidence."
+        title="What the data suggests"
         description={
           data._mock
-            ? "These are working hypotheses about the method. Market findings need a collected, reviewed snapshot before they can be published."
-            : "What the snapshot suggests, and what needs to happen next."
+            ? "Explore example observations and a suggested action plan for this fictional preview. Real market findings require collected and reviewed data."
+            : "Read the main observations from the collected restaurant and competitor data, with links to the supporting data and calculations. Use the suggested next steps to decide what to investigate further."
         }
       />
       <div className="article-layout">
@@ -143,7 +147,6 @@ export default function Page() {
                     {f.link}
                     <ArrowUpRight size={13} />
                   </Link>
-                  <SQL id={f.sql} />
                 </div>
               </article>
             ))}

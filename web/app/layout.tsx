@@ -8,11 +8,11 @@ import "./globals.css";
 import { Shell } from "@/components/shell";
 export const metadata: Metadata = {
   title: {
-    default: "Table Radar — Public signals. Better conversations.",
+    default: "Table Radar — Restaurant groups and competitor news",
     template: "%s · Table Radar",
   },
   description:
-    "An independent restaurant prospect engine and competitor watch, built from public evidence for sunday.",
+    "Prioritise outreach with ranked restaurant groups, website evidence, and draft emails. Follow competitor product launches, partnerships, and market expansion.",
   robots: { index: false, follow: false },
 };
 export default function RootLayout({

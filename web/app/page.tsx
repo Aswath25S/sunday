@@ -20,7 +20,6 @@ import {
   Stat,
   GroupTable,
   Pill,
-  SQL,
 } from "@/components/ui";
 import { startTour } from "@/components/shell";
 export default function Home() {
@@ -36,18 +35,17 @@ export default function Home() {
               UPDATES
             </div>
             <h1>
-              Find restaurant prospects.
+              Find restaurant groups.
               <br />
-              Follow the <span>competition.</span>
+              Track <span>competitor news.</span>
             </h1>
             <p>
-              Table Radar helps sunday find and rank restaurant groups to
-              contact, prepare outreach, and follow competitor news. Explore the
-              public data behind each recommendation, ask questions, and bring
-              the findings together in a brief.
+              Prioritise outreach with ranked restaurant groups, website evidence,
+              and draft emails. Follow competitor product launches, partnerships,
+              and market expansion.
             </p>
             <div className="hero-actions">
-              <Button href="/prospects/">Explore the radar</Button>
+              <Button href="/prospects/">Explore restaurant groups</Button>
               <button className="text-button hero-tour" onClick={startTour}>
                 Take the 60-second tour <ArrowRight size={17} />
               </button>
@@ -87,7 +85,6 @@ export default function Home() {
               ).length
             }
             caption="Moves in the last 30 days"
-            id="events"
             detail="Reviewed competitor events within 30 days of this snapshot."
           />
         </section>
@@ -95,8 +92,8 @@ export default function Home() {
       <section className="section container how-section">
         <SectionTitle
           eyebrow="FROM A PUBLIC SIGNAL TO A SALES CONVERSATION"
-          title="A little less guesswork."
-          description="Built to answer two questions: who is a fit, and what’s changing?"
+          title="How Table Radar works"
+          description="Find restaurant groups, review their websites, and use the evidence to decide who to contact."
         />
         <div className="how-grid">
           {[
@@ -138,7 +135,7 @@ export default function Home() {
         <div className="container">
           <SectionTitle
             eyebrow="THE SHORTLIST"
-            title="Good fit. Clear reason."
+            title="Highest-ranked restaurant groups"
             description={
               data._mock
                 ? "An illustrative shortlist. Real leads arrive after source collection and review."
@@ -154,9 +151,7 @@ export default function Home() {
               <span>
                 <span className="pink-dot" /> TOP GROUPS
               </span>
-              <span>
-                Ranked by total score <SQL id="qualified" />
-              </span>
+              <span>Ranked by total score</span>
             </div>
             <GroupTable groups={qualified.slice(0, 5)} compact />
           </div>
@@ -169,7 +164,7 @@ export default function Home() {
       <section className="section container intelligence">
         <SectionTitle
           eyebrow="A WIDER FIELD OF VIEW"
-          title="Keep the market in sight."
+          title="Competitor news and data questions"
         >
           <Link className="text-button" href="/digest/">
             Open the digest <ArrowUpRight size={16} />
@@ -181,9 +176,9 @@ export default function Home() {
               COMPETITOR WATCH <span>↗</span>
             </div>
             <h3>
-              The moves behind
+              Read competitor
               <br />
-              the headlines.
+              announcements.
             </h3>
             <p>
               Product updates. Partnerships. New entrants. One source-linked
@@ -204,17 +199,17 @@ export default function Home() {
               ASK THE DATA <Code2 size={17} />
             </div>
             <h3>
-              Curious?
+              Explore the
               <br />
-              Check our work.
+              collected data.
             </h3>
             <div className="sample-query">
               <span>?</span>Who should we call first?
               <ArrowUpRight size={15} />
             </div>
             <p>
-              Pick a question. Read the SQL. Run it yourself, right in your
-              browser.
+              Choose a prepared question to see an answer from the collected
+              restaurant and competitor data.
             </p>
             <span className="teaser-link">
               Go from question to evidence <ArrowRight size={18} />

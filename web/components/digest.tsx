@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { data, dateLabel } from "@/lib/data";
-import { PageHeading, SQL, Empty, Pill } from "./ui";
+import { PageHeading, Empty, Pill } from "./ui";
 import { EventCard } from "./competitors";
 export default function Digest() {
   const [period, setPeriod] = useState("month");
@@ -66,8 +66,8 @@ export default function Digest() {
     <div className="container page-body">
       <PageHeading
         eyebrow="THE MARKET DIGEST"
-        title="Less noise. More perspective."
-        description="The competitor moves that matter, gathered into a single view. Custom ranges filter the bundled events without AI."
+        title="Read competitor news by date"
+        description="Choose a week, month, quarter, or your own date range to see the competitor announcements collected for that period. Available summaries highlight the main changes and what they could mean for sunday."
       />
       <div className="tabs" id="digest-tabs">
         {["week", "month", "quarter", "custom"].map((p) => (
@@ -119,8 +119,8 @@ export default function Digest() {
             </div>
             <h2>
               {events.length
-                ? `${events.length} moves. A clearer picture.`
-                : "A quiet window in this snapshot."}
+                ? `${events.length} collected announcements in this period`
+                : "No collected announcements in this period"}
             </h2>
             <p>
               {data._mock
@@ -176,16 +176,13 @@ export default function Digest() {
               </Empty>
             )}
           </div>
-          <div style={{ marginTop: 20 }}>
-            <SQL id="events" />
-          </div>
         </div>
         <aside className="digest-sidebar">
           <div className="eyebrow">SO WHAT FOR SUNDAY?</div>
           <h3 style={{ marginTop: 18 }}>
-            Turn watching
+            What this could
             <br />
-            into a next step.
+            mean for sunday.
           </h3>
           <p>
             Check the overlap with the guest checkout experience. Verify a move

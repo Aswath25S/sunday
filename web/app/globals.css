@@ -639,8 +639,7 @@ svg {
   border-color: #353535;
 }
 .overview-band .stat-caption,
-.overview-band .info-button,
-.overview-band .stat > .sql-link {
+.overview-band .info-button {
   color: #d4d4d4;
 }
 .stat-row {
@@ -676,14 +675,6 @@ svg {
   line-height: 1.4;
   letter-spacing: -0.04em;
 }
-.stat > .sql-link {
-  font-size: var(--text-caption);
-  color: #666;
-  gap: 5px;
-}
-.stat > .sql-link svg {
-  width: 11px;
-}
 .info-wrap {
   position: relative;
   display: inline-flex;
@@ -708,10 +699,6 @@ svg {
   z-index: 10;
   font-size: var(--text-small);
   box-shadow: 0 4px 20px #0002;
-}
-.info-popover .sql-link {
-  margin-top: 8px;
-  color: #fff;
 }
 .info-wrap:hover .info-popover,
 .info-wrap:focus-within .info-popover {
@@ -812,10 +799,6 @@ svg {
   font-size: var(--text-caption);
   color: #666;
   letter-spacing: 0;
-}
-.table-card-bar .sql-link {
-  margin-left: 12px;
-  font-size: var(--text-caption);
 }
 .table-scroll {
   position: relative;
@@ -2165,17 +2148,6 @@ select {
   margin: 15px 0 22px;
   color: #666;
 }
-.modal pre {
-  background: #111;
-  color: #fff;
-  padding: 22px;
-  border-radius: 12px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-size: var(--text-body);
-  line-height: 1.9;
-  margin: 25px 0;
-}
 .score-equation {
   display: flex;
   align-items: center;
@@ -2691,9 +2663,6 @@ select {
   .stat-value {
     font-size: 38px;
   }
-  .stat > .sql-link {
-    font-size: var(--text-caption);
-  }
   .info-popover {
     left: -130px;
     width: 200px;
@@ -2750,10 +2719,6 @@ select {
   }
   .table-card-bar > span:last-child {
     font-size: var(--text-caption);
-  }
-  .table-card-bar .sql-link {
-    font-size: 0;
-    margin-left: 0;
   }
   .prospect-table:not(.compact) {
     min-width: 0;
@@ -3201,10 +3166,6 @@ select {
   }
   .modal p {
     font-size: var(--text-body);
-  }
-  .modal pre {
-    font-size: var(--text-caption);
-    padding: 16px;
   }
   .score-equation {
     gap: 12px;

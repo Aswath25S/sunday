@@ -13,6 +13,19 @@ import {
 export function generateStaticParams() {
   return data.groups.map((g) => ({ slug: g.slug }));
 }
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const group = data.groups.find((g) => g.slug === slug);
+  if (!group) notFound();
+  return {
+    title: `${group.name} — Restaurant group profile`,
+    description: `Review the collected restaurant locations, website evidence, score, and any available email draft for ${group.name}.`,
+  };
+}
 export default async function Page({
   params,
 }: {
@@ -22,6 +35,17 @@ export default async function Page({
   const g = data.groups.find((x) => x.slug === slug);
   if (!g) notFound();
   const proof = data.cases.find((c) => c.id === g.case_study);
+  const groupingReasons: Record<string, string> = {
+    domain: "These restaurant records share a website.",
+    override:
+      "These restaurant records use a group name recorded with a source link.",
+    website_text:
+      "The website names the same parent group for these restaurants.",
+    name_pattern:
+      "These records have matching restaurant names with different location names.",
+    locations_page: "The restaurant website lists these locations together.",
+    singleton: "This entry contains one restaurant record.",
+  };
   const signalRows = [
     ["pos", "Point of sale", label(g.pos)],
     ["reservations", "Reservations", label(g.reservations)],
@@ -57,9 +81,13 @@ export default async function Page({
         </Link>
       </div>
       <PageHeading
-        eyebrow="GROUP PROFILE"
+        eyebrow="RESTAURANT GROUP PROFILE"
         title={g.name}
-        description={`${g.cities.join(" · ")}. ${data._mock ? "A fictional group for exploring the product." : "Grouped because: " + g.method + "."}`}
+        description={
+          data._mock
+            ? "Explore this fictional restaurant group to see how locations, scores, website evidence, and email drafts appear in a profile."
+            : `Review the restaurant locations and website evidence collected for ${g.name} in ${g.cities.join(", ")}. Use its score and any available email draft to decide whether to contact the group.`
+        }
       >
         <div>
           <Score group={g} />
@@ -99,12 +127,12 @@ export default async function Page({
         <nav className="toc" aria-label="In this page">
           <div className="eyebrow">IN THIS PAGE</div>
           {[
-            ["why", "Why this group"],
-            ["operations", "How they operate"],
-            ["score", "The score"],
-            ["venues", "Venues"],
-            ["proof", "A relevant win"],
-            ["outreach", "The conversation"],
+            ["why", "Reasons to consider this group"],
+            ["operations", "Operations and software"],
+            ["score", "Score calculation"],
+            ["venues", "Restaurant locations"],
+            ["proof", "Customer example"],
+            ["outreach", "Email draft and call opener"],
           ].map(([id, title]) => (
             <a href={"#" + id} key={id}>
               {title}
@@ -113,7 +141,7 @@ export default async function Page({
         </nav>
         <div className="article-body">
           <section className="article-section" id="why">
-            <h2>Why this group, why now.</h2>
+            <h2>Reasons to consider this group</h2>
             <ul className="reason-list">
               <li>
                 <span>01</span>
@@ -142,7 +170,7 @@ export default async function Page({
             </ul>
           </section>
           <section className="article-section" id="operations">
-            <h2>How they operate.</h2>
+            <h2>Restaurant operations and software</h2>
             <div className="signal-grid">
               {signalRows.map(([type, title, value]) => {
                 const s = g.signals.find((x) => x.type === type);
@@ -166,7 +194,7 @@ export default async function Page({
             </p>
           </section>
           <section className="article-section" id="score">
-            <h2>A score you can inspect.</h2>
+            <h2>How the score is calculated</h2>
             <div className="score-breakdown">
               {[
                 ["Fit", g.fit, data.scoring.fit],
@@ -201,7 +229,11 @@ export default async function Page({
             </p>
           </section>
           <section className="article-section" id="venues">
-            <h2>Venues in the scan.</h2>
+            <h2>Restaurant locations in the collected data</h2>
+            <p>
+              {groupingReasons[g.method] ||
+                "The grouping method has not been described."}
+            </p>
             {g.venue_rows?.length ? (
               <div className="detail-list">
                 {g.venue_rows.map((v) => (
@@ -219,7 +251,7 @@ export default async function Page({
             )}
           </section>
           <section className="article-section" id="proof">
-            <h2>A relevant sunday win.</h2>
+            <h2>A related sunday customer example</h2>
             {proof ? (
               <div className="proof-card">
                 <div className="eyebrow">CASE STUDY · {proof.city}</div>
@@ -246,7 +278,7 @@ export default async function Page({
             )}
           </section>
           <section className="article-section" id="outreach">
-            <h2>Start a better conversation.</h2>
+            <h2>Email draft and call opener</h2>
             {g.outreach?.guard_passed ? (
               <div className="outreach-draft">
                 <div className="outreach-top">

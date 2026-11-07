@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { PageHeading, Button } from "@/components/ui";
-export const metadata = { title: "About the project" };
+export const metadata = {
+  title: "About Table Radar",
+  description:
+    "Learn why Table Radar was built for sunday and how it uses public data to find restaurant groups and follow competitors.",
+};
 export default function Page() {
   return (
     <div className="container page-body">
       <PageHeading
         eyebrow="ABOUT TABLE RADAR"
-        title="Public signals. Better conversations."
-        description="An independent project exploring what thoughtful data work could look like for restaurant payments."
+        title="About Table Radar"
+        description="Learn why this independent demo was built for sunday. See how it helps identify restaurant groups to contact, follow competitor news, and explore public data."
       />
       <article className="about-card">
-        <h2>Built around a useful question.</h2>
+        <h2>What this project helps you do</h2>
         <p>
           Which restaurant groups look like a natural fit for sunday, and what
           is changing in the market around them?

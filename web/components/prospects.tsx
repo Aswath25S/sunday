@@ -10,7 +10,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { data, money, label } from "@/lib/data";
-import { GroupTable, PageHeading, SQL } from "./ui";
+import { GroupTable, PageHeading } from "./ui";
 const VenueMap = dynamic(() => import("./map"), {
   ssr: false,
   loading: () => <div className="map-panel map-loading">Loading map…</div>,
@@ -115,12 +115,12 @@ export default function Prospects() {
   return (
     <div className="container page-body">
       <PageHeading
-        eyebrow="THE PROSPECT ENGINE"
-        title="The next right conversation."
+        eyebrow="RESTAURANT PROSPECTS"
+        title="Restaurant groups to contact"
         description={
           data._mock
-            ? "Explore an illustrative shortlist of full-service restaurant groups. Every score is calculated; the groups and signals are fictional."
-            : "Restaurant groups ranked by operational fit and opportunity, after excluding existing sunday signals."
+            ? "Explore fictional restaurant groups to try the filters, scores, and profile pages in this preview."
+            : "Compare restaurant groups ranked by how well their needs match sunday’s payment tools. Filter by city, number of restaurants, or software provider, then open a group to review its score, sources, and any available email draft."
         }
       />
       <div className="city-grid" id="city-cards">
@@ -158,7 +158,6 @@ export default function Prospects() {
       </div>
       <div className="page-toolbar">
         <div className="eyebrow">FIND YOUR NEXT GROUP</div>
-        <SQL id="cities">City yield SQL</SQL>
       </div>
       <div className="filters">
         <div className="search-box">
@@ -260,7 +259,6 @@ export default function Prospects() {
         <button className="text-button" onClick={reset}>
           Reset filters
         </button>
-        <SQL id="prospects" />
         <div className="view-toggle">
           <button
             className={view === "list" ? "selected" : ""}

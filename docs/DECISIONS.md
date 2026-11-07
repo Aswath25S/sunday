@@ -1,3 +1,7 @@
+# Product presentation update — 7 November 2026
+
+The user identified sunday’s founders as the audience and requested removal of the repeated “Show SQL” controls. The homepage introduction now focuses on outreach and competitor developments. SQL popovers and links have been removed from the product pages, including KPI tooltips. The dedicated Ask page retains its prepared answers and query editor. This explicit user request supersedes the specification’s requirement for a “Show SQL” control beside every KPI. Source links and score explanations remain available.
+
 # Current completion run — 3 November 2026
 
 The user supplied Foursquare and OpenAI credentials and explicitly requested completion. They were moved to ignored `.env`, and placeholders were restored in `.env.example`. Build-time API calls and static publishing are now authorized. All earlier notes below describe historical state and are superseded where they conflict with this section.

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
 import { data, Event, label, dateLabel } from "@/lib/data";
-import { PageHeading, SectionTitle, Pill, SQL, SourceLink, Empty } from "./ui";
+import { PageHeading, SectionTitle, Pill, SourceLink, Empty } from "./ui";
 export function EventCard({ event }: { event: Event }) {
   const c = data.competitors.find((c) => c.id === event.competitor_id);
   return (
@@ -85,8 +85,8 @@ export default function Competitors() {
     <div className="container page-body">
       <PageHeading
         eyebrow="COMPETITOR WATCH"
-        title="A wider field of view."
-        description="Follow the restaurant payments landscape: platform moves, specialist products, and the entrants worth a closer look."
+        title="Restaurant payment companies"
+        description="Explore restaurant payment and ordering companies tracked in this project. Filter by product type or country, then open a company profile to review its products and collected news."
       />
       <div className="filters">
         <div className="search-box">
@@ -130,7 +130,6 @@ export default function Competitors() {
         <span>
           {filtered.length} companies · seed profiles require verification
         </span>
-        <SQL id="competitors" />
       </div>
       <div className="directory-grid">
         {filtered.map((c) => (
@@ -162,21 +161,19 @@ export default function Competitors() {
       <section className="section">
         <SectionTitle
           eyebrow="THE LAST 12 MONTHS"
-          title="The shape of the market."
+          title="Collected competitor announcements"
           description={
             data._mock
               ? "Illustrative events show how the timeline works. They are not reported news."
-              : "Each point is a source-reviewed event. The selected sample does not cover every month or company."
+              : "Each dot marks a collected announcement for that company and month. Click a company name to open its profile. Coverage varies by source."
           }
-        >
-          <SQL id="events" />
-        </SectionTitle>
+        />
         <Timeline />
       </section>
       <SectionTitle
         eyebrow="NEW-ENTRANT RADAR"
-        title="Who’s on the horizon?"
-        description="Only human-approved candidates appear here."
+        title="New companies to watch"
+        description="Additional restaurant payment companies appear here after a person reviews and approves them."
       />
       {data.entrants.length ? (
         <div className="directory-grid">

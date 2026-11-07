@@ -64,8 +64,8 @@ export default function Ask() {
     <div className="container page-body">
       <PageHeading
         eyebrow="ASK THE DATA"
-        title="Good questions. Open answers."
-        description="Pick a question, see the SQL behind the answer, or edit it and run your own. The data stays in your browser."
+        title="Ask questions about the data"
+        description="Choose a prepared question about restaurant groups, competitors, or data coverage to see its answer. Each answer shows how it was calculated. If you use SQL, you can edit and run the query yourself."
       />
       <div className="ask-layout">
         <aside className="question-library" id="question-library">
@@ -110,7 +110,9 @@ export default function Ask() {
             <p>{selected.explanation}</p>
           </div>
           <div className="inline-note">
-            {selected.generator === "local-openai" ? "These queries were generated locally with OpenAI, then executed against the exported views. Independent human review is pending." : "These starter queries are build-authored and validated at export."}
+            {selected.generator === "local-openai"
+              ? "These queries were generated locally with OpenAI, then executed against the exported views. Independent human review is pending."
+              : "These starter queries are build-authored and validated at export."}
           </div>
           <div className="sql-editor">
             <div className="sql-editor-top">

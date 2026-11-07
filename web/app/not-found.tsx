@@ -3,11 +3,14 @@ export default function NotFound() {
   return (
     <div className="not-found">
       <span className="eyebrow" style={{ justifyContent: "center" }}>
-        OFF THE RADAR · 404
+        PAGE NOT FOUND · 404
       </span>
-      <h1>Nothing at this table.</h1>
-      <p className="muted">This page isn’t part of the current snapshot.</p>
-      <Button href="/">Back to the radar</Button>
+      <h1>We couldn’t find this page</h1>
+      <p className="muted">
+        The link may be incorrect or the page may have moved. Return to the
+        homepage to explore restaurant groups and competitor news.
+      </p>
+      <Button href="/">Go to the homepage</Button>
     </div>
   );
 }
