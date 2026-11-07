@@ -214,10 +214,31 @@ svg {
 .site-header {
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--ink);
+  color: #fff;
   z-index: 30;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #353535;
   height: 80px;
+}
+.site-header .demo-tag {
+  color: #ccc;
+}
+.site-header .button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.site-header .button:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+.site-header .icon-button:hover {
+  background: #333;
+}
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 2px solid #fff;
 }
 .nav-inner {
   max-width: 1450px;
@@ -290,11 +311,14 @@ svg {
   display: flex;
   align-items: center;
   position: relative;
-  color: #555;
+  color: #ddd;
 }
 .nav-links a:hover,
 .nav-links a.active {
-  color: black;
+  color: #fff;
+}
+.nav-links a.active {
+  font-weight: 600;
 }
 .nav-links a.active:after {
   content: "";
@@ -2537,8 +2561,8 @@ select {
     right: 0;
     top: 65px;
     height: auto;
-    background: #fff;
-    border-bottom: 1px solid #ddd;
+    background: var(--ink);
+    border-bottom: 1px solid #353535;
     flex-direction: column;
     gap: 0;
     padding: 15px 22px;
