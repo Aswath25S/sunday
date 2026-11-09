@@ -7,7 +7,6 @@ from radar.groups.cluster import cluster
 from radar.customers.match import match
 from radar.scoring.score import score
 from radar.competitors.dedupe import dedupe,canonical
-from radar.outreach.generate import guard
 from radar.cities.expand import next_city
 from radar.config import load
 
@@ -69,10 +68,6 @@ def test_dedupe():
     events=[dict(url='https://x.com/a?utm_source=x',title='A new restaurant product',event_date='2026-10-01',competitor_id='toast'),dict(url='https://x.com/a',title='A new restaurant product',event_date='2026-10-02',competitor_id='toast')]
     assert len(dedupe(events))==1
 
-def test_outreach_guard():
-    draft=dict(email_body='Paytronix 900',case_study_id='x',why_now=[])
-    assert len(guard(draft,{'signals':[]},{'id':'x'}))==2
-
 def test_expansion():
     rules=load('cities.yaml')['rules'];result=next_city([dict(name='Miami',qualified_groups=19)],[dict(name='Houston',market_full_service_establishments=2000)],rules)
     assert result['name']=='Houston' and 'Miami' in result['added_reason']
@@ -128,14 +123,6 @@ def test_budget_rejects_nan(monkeypatch,tmp_path):
     import radar.budget as b
     monkeypatch.setattr(b,'WAREHOUSE',tmp_path)
     with pytest.raises(ValueError):b.reserve(float('nan'),'bad')
-
-def test_generation_dry_run_does_not_call_api(monkeypatch):
-    from radar.generation import outreach
-    state={'groups':[dict(id='g',name='Group',venues=4,qualified=True,customer_status='none_found',case_study='parched',cities=['New York'],signals=[])]}
-    result=outreach(state,dry_run=True)
-    assert result['items']==1 and result['dry_run'] is True
-    assert 'estimated_usd' in result['plans'][0]['estimate_per_attempt']
-    assert state['outreach']=={}
 
 def test_digest_periods_are_valid():
     from radar.generation import periods

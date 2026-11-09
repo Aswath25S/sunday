@@ -208,3 +208,28 @@ test("Back restores expanded prospects while a fresh list starts with 25", async
   await page.goto("/prospects/");
   await expect(page.locator(".prospect-row")).toHaveCount(25);
 });
+
+test("profiles show readable evidence, explain contributions and distinguish map records", async ({ page }) => {
+  await page.goto("/prospects/planta-new-york-9f5d1f/");
+  await expect(page.locator("#operations")).not.toContainText("widgets.resy.com");
+  await expect(page.locator("#operations")).not.toContainText("fonts.g");
+  await expect(page.locator("#operations")).toContainText("SevenRooms");
+  await expect(page.locator("#score")).toContainText("Contribution");
+  await expect(page.locator("#score")).toContainText("27 points");
+  await expect(page.locator("#score")).toContainText("95.2 points");
+  await expect(page.locator("#outreach, #proof")).toHaveCount(0);
+  const locations=page.locator(".location-record");
+  expect(await locations.count()).toBeGreaterThan(1);
+  const descriptions=await locations.allTextContents();
+  expect(new Set(descriptions).size).toBe(descriptions.length);
+  await expect(locations.first().getByRole("link",{name:"Map position"})).toHaveAttribute("href", /openstreetmap.org/);
+});
+
+test("About highlights identity and shortlist action stays on one line", async ({ page }) => {
+  await page.goto("/about/");
+  await expect(page.locator(".about-highlight")).toHaveText(["Aswath Suresh", "Founder’s Associate, Data & AI"]);
+  await page.goto("/");
+  const button=page.getByRole("link",{name:"All prospects",exact:true});
+  await expect(button).toHaveCSS("white-space","nowrap");
+  await expect(button).toHaveCSS("flex-shrink","0");
+});

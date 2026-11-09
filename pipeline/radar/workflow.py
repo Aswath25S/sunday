@@ -8,9 +8,9 @@ def script(name):
 
 def run(dry_run:bool=False):
     if dry_run:
-        from radar.generation import outreach,digests,ask
+        from radar.generation import digests,ask
         state=read_state();estimates={}
-        for name,fn in [('outreach',outreach),('digests',digests),('ask',ask)]:
+        for name,fn in [('digests',digests),('ask',ask)]:
             result=fn(state,dry_run=True)
             estimates[name]={'calls_planned':len(result['plans']),'max_usd':sum((p.get('estimate_per_attempt') or p.get('estimate'))['estimated_usd']*p.get('max_attempts',1) for p in result['plans'])}
         return {'sources':['Overture','Foursquare OS Places Iceberg','Census CBP 2023 bulk','robots-aware first-party sites','competitor newsrooms and free discovery feeds'], 'website_scope':'Domains with at least three observed venue records; blocked and inaccessible sources remain unknown', 'generation_estimates':estimates,'cost':'Cached responses cost zero. Collection-dependent stages produce a further dry-run before calls. Each call reserves an upper bound; local ledger stops at $9.', 'review':'Human accuracy labels, group checks, query review and reader acceptance are never fabricated.'}
@@ -18,7 +18,7 @@ def run(dry_run:bool=False):
     from radar.sources.census import collect
     from radar.web.bulk import scan_domains
     from radar.competitors.classify import classify
-    from radar.generation import outreach,digests,ask
+    from radar.generation import digests,ask
     from radar.export.snapshot import export
     state=read_state()
     for city in load('cities.yaml')['initial']+load('cities.yaml')['reference']:
@@ -39,7 +39,6 @@ def run(dry_run:bool=False):
         if result.get('status')!='completed':
             return {'status':'awaiting-classification-batch','batch_id':state['classification_batch'],'next':'Run radar all again after the batch finishes. Completed collection is cached.'}
     script('discover_entrants.py');state=read_state()
-    outreach(state,60,10,False);save(state)
     digests(state,False);save(state)
     ask(state,False);save(state)
     if not (RAW/'findings.json').exists():script('generate_findings.py')

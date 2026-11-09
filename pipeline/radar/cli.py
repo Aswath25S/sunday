@@ -174,13 +174,6 @@ def eval_score():
     typer.echo(json.dumps(result,indent=2))
 
 
-@app.command('outreach')
-def make_outreach(top:int=60,per_city:int=10,dry_run:bool=False):
-    from radar.generation import outreach
-    state=read_state();result=outreach(state,top,per_city,dry_run)
-    if not dry_run:save(state)
-    typer.echo(json.dumps(result,indent=2))
-
 @digest_app.command('build')
 def make_digests(all:bool=True,dry_run:bool=False):
     from radar.generation import digests

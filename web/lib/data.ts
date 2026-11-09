@@ -39,17 +39,10 @@ export type Group = {
     id: string;
     name: string;
     website: string;
+    city_id?: string;
     lat: number;
     lng: number;
   }[];
-  outreach?: {
-    guard_passed: boolean;
-    email_subject: string;
-    email_body: string;
-    proof_line: string;
-    call_opener: string;
-    why_now: { point: string; evidence: string[] }[];
-  };
   customer_match?: { reason: string; url?: string };
 };
 export type City = {
@@ -164,6 +157,7 @@ export const label = (s: string | null | undefined) =>
   !s
     ? "—"
     : {
+        outreach: "Draft generation (retired)",
         ncr_aloha: "NCR Aloha",
         pos_platform: "POS platform",
         partner_and_rival: "Partner & rival",

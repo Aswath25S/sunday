@@ -48,8 +48,8 @@ const steps = [
     label: "Inspect the ranking",
   },
   {
-    title: "Prepare for an outreach conversation",
-    text: "Each profile brings together restaurant locations, website evidence, and any available email draft or call opener. Use these as a starting point and verify the details before contacting the group.",
+    title: "Review the group’s own evidence",
+    text: "Each profile brings together restaurant locations, operational signals, and a step-by-step score explanation. Source links show where each signal came from, so the group’s potential can be assessed before a conversation.",
     href: "/prospects/" + (data.groups[0]?.slug || "") + "/",
     label: "Open a group",
   },

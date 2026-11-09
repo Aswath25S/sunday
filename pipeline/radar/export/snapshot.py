@@ -18,7 +18,6 @@ def public_group(group:dict)->dict:
         key=(s['type'],s['value'],s['url'])
         if key not in seen:signals.append(s);seen.add(key)
     g['signals']=signals
-    if group.get('outreach',{}).get('guard_passed'):g['outreach']=group['outreach']
     return g
 
 SCHEMAS={
@@ -38,8 +37,6 @@ def export(preview:bool=False)->dict:
     state=json.loads(statepath.read_text()) if statepath.exists() else {}
     groups=[public_group(g) for g in (preview_data['groups'] if preview else state.get('groups',[]))]
     for g in groups:
-        draft=state.get('outreach',{}).get(g['id']) if not preview else None
-        if draft and draft.get('guard_passed'):g['outreach']=draft
         g.update(score(g,g.get('local_proof',False)));g['est_arr']=g.get('venues',0)*(299 if g.get('venues',0)>=4 or g.get('loyalty') in load('scoring.yaml')['integrated_loyalty'] else 199)*12
     groups.sort(key=lambda g:g.get('total') or 0,reverse=True)
     cities=[];cfg=load('cities.yaml')
@@ -93,7 +90,7 @@ def export(preview:bool=False)->dict:
         data['queries']=queries;data['schema']=SCHEMAS;data['ask']=ask
         (temp/'snapshot.json').write_text(json.dumps(data,separators=(',',':')))
         # Listing pages need ranking fields, not every outlet, source snippet or
-        # generated email. Keep the evidence-rich snapshot on server-rendered
+        # metadata. Keep the evidence-rich snapshot on server-rendered
         # detail pages and in the downloadable data, out of the global JS chunk.
         fields={'id','slug','name','city','cities','venues','pos','price_band','private_dining','loyalty','reservations','competitor','customer_status','fit','opportunity','total','qualified','est_arr','case_study','proof_reasons','method','lat','lng','competition_mult','proof_bonus'}
         client={**data,'groups':[{**{k:v for k,v in g.items() if k in fields},'signals':[]} for g in groups]}

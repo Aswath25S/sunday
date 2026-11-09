@@ -1,5 +1,7 @@
 # Build report — 2026-11-03
 
+> Historical record of the November 3 build. Email drafts and call openers were retired on November 9 and removed from public exports and generation. Historical spend and checks below are retained as evidence; current scope is in MILESTONES.md.
+
 This is a working static application with collected data, rather than an accepted full research study.
 
 - 1,270 candidate groups; 320 qualify under the configured score.

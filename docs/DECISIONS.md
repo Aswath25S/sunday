@@ -1,3 +1,7 @@
+# Prospect simplification — 9 November 2026
+
+The user retired email drafts and call openers across the project and approved removal of the related case-study section. Draft generation commands/scripts, public draft payloads, profile sections and promotional copy are removed; historical cost/collection records remain historical evidence. Operational cards now describe structured detections rather than publishing crawler URL fragments as prose. Location rows retain distinct coordinates and show city/map position; only exact repeated records are suppressed in the display, without silently changing scoring counts. Feature factors, weights and point contributions explain the stored score without changing its inputs or formula. These explicit requests supersede SPEC.md’s outreach and profile case-study presentation requirements.
+
 # Second presentation update — 9 November 2026
 
 The user requested About after Method, no Previous on the first tour step, rounded restored focus, aligned KPI values, descriptive process/shortlist copy, a prospect-ranking explanation, and progressive prospect rendering. The initial batch is 25, Load 25 more reveals further rows, and Load all becomes available after the first expansion. Counts and filtering still use the full dataset. Expanded batches are represented in the URL, and browser Back restores the batch and reading position. The user explicitly chose to describe prepared questions and custom SQL on Ask rather than add arbitrary-English translation. Source data, scoring and pending independent reviews remain unchanged.

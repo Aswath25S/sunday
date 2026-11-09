@@ -1,73 +1,48 @@
-# UI review — 9 November 2026, latest follow-up
+# UI review — 9 November 2026, prospect simplification
 
-The requested copy, navigation, tour and progressive-list changes are coherent. · 0 confirmed high · 0 confirmed medium · 3 low
+No confirmed high or medium UI defects in the checked scope. Three prior low-priority refinements remain.
 
-This is an agent UI review, not an independent research, editorial or cold-reader acceptance review. Source records, ranking weights and research acceptance status did not change. This review run created no commits or pushes; remaining working-tree changes are left for the user's evaluation.
+This is an implementing-agent review of the current changes, not independent research, editorial acceptance, or a cold-reader test. The reviewer subagent provided an initial source/data-integrity assessment but became unavailable before its final screenshot pass; the implementing assistant completed the representative visual checks described below. No commits or pushes were created.
 
 ## Evidence and scope
 
-- Inspected all **145 screenshots** from the latest full 13-route production audit at 375px/1440px, and all **31 screenshots** from the final Home/Prospects audit at those widths. Read the shared components, current rules and theme contract.
-- Inspected actual interaction captures: `web/test-results/latest-tour-first-step.png`, `latest-tour-restored-focus.png`, `latest-kpi-alignment.png` and `latest-list-actions.png`. These establish real open/focus/alignment/list states, rather than assuming the automatic audit opened every interaction.
-- Independently measured header fit at 1440,1280,1150,1000,951,950,900,851,850,750,700,651 and375px. The final header fits, with collapsed navigation through 950px and a fully padded desktop layout from 951px. Checked the expanded mobile menu and About link.
-- Independently exercised list navigation: load 50, open row 45, browser Back. After the fix, 50 rows and the prior scroll position return (`4824px` before and after in the checked desktop case). Source and the builder's tests cover a fresh direct list visit starting at 25 and filter changes resetting the batch.
-- The builder reports **17 focused browser checks passed** and the final production build passed. The final `polish-report/final-browser-check.json` records 26 successful route/viewport checks, zero overflow and no page errors. Its 160 cancelled `HEAD fetch net::ERR_ABORTED` events are recorded separately.
-- Raw automatic flags remain visible: the full report has **26 high, 8 medium, 58 low**; `polish-report/latest/audit.md` has **4 high, 5 medium, 9 low**. These are measurement leads, not counts of confirmed outstanding defects. Both reports have no page-overflow findings. The full screenshot run predates the last header/state refinements; targeted captures, independent checks and final browser evidence cover those changes.
+- Production build passed, generating all configured static profile routes.
+- 52 Vitest checks, 129 pipeline checks, and 19 focused browser tests passed. New checks cover structured evidence descriptions, exact-identity deduplication, factor contributions, highlighted About text, retired export fields and removal of the profile sections.
+- The automated audit covered 13 routes at 375px and 1440px. Its raw result was **26 high, 7 medium, 57 low**; these are measurement flags, not confirmed outstanding UI defects. Their interpretation appears below.
+- Final production checks recorded 26 successful route/viewport visits, no page errors and no horizontal page overflow. The 160 failed-request events were cancelled `HEAD fetch net::ERR_ABORTED` checks, rather than failed page or asset delivery.
+- Visually inspected the representative mobile captures `profile-operations-mobile.png`, `profile-score-mobile.png`, `profile-score-final-mobile.png`, `profile-locations-mobile.png`, `about-highlight-mobile.png` and `shortlist-heading-mobile.png` in `polish-report/`. This is not a claim that every screenshot from the full automated audit received an independent visual review.
+- The static export secret/runtime scanner passed. Draft payloads are absent from both public JSON and production-export JSON.
 
-## Resolved by shared component
+## Changes confirmed
 
-### Header and tour
+- **About:** name and role have semantic emphasis and the approved dark-pink accent. Both remain readable on phones.
+- **Prospect introduction:** “Identify groups worth a sales conversation” replaces the ambiguous research-stage heading.
+- **Feature retirement:** email drafts/call openers were removed from profiles, navigation, current promotional copy, public exports, types, CLI, generation workflow and generation script. Related guards/tests were retired; export tests now verify that both approved and unapproved legacy drafts are excluded. Historical budget/build records remain labelled as history.
+- **Operations evidence:** cards describe structured detections with correctly presented vendor names and retained source links. Raw widget URLs/navigation fragments are not rendered as prose or represented as edited quotations. Detector accuracy is still unverified.
+- **Scoring:** each recorded feature shows its factor, weight and point contribution. The final explanation blends fit and opportunity, applies the recorded multiplier and bonus, and distinguishes unknown/default values from facts. PLANTA’s stored example remains 87 × 60% + 100 × 40% = 92.2; 92.2 × 1 + 3 = 95.2. No weights or totals were changed.
+- **Locations:** city, record identifier and coordinates distinguish same-name map records, with direct map-position links. Exact repeated identities can be suppressed without merging different coordinates merely because names match. The displayed caveat distinguishes map records from independently verified restaurants; scoring counts are unchanged.
+- **Case study:** the optional customer-example section and its table-of-contents entry were removed with the user’s approval. Existing scoring reference inputs remain intact.
+- **Section actions:** shared heading actions no longer shrink/wrap their label unexpectedly. The “All prospects” label and icon fit together on mobile.
+- **Reusable learning:** P-5, R-26, R-07 and B-03 were sharpened in polish-agent and the project copy. Brand styling and feature-retirement decisions were recorded as project decisions, not universal rules.
 
-- About follows Method in desktop navigation and the mobile menu. Adding the seventh link exposed overflow between the original breakpoints: 20px at 700px, 69px at 651px, then 48px immediately above 850px. The header now collapses through 950px and hides its secondary actions in that range. Rechecks on both sides of the final breakpoint pass without shrinking the text. Rules: B-02,B-24.
-- The first tour step omits Previous; later steps retain it. The actual first-step capture shows only Next. Escape restores focus to the tour trigger with a rounded white ring that follows its pill shape. Rules: R-23,B-16.
-- The earlier shared fixed-dialog bounds remain intact; this pass does not reintroduce the offscreen mobile dialog issue.
+## Audit flags reviewed
 
-### Shared Stat and explanatory copy
+- Network high flags: the final browser log distinguishes cancelled HEAD requests from successful route responses; no document overflow or page errors were found.
+- Button-style count: combines action pills, question cards, selectors, city cards and the skip link. Different semantic patterns do not require identical styling.
+- Glyph `»`: appears in a source-derived group name, not as a presentation icon. Renaming source entities requires separate data review.
+- Table-header alignment: the first prospect column is numeric rank; the first Ask column can be text. Their different alignment is intentional.
+- Mobile numeric alignment: prospect rows become labelled cards, so their values follow the card’s left alignment. Desktop numeric columns remain right-aligned.
+- Checkbox target size: the measured 18px input sits within a larger clickable label; the square alone is not the effective hit target.
+- Typography/radius/spacing caps remain partly stricter than the documented theme; counts alone do not establish a defect.
 
-- All four homepage metric values share a baseline even when the competitor caption wraps. The actual alignment capture confirms the shared flex layout. Rule:B-03.
-- “How Table Radar works” and the shortlist describe the output and evidence in plain language. The homepage and Ask page accurately describe prepared questions plus custom SQL over the collected snapshot; they do not promise arbitrary English input, live AI or external data access. Rule:P-5.
+## Remaining low-priority refinements
 
-### Prospects primer, links and progressive list
+1. Consolidate the remaining card, spacing and heading token roles without shrinking approved type.
+2. Correct remaining pre-existing heading-level skips outside the changed profile sections while preserving appearance.
+3. Replace remaining native schema/unscored disclosures with shared reduced-motion-aware collapse behavior.
 
-- The three-step explanation precedes city cards/results, identifies source grouping, customer exclusions, scoring and what a research priority means, and links to deeper methodology. Its mobile columns stack readably. Rule:R-26.
-- List rendering begins with 25 rows, reveals 25 more, then offers the full-list action. A visible status says how many groups are shown out of the full filtered total. Counts and the map use the full filtered dataset; ordering and row links are preserved. Actual list-action capture shows 50 of 1,270 with both actions. Rule:R-25.
-- The first implementation lost expanded rows on browser Back. The visible limit is now represented by `shown` in the URL, and the list entry retains scroll position. The independently reproduced 50→profile→Back case restores 50 and the same reading position. Changing filters still resets 25; a fresh direct visit without saved state starts 25. Rule:R-13.
-- Both internal Method links now use Next Link, preserving router navigation and fallback fades when native view transitions are unavailable. Rule:R-04.
+## Data questions still separate from UI polish
 
-## Remaining fix list (by component)
-
-### Global token roles
-
-- [low] Existing card, type and spacing values still contain several raw values; the contract records unresolved spacing, large-radius and secondary elevation roles. Rules: P-3,B-01,B-05,B-09. Future refinement: standardize repeated patterns after choosing and documenting the remaining roles. Do not shrink the user's approved readable typography to satisfy a template count.
-
-### Semantic headings
-
-- [low] The audit still detects skipped heading levels on some directory/profile/article card patterns. Rule:B-06. Future refinement: choose semantic levels in shared cards/sections while retaining current visual sizing.
-
-### Native disclosures
-
-- [low] Ask schema and Prospects unscored details retain native disclosure motion. Rules: R-01,R-02. Future refinement: use a shared accessible Collapse for both open and closed motion. These disclosures remain usable and are not a broken layout.
-
-## Audit findings dismissed or resolved
-
-- **Network error groups:** All high flags in the retained production audits are request-failure groups. Independent browser evidence classifies the remaining failures as cancelled HEAD fetches; routes return successfully and there are no page errors. Do not present the raw audit as error-free, or confuse these cancellations with failed page delivery.
-- **Header overflow:** The default 375px/1440px audit did not catch the intermediate-width header defect. Independent resize checks found it, the shared header was fixed, and the final breakpoint checks pass.
-- **Button variants:** The cap combines pills, Select triggers, information controls, full cards and the skip link. These are different patterns, rather than eleven variants of one ordinary button.
-- **Glyph in a group name:** The remaining `»` in “Nobu Global » Nobu Restaurants” is source-derived text, not a presentation icon. It belongs to data review, not icon replacement.
-- **Mobile numeric alignment:** The remaining Home/Prospects flags concern labelled mobile cards. Their values intentionally align with their labels; desktop numeric columns align right.
-- **Checkbox targets:** The 18×18px visual squares sit inside associated clickable labels with at least the 43px control height. Measuring the square alone understates the effective target.
-- **Brief row hover:** The full report's one sampled Novecento link has the same shared row/cell/arrow feedback as the other rows. Its screenshot shows the row highlighted and focused; a computed-style comparison while feedback is already active is not evidence that the row lacks a state.
-- **First-header comparison:** A rank-first numeric table and a name-first text table intentionally differ in first-cell alignment. This does not establish inconsistent table semantics.
-- **Scale/count flags:** The contract records intentionally large typography and unresolved spacing/radius roles. Counts beyond template defaults are retained as low consolidation work, not a reason to shrink approved readable text. Monospace SQL and content-driven row heights remain appropriate.
-
-## Reusable rules updated
-
-The central polish-agent rules and local managed copy now include **P-5** for descriptive, truthful capability copy, **R-25** for bounded progressive lists, and **R-26** for a ranking explanation before results. Existing **B-03** now explicitly covers metric baselines, **B-16** covers shape-matched restored focus, **B-24** requires intermediate-width navigation checks, and **R-23** omits Previous on the first step. These reflect direct user feedback and the confirmed layout issue; they are not claims inferred from unperformed user research. The earlier R-24 filter-group rule and existing full-row/route rules remain applicable.
-
-## Product questions (for the user; do not fix)
-
-- Should suspicious source-derived group names such as “OLX168 » Akses Login Anti Blok”, “null”, and “Blue Sushi Sake Grill Privacy Policy Flagship Restaurant Group” be queued for data review before the founders see the shortlist? Preserve the published records during this UI pass; this requires a research/data decision.
-- Should the profile evidence excerpts be cleaned and independently checked in a separate data pass? Some reservation snippets contain concatenated widget/font URLs or navigation fragments, so their source-backed status does not by itself establish useful sales evidence.
-
-## Candidate new rules
-
-No additional rule is needed for this pass. The new preferences and confirmed defects are covered by the rule updates above.
+- Some source-derived group names and memberships remain suspicious and require independent grouping review before sales use.
+- Structured signal descriptions improve readability but do not validate detector accuracy or source relevance.
+- Distinct map coordinates do not prove distinct operating restaurants; grouping and physical-location accuracy remain unverified.

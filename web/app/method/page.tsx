@@ -108,7 +108,7 @@ export default function Page() {
               </h3>
               <p>
                 Overture and Foursquare venue extracts, Census counts and a multi-venue
-                domain scan have been collected. Outreach and SQL were generated locally.
+                domain scan have been collected. SQL questions and competitor summaries were prepared locally.
                 Classification and grouping still need human review. Shared-domain
                 signals are group-level evidence; they are not confirmed at every
                 location. Competitor collection covers accessible primary sources

@@ -121,3 +121,7 @@ About is directly after Method in the navigation. The first tour step omits Prev
 With seven navigation links, the header uses its collapsed menu through 950px to preserve padding above the previous 850px breakpoint. The action buttons are hidden in that collapsed range.
 
 Expanded prospect batches use a bounded `shown` URL parameter. Browser Back restores the visible batch and saved reading position; fresh unexpanded visits and filter changes start with 25 rows.
+
+## Prospect simplification — 9 November 2026
+
+About highlights the applicant’s name and role with semantic strong text and the existing accent. Email drafts/call openers and the optional case-study profile section are retired by explicit request. Operation cards use readable structured-signal summaries with source links rather than crawler fragments. Score explanations show stored factors, weights, contributions and final arithmetic; defaults/uncertainty remain explicit. Same-name map records retain city/coordinate identifiers; exact duplicates may be hidden without changing scoring counts. Shared section-heading actions retain their label width and icon alignment.

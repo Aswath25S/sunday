@@ -23,7 +23,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 - **B-01** Spacing (margin, padding, gap) uses only the contract's spacing scale. *Check: audit:spacing*
 - **B-02** No horizontal page scroll at any viewport; wide content (tables, code) scrolls inside its own container. *Check: audit:overflow*
-- **B-03** Sibling elements share one alignment edge; card grids align tops and match card heights within a row. Metric values share a baseline even when their labels wrap to different heights. *Check: visual*
+- **B-03** Sibling elements share one alignment edge; card grids align tops and match card heights within a row. Metric values share a baseline even when their labels wrap to different heights. Trailing section actions retain readable label/icon alignment without being squeezed by long descriptions. *Check: visual*
 - **B-04** Section spacing is consistent: the gap between page sections is the same token on every page. *Check: visual*
 
 ## Typography
@@ -98,7 +98,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 - **R-05** Tabular data is a real `<table>`; tables whose rows expand, filter or sort use fixed column widths so columns never shift. *Check: visual*
 - **R-06** Expandable rows: the whole row toggles, a labelled chevron button carries `aria-expanded`/`aria-controls`, inner links still navigate, the open row keeps its highlighted surface, and the detail row takes no hover state. *Check: visual*
-- **R-07** A row that leads to a detail page highlights on hover and keyboard focus, opens the same destination from its full width, and shows one consistent visible link. Preserve native link behavior for keyboard activation, modified clicks and open-in-new-tab. *Check: visual*
+- **R-07** A row that leads to a detail page highlights on hover and keyboard focus, opens the same destination from its full width, and shows one consistent visible link. Preserve native link behavior for keyboard activation, modified clicks and open-in-new-tab. Records sharing a display name retain distinguishing location/source metadata; merge only matching identities, never names alone. *Check: visual*
 - **R-08** Numbers are displayed as plain values, never styled as links or buttons; the action lives on an explicit control. *Check: visual*
 - **R-15** Any colour that carries meaning has a legend from one shared Legend component, and the same colour means the same thing everywhere. *Check: visual*
 - **R-21** Tables show only scan-critical columns; secondary detail lives in an expandable row, a disclosure or the detail page. *Check: visual*
@@ -133,6 +133,6 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ### Explanations and large result sets
 
-- **P-5** Descriptive sections explain what the product does in plain language; action labels tell the user what to do. Describe supported capabilities accurately without implying unsupported input types or data access. *Check: visual*
+- **P-5** Descriptive sections explain what the product does in plain language; action labels tell the user what to do. Describe supported capabilities and recorded facts accurately without implying unsupported inputs or data access; never present raw widget/asset URLs as prose or rephrase fragments as attributed quotations. *Check: visual*
 - **R-25** Long result lists render a bounded initial batch with a visible shown/total count and labelled incremental/full-list actions; filtering applies to the whole dataset and resets the visible batch. Preserve ordering and row actions across batches, and restore the expanded batch and reading position when returning from a detail page. *Check: visual*
-- **R-26** Before a ranked result list, explain its input sources, inclusion/exclusion criteria, ordering, and what the result means; keep the explanation readable and link to deeper methodology. *Check: visual*
+- **R-26** Before a ranked result list, explain its input sources, inclusion/exclusion criteria, ordering, and what the result means; keep the explanation readable and link to deeper methodology. Weighted scores show recorded factors, weights and point contributions leading to the stored total, with defaults and unknowns distinguished from observed facts. *Check: visual*

@@ -1,5 +1,7 @@
 # Verification — 3 November 2026
 
+> Historical record of the November 3 build. Email drafts and call openers were retired on November 9 and removed from public exports and generation. Historical spend and checks below are retained as evidence; current scope is in MILESTONES.md.
+
 - Production: Next.js static export succeeds; 1,292 application routes plus not-found output. TypeScript checks pass during the production build.
 - Python: **130 tests passed**, including classification, spatial/source-ID conflation, grouping, customer propagation, vendor detection, HTML/PDF prices, scoring, unique-group expansion counts, digest references, entrant approvals, page diffs, budget reservation/settlement, no-network dry runs and public-export privacy.
 - Browser SQL: **49 Vitest checks passed**, including all 25 generated questions and read-only/injection guards. Generated queries also execute against the actual exported DuckDB views.

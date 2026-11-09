@@ -186,39 +186,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "PLANTA operates six venues across New York, Miami, and Los Angeles, matching multi-location rollout needs.",
-            "evidence": []
-          },
-          {
-            "point": "Observed Toast and Thanx signals suggest existing systems sunday can complement without replacing the current POS.",
-            "evidence": [
-              "pos:toast",
-              "loyalty:thanx"
-            ]
-          },
-          {
-            "point": "PLANTA's brunch, events, private dining, and bar program create frequent table-touch payment moments.",
-            "evidence": [
-              "private_dining:yes",
-              "events:yes",
-              "bar_program:yes",
-              "brunch:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "PLANTA table-side payments",
-        "email_body": "Hello to the operations team at PLANTA,\n\nI\u2019m reaching out because PLANTA\u2019s six-venue footprint and brunch, events, private dining, and bar program suggest many table-side payment moments. sunday works with an existing POS and loyalty setup, and your observed Toast and Thanx signals fit that model.\n\nA relevant example: Parched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\n\n",
-        "call_opener": "Hi, I\u2019m calling because PLANTA\u2019s multi-city footprint and frequent guest-touch moments may benefit from a QR-based bill flow that works with existing systems.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 21528
     },
     {
@@ -423,36 +390,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Bondi Sushi operates twelve venues across New York and Miami, creating a strong multi-location coordination need.",
-            "evidence": []
-          },
-          {
-            "point": "Observed Toast, reservations, private dining, and bar program signals suggest a busy full-service guest flow.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy",
-              "private_dining:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "Published Parched Hospitality Group case study reports 10% top-line revenue growth with sunday.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Published Parched Hospitality Group case study reports 10% top-line revenue growth with sunday.",
-        "email_subject": "Streamline Bondi Sushi",
-        "email_body": "Hello to the operations team at Bondi Sushi,\nBondi Sushi\u2019s twelve venues across New York and Miami suggest a lot of moving parts. We noticed Toast, Resy, private dining, and a bar program on the public site. sunday works with a restaurant\u2019s existing POS and helps guests scan, split, tip, and pay on their phone in about 10 seconds. Published case study: Parched Hospitality Group reported 10% top-line revenue growth with sunday.\nBest,\nTeam",
-        "call_opener": "Hello, I\u2019m calling because Bondi Sushi\u2019s multi-venue setup and public Toast, Resy, private dining, and bar signals suggest a fit for sunday\u2019s digital bill flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 43056
     },
     {
@@ -649,39 +586,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Cipriani is a nine-venue group across New York, Miami, and Los Angeles.",
-            "evidence": []
-          },
-          {
-            "point": "The New York property shows Toast, Resy, OpenTable, SevenRooms, private dining, brunch, and events.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy",
-              "private_dining:yes",
-              "reservations:opentable",
-              "reservations:sevenrooms",
-              "brunch:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Cipriani and sunday",
-        "email_body": "Hello to the operations team at Cipriani,\n\nI\u2019m reaching out because your New York property shows Toast, Resy, OpenTable, SevenRooms, private dining, brunch, and events, across a nine-venue group in three cities. sunday works with existing POS setups and supports QR pay, ordering, and guest-facing workflows. Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\n",
-        "call_opener": "Calling because Cipriani\u2019s New York property shows Toast, Resy, OpenTable, SevenRooms, private dining, brunch, and events across nine venues.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 32292
     },
     {
@@ -870,38 +774,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Sushi By Bou matches sunday's mid-upmarket, multi-venue restaurant profile in New York.",
-            "evidence": []
-          },
-          {
-            "point": "Observed signals show Resy reservations, private dining, events, gift cards, and Paytronix loyalty.",
-            "evidence": [
-              "reservations:resy",
-              "private_dining:yes",
-              "events:yes",
-              "gift_cards:yes",
-              "locations_page:yes",
-              "loyalty:paytronix"
-            ]
-          },
-          {
-            "point": "The group operates 10 venues across New York and Miami, suggesting coordinated service workflows.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Sushi By Bou + sunday",
-        "email_body": "Hello to the operations team at Sushi By Bou,\n\nSushi By Bou appears well aligned with sunday\u2019s restaurant profile: 10 venues, New York roots, and observed Resy, private dining, events, gift cards, and Paytronix signals. sunday helps guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, while working with the existing POS. Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\n",
-        "call_opener": "Hello, I\u2019m reaching out because Sushi By Bou shows Resy, private dining, events, gift cards, and Paytronix signals across 10 venues.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 35880
     },
     {
@@ -1315,40 +1187,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Your group spans 17 venues across New York and Los Angeles, making consistent guest payment flow important.",
-            "evidence": []
-          },
-          {
-            "point": "Observed ordering, reservations, private dining, brunch, bar programs, events, gift cards, and locations pages signal many guest touchpoints.",
-            "evidence": [
-              "ordering:olo",
-              "reservations:opentable",
-              "private_dining:yes",
-              "events:yes",
-              "brunch:yes",
-              "bar_program:yes",
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          },
-          {
-            "point": "A published New York case study, parched, reports 10% top-line revenue growth after working with sunday.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched, a New York hospitality group, published 10% top-line revenue growth with sunday.",
-        "email_subject": "Guest flow for Xperience",
-        "email_body": "Hello to the operations team at Xperience Restaurant Group,\n\nWith 17 venues across New York and Los Angeles, a consistent guest payment flow can help across locations.\n\nWe also noticed ordering, OpenTable reservations, private dining, brunch, bar programs, events, gift cards, and locations pages across your brands.\n\nParched, a New York hospitality group, published 10% top-line revenue growth with sunday.\n\nBest,\nsunday",
-        "call_opener": "Hello to the operations team at Xperience Restaurant Group, I noticed 17 venues, OpenTable reservations, ordering, private dining, brunch, and events across your brands.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 60996
     },
     {
@@ -1488,39 +1326,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Il Fornaio shows a strong fit for sunday because Resy, Thanx, private dining, and large parties are already visible.",
-            "evidence": [
-              "reservations:resy",
-              "loyalty:thanx",
-              "private_dining:yes",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "Your locations page and bar program suggest a multi-venue operation with frequent guest-service touchpoints.",
-            "evidence": [
-              "locations_page:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "A multi-city footprint in New York and Los Angeles makes faster table-side payment workflows relevant.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "A quick fit for Il Fornaio",
-        "email_body": "Hello to the operations team at Il Fornaio,\n\nWe noticed Resy, Thanx, private dining, and large parties across your guest experience. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, while fitting into your existing POS.\n\nParched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\nTeam",
-        "call_opener": "Hi, I\u2019m calling because Il Fornaio\u2019s Resy, Thanx, private dining, and large-party setup look like a strong fit for sunday.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 10764
     },
     {
@@ -1743,39 +1548,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Fogo de Ch\u00e3o operates 13 venues across several major cities, making standardized table-side payment useful.",
-            "evidence": []
-          },
-          {
-            "point": "The New York location shows private dining, large-party, and brunch demand that can benefit smoother service.",
-            "evidence": [
-              "private_dining:yes",
-              "large_party:yes",
-              "brunch:yes"
-            ]
-          },
-          {
-            "point": "Reservations are handled through OpenTable, while the brand also has a bar program and gift cards.",
-            "evidence": [
-              "reservations:opentable",
-              "bar_program:yes",
-              "gift_cards:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth after adopting sunday.",
-        "email_subject": "Streamline table payments",
-        "email_body": "Hello to the operations team at Fogo de Ch\u00e3o,\nsunday helps guests scan a QR code, see the live bill, split, tip, and pay on their phones in about 10 seconds, with no app download. It integrates with your existing POS rather than replacing it. For multi-venue operators like Fogo de Ch\u00e3o, that can support a more consistent guest checkout across locations. Parched Hospitality Group reported 10% top-line revenue growth after adopting sunday.\nBest,\nTeam sunday",
-        "call_opener": "Hi, I\u2019m reaching out because Fogo de Ch\u00e3o\u2019s multi-venue footprint and New York private dining could make faster table-side payment relevant.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 46644
     },
     {
@@ -1931,39 +1703,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Novecento is a four-venue, multi-city restaurant group with a Toast POS signal already observed.",
-            "evidence": [
-              "pos:toast"
-            ]
-          },
-          {
-            "point": "The restaurant\u2019s public website shows reservations, private dining, brunch, events, and a bar program.",
-            "evidence": [
-              "reservations:opentable",
-              "private_dining:yes",
-              "brunch:yes",
-              "events:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "Sunday\u2019s case study for Parched Hospitality Group reports 10% top-line revenue growth in New York.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group in New York reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Novecento and sunday",
-        "email_body": "Hello to the operations team at Novecento,\n\nI\u2019m reaching out because Novecento\u2019s Toast POS and public reservations, private dining, brunch, events, and bar program suggest a strong fit for sunday.\n\nIn our New York case study, Parched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\nThe sunday team",
-        "call_opener": "Hi, I\u2019m calling because Novecento already shows a Toast POS signal and several guest-service touchpoints on its website.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -2097,37 +1836,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Tuscan Hills has four venues in New York, suggesting a consistent multi-location payment workflow.",
-            "evidence": []
-          },
-          {
-            "point": "The group runs brunch and private dining, where faster table-side payment can reduce friction.",
-            "evidence": [
-              "brunch:yes",
-              "private_dining:yes"
-            ]
-          },
-          {
-            "point": "Tuscan Hills appears to use Toast and OpenTable, creating a clear fit for a guest-facing digital bill flow.",
-            "evidence": [
-              "pos:toast",
-              "reservations:opentable"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth in New York with sunday.",
-        "email_subject": "Faster table-side payments",
-        "email_body": "Hello to the operations team at Tuscan Hills,\n\nNoticed your New York group has four venues, plus brunch and private dining. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, while working with your existing Toast setup instead of replacing it.\n\nParched Hospitality Group reported 10% top-line revenue growth in New York with sunday.\n\nBest,\nOperations outreach",
-        "call_opener": "Hi, I\u2019m reaching out because Tuscan Hills\u2019 four New York venues, brunch, and private dining make a digital bill flow worth a look. ",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -2288,39 +1996,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Crave Fishbar operates three New York locations, which fits sunday\u2019s multi-venue restaurant focus.",
-            "evidence": []
-          },
-          {
-            "point": "The group has brunch, private dining, events, and large-party offerings, creating more reasons to streamline payment.",
-            "evidence": [
-              "brunch:yes",
-              "private_dining:yes",
-              "events:yes",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "Crave Fishbar uses Toast and OpenTable, both relevant signals for a smoother guest payment flow.",
-            "evidence": [
-              "pos:toast",
-              "reservations:opentable"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday in New York.",
-        "email_subject": "Streamline Crave payments",
-        "email_body": "Hello to the operations team at Crave Fishbar,\n\nWith three New York locations, brunch, private dining, events, and large parties, sunday can help simplify table-side payment. We also saw Toast and OpenTable in your stack. In New York, sunday is already used by full-service groups like Parched Hospitality Group, which reported 10% top-line revenue growth with sunday. If useful, we can share how sunday fits your current setup.\n\nBest,\n[sender]",
-        "call_opener": "Hi, I\u2019m reaching out because Crave Fishbar\u2019s New York venues, brunch, and event business suggest a strong fit for sunday\u2019s QR payment flow and POS integration handoff.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -2478,38 +2153,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Seven venues across Miami and Los Angeles suggest a coordinated guest payment flow could simplify operations.",
-            "evidence": []
-          },
-          {
-            "point": "The restaurant already uses Toast and Resy, matching sunday's publicly listed integrations and reservation flow.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy"
-            ]
-          },
-          {
-            "point": "Private dining, gift cards, and a locations page indicate recurring guest touchpoints across venues.",
-            "evidence": [
-              "private_dining:yes",
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "four-corners",
-        "proof_line": "Four Corners published a claim of 6 minutes saved per table with sunday.",
-        "email_subject": "Streamline guest payments",
-        "email_body": "Hello to the operations team at Jon & Vinny's Italian Restaurant,\n\nI\u2019m reaching out because your seven venues span Miami and Los Angeles, and your site shows Toast, Resy, private dining, gift cards, and a locations page. sunday lets guests scan a QR code, see the live bill, split it, tip and pay on their phone in about 10 seconds, with no app download. In the published Four Corners case study, sunday is credited with 6 minutes saved per table.\n\nBest,\n",
-        "call_opener": "Hi, I\u2019m calling about your Toast and Resy setup across seven venues, plus private dining and gift cards. The reason is a short, QR-based pay flow from sunday .",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 25116
     },
     {
@@ -2666,39 +2309,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Six Los Angeles venues create a strong roll-out opportunity across the group.",
-            "evidence": []
-          },
-          {
-            "point": "Observed Toast and Resy signals suggest sunday can fit existing guest flows.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy"
-            ]
-          },
-          {
-            "point": "Private dining, bar program, gift cards, and locations page indicate active table-service demand.",
-            "evidence": [
-              "bar_program:yes",
-              "gift_cards:yes",
-              "locations_page:yes",
-              "private_dining:yes"
-            ]
-          }
-        ],
-        "case_study_id": "four-corners",
-        "proof_line": "Four Corners published a claim of 6 minutes saved per table.",
-        "email_subject": "Quick table-service fit",
-        "email_body": "Hello to the operations team at Barney's Beanery,\n\nWe noticed six Los Angeles venues, plus Toast and Resy signals, which can make sunday a practical fit for existing guest flows. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, without an app download, while integrating with the restaurant's existing POS.\n\nFour Corners published a claim of 6 minutes saved per table.\n\nBest,\n",
-        "call_opener": "Hello, I\u2019m reaching out because Barney\u2019s Beanery has six Los Angeles venues, plus observed Toast and Resy signals. We wanted to share a table-service option that fits existing workflows.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 21528
     },
     {
@@ -2848,36 +2458,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Fleming's has reservations, private dining, events, and bar program signals that fit sunday's service flow.",
-            "evidence": [
-              "reservations:opentable",
-              "private_dining:yes",
-              "events:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "Your New York location gives a local proof point, and the group spans 5 venues across 3 cities.",
-            "evidence": []
-          },
-          {
-            "point": "The parched case study is a New York hospitality example with a published 10% top-line revenue growth claim.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group in New York reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Fleming's and sunday",
-        "email_body": "Hello to the operations team at Fleming's Prime Steakhouse & Wine Bar,\nI\u2019m reaching out because your New York group shows reservations, private dining, events, and a bar program. sunday lets guests scan a QR code, view the live bill, split, tip, and pay on their phone in about 10 seconds, without an app download. The platform integrates with existing POS setups and is already used by full-service restaurant groups. The parched case study in New York reported 10% top-line revenue growth.\nBest,",
-        "call_opener": "I\u2019m calling because Fleming's shows reservations, private dining, events, and a bar program, which align with sunday\u2019s QR payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 17940
     },
     {
@@ -3061,38 +2641,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Nobu operates nine venues across multiple cities, creating a strong fit for guest payment standardization.",
-            "evidence": []
-          },
-          {
-            "point": "Observed brunch, events, and private dining signals suggest varied service moments where fast table-side payment helps.",
-            "evidence": [
-              "private_dining:yes",
-              "brunch:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "Reservations are handled through OpenTable, while gift cards indicate active guest engagement across locations.",
-            "evidence": [
-              "gift_cards:yes",
-              "reservations:opentable"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Guest payment at Nobu",
-        "email_body": "Hello to the operations team at Nobu Global \u00bb Nobu Restaurants,\n\nNobu\u2019s nine venues across New York, Miami, Dallas, and Los Angeles point to a consistent guest payment workflow. Your brunch, events, and private dining signals suggest busy service moments where a QR-based bill can help. sunday works with existing POS systems, and Nobu already shows OpenTable reservations plus gift cards across the brand.\n\nCase study: Parched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\nOperations team",
-        "call_opener": "Noticed Nobu\u2019s multi-city footprint, brunch, events, and private dining across nine venues; wanted to share a relevant case study.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 32292
     },
     {
@@ -3240,41 +2788,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Jacob's Pickles is a four-venue New York group with Toast and Resy signals, plus brunch and bar programs.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy",
-              "brunch:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "Private dining and gift cards suggest guest-facing moments where faster table payment can simplify service.",
-            "evidence": [
-              "private_dining:yes",
-              "gift_cards:yes"
-            ]
-          },
-          {
-            "point": "A locations page confirms multiple venues, which can make a consistent payment flow useful across sites.",
-            "evidence": [
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "For Jacob's Pickles",
-        "email_body": "Hello to the operations team at Jacob's Pickles,\n\nWe noticed your four New York venues, Toast and Resy signals, and strong brunch and bar program. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, with no app download. In Parched Hospitality Group\u2019s published case study, the group reported 10% top-line revenue growth with sunday.\n\nBest,\nTeam sunday",
-        "call_opener": "Hi, I\u2019m reaching out because Jacob's Pickles has four New York venues, plus Toast, Resy, brunch, and bar programs that may fit sunday well.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -3444,40 +2957,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Sarabeth's runs private dining and events, where faster table payment can reduce checkout friction.",
-            "evidence": [
-              "private_dining:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "Their brunch, bar, and reservations flow suggest many guest occasions where QR payment fits.",
-            "evidence": [
-              "brunch:yes",
-              "bar_program:yes",
-              "reservations:resy"
-            ]
-          },
-          {
-            "point": "Sarabeth's uses Toast, matching a publicly listed sunday POS integration for existing operations.",
-            "evidence": [
-              "pos:toast"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "QR payment at Sarabeth's",
-        "email_body": "Hello to the operations team at Sarabeth's,\n\nI noticed your private dining, brunch, and bar program, plus Toast and reservations through Resy. sunday lets guests scan a QR code, view the live bill, split, tip, and pay on their phone in about 10 seconds, while working with your existing POS. In New York, Parched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\nsunday",
-        "call_opener": "Hi, I\u2019m calling because Sarabeth's has private dining, brunch, and Toast, and sunday fits that existing guest flow without replacing the POS.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 17940
     },
     {
@@ -3659,41 +3138,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Roberta's Pizza has reservations live and sunday can streamline table-side pay without app downloads.",
-            "evidence": [
-              "reservations:opentable"
-            ]
-          },
-          {
-            "point": "The group runs brunch, a bar program, private dining, and events across multiple cities.",
-            "evidence": [
-              "brunch:yes",
-              "bar_program:yes",
-              "private_dining:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "Gift cards and a locations page suggest guests already plan visits across venues.",
-            "evidence": [
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Table-side payments for Roberta's",
-        "email_body": "Hello to the operations team at Roberta's Pizza,\n\nGiven your OpenTable reservations, brunch, bar program, private dining, events, and gift cards, sunday could fit your guest flow. sunday lets guests scan a QR code, see the live bill, split it, tip, and pay on their phone in about 10 seconds, with no app download. It integrates with existing POS systems rather than replacing them.\n\nBest,\nYour outreach team",
-        "call_opener": "Hi, I\u2019m reaching out because Roberta\u2019s has OpenTable reservations, brunch, bar, private dining, and events across multiple cities.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 28704
     },
     {
@@ -3867,42 +3311,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "STK Steakhouse runs brunch, bar, private dining, and multi-city service across six venues.",
-            "evidence": [
-              "brunch:yes",
-              "bar_program:yes",
-              "private_dining:yes"
-            ]
-          },
-          {
-            "point": "The locations page shows online ordering and reservations activity, with Olo and OpenTable present.",
-            "evidence": [
-              "ordering:olo",
-              "reservations:opentable",
-              "locations_page:yes"
-            ]
-          },
-          {
-            "point": "SevenRooms also appears on the locations page, adding another reservations workflow to manage.",
-            "evidence": [
-              "reservations:sevenrooms",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group in New York reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Improve STK service flow",
-        "email_body": "Hello to the operations team at STK Steakhouse,\n\nNoticed your six-venue group runs brunch, bar service, private dining, and online ordering plus reservations workflows. sunday helps guests scan, split, tip, and pay from a QR code in about 10 seconds, without an app download, while working with your existing POS. Parched Hospitality Group in New York reported 10% top-line revenue growth with sunday.\n\nBest,\n\n",
-        "call_opener": "Hello to the operations team at STK Steakhouse, I noticed your six-venue group runs brunch, bar service, private dining, and ordering plus reservations workflows.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 21528
     },
     {
@@ -4061,37 +3469,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Mastro's operates six venues across New York, Los Angeles, and Miami, suggesting coordinated table-service workflows.",
-            "evidence": []
-          },
-          {
-            "point": "The brand supports brunch, private dining, and large parties, which can benefit from faster QR pay experiences.",
-            "evidence": [
-              "private_dining:yes",
-              "brunch:yes",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "Reservations are handled through Resy, indicating guest journeys already span digital touchpoints at the table.",
-            "evidence": [
-              "reservations:resy"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group is a published sunday case study from New York claiming 10% top-line revenue growth.",
-        "email_subject": "QR pay for Mastro's",
-        "email_body": "Hello to the operations team at Mastro's,\n\nMastro's six-venue footprint across New York, Los Angeles, and Miami suggests room for a simpler table payment flow. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, while fitting into your existing POS. In New York, Parched Hospitality Group is a published sunday case study claiming 10% top-line revenue growth.\n\nBest,\nTeam sunday",
-        "call_opener": "Reaching out because Mastro's has six venues and supports brunch, private dining, and large parties, which can benefit from smoother QR-based payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 21528
     },
     {
@@ -4241,37 +3618,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Six New York and Miami venues suggest a group-wide guest payment workflow could standardize across locations.",
-            "evidence": []
-          },
-          {
-            "point": "Toast is already present, creating a factual fit for sunday's POS-integrated digital bill experience.",
-            "evidence": [
-              "pos:toast"
-            ]
-          },
-          {
-            "point": "Private dining, events, and a bar program indicate mixed-service moments where faster table checkout helps.",
-            "evidence": [
-              "events:yes",
-              "bar_program:yes",
-              "private_dining:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group in New York published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Faster table checkout",
-        "email_body": "Hello to the operations team at Brother Jimmy's BBQ,\nI reached out because your six venues across New York and Miami, plus Toast, private dining, events, and a bar program, suggest a strong fit for sunday's QR-based digital bill. It works with your existing POS and lets guests scan, split, tip, and pay on their phone. In New York, Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\nBest,\n",
-        "call_opener": "Hi, I\u2019m calling because Brother Jimmy\u2019s BBQ already uses Toast and runs events, private dining, and a bar program across six venues.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 21528
     },
     {
@@ -4421,38 +3767,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "All'Antico Vinaio operates six venues across New York and Los Angeles, creating a multi-location coordination need.",
-            "evidence": []
-          },
-          {
-            "point": "The New York location shows Toast as the POS, aligning with sunday's published Toast integration.",
-            "evidence": [
-              "pos:toast"
-            ]
-          },
-          {
-            "point": "The site also shows Resy reservations, private dining, gift cards, and a locations page.",
-            "evidence": [
-              "reservations:resy",
-              "private_dining:yes",
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published 10% top-line revenue growth after working with sunday.",
-        "email_subject": "QR pay for multi-site teams",
-        "email_body": "Hello to the operations team at All'Antico Vinaio,\n\nI noticed your six-venue footprint across New York and Los Angeles, plus Toast and Resy on the site. sunday supports QR-based bill payment and integrates with existing POS setups, so it can fit into a multi-location service flow without replacing core systems.\n\nA published case study, Parched Hospitality Group, reported 10% top-line revenue growth with sunday.\n\nBest,\nTeam sunday",
-        "call_opener": "I noticed your six venues, Toast POS, and Resy presence; sunday is built for QR pay within existing restaurant systems.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 21528
     },
     {
@@ -4578,38 +3892,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Philippe Chow fits sunday\u2019s target of full-service, upscale, multi-venue restaurants with private dining and a strong bar program.",
-            "evidence": [
-              "private_dining:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "The group\u2019s reservations setup with Resy signals a table-service workflow where faster mobile payment can complement existing operations.",
-            "evidence": [
-              "reservations:resy"
-            ]
-          },
-          {
-            "point": "Locations across New York and Miami suggest a multi-venue team that could standardize guest payment across sites.",
-            "evidence": [
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Faster table payment",
-        "email_body": "Hello to the operations team at Philippe Chow,\nI\u2019m reaching out because Philippe Chow\u2019s upscale, multi-venue setup and Resy reservations suggest a strong fit for sunday\u2019s QR-based guest payment. sunday lets guests scan, split, tip, and pay on their phone in about 10 seconds, while working with the existing POS. In a published case study, Parched Hospitality Group reported 10% top-line revenue growth with sunday.\nBest,\n",
-        "call_opener": "Hi, I\u2019m calling because Philippe Chow\u2019s multi-venue, private-dining format and Resy reservations line up well with sunday\u2019s QR payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -4751,37 +4033,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Felice Restaurants operates four venues across New York and Miami, suggesting coordinated guest-facing workflows.",
-            "evidence": []
-          },
-          {
-            "point": "The group offers brunch and a bar program, which can create higher-volume table payment moments.",
-            "evidence": [
-              "brunch:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "Felice also supports private dining and events, adding more service occasions to manage.",
-            "evidence": [
-              "private_dining:yes",
-              "events:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Streamline table payments",
-        "email_body": "Hello to the operations team at Felice Restaurants,\n\nFelice Restaurants\u2019 four venues across New York and Miami, plus brunch, bar service, private dining, and events, suggest many guest payment touchpoints. sunday lets guests scan a QR code, see the live bill, split it, tip, and pay on their phone in about 10 seconds, while working with the restaurant\u2019s existing POS. In New York, Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\n",
-        "call_opener": "Hi, I\u2019m reaching out because Felice\u2019s four venues and service mix create several table-payment moments worth simplifying with QR pay.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -4946,41 +4197,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Isla & Co has a visible brunch program and private dining in New York.",
-            "evidence": [
-              "brunch:yes",
-              "private_dining:yes"
-            ]
-          },
-          {
-            "point": "The group lists events, a bar program, gift cards, and a locations page online.",
-            "evidence": [
-              "events:yes",
-              "bar_program:yes",
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          },
-          {
-            "point": "Reservations are handled through Resy, matching a clear digital service workflow.",
-            "evidence": [
-              "reservations:resy"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Digital dining workflow",
-        "email_body": "Hello to the operations team at Isla & Co,\n\nI\u2019m reaching out because your New York group shows brunch, private dining, events, and a bar program. sunday helps guests scan a QR code, see the live bill, split, tip, and pay on their phone, while working with the existing POS. Parched Hospitality Group published a 10% top-line revenue growth claim with sunday. If useful, I can share how that workflow fits a multi-venue operation.\n\nBest,\n",
-        "call_opener": "Noticing your New York footprint, brunch program, private events, and Resy reservations, I thought sunday could fit your guest-payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 21528
     },
     {
@@ -5137,38 +4353,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "The Palm has six venues across New York and Los Angeles, suggesting a multi-location operation.",
-            "evidence": []
-          },
-          {
-            "point": "Your private dining and events pages indicate recurring occasions where faster table payment can fit naturally.",
-            "evidence": [
-              "private_dining:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "Reservations are handled through Resy, and the site also highlights a bar program and gift cards.",
-            "evidence": [
-              "reservations:resy",
-              "bar_program:yes",
-              "gift_cards:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Faster Table Payments",
-        "email_body": "Hello to the operations team at The Palm Restaurant,\n\nsunday lets guests scan a QR code, see the live bill, split, tip, and pay in about 10 seconds. It works with the restaurant\u2019s existing POS and can fit busy dining rooms without an app download.\n\nFor groups like Parched Hospitality Group, sunday published a 10% top-line revenue growth case study. If helpful, I can share how sunday fits The Palm\u2019s multi-location, full-service format.\n\nBest,\n",
-        "call_opener": "I\u2019m calling because The Palm\u2019s six venues and private dining could benefit from faster table payment at peak moments.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 21528
     },
     {
@@ -5302,38 +4486,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Grimaldi's operates four venues across New York and Dallas, creating coordination needs across locations.",
-            "evidence": []
-          },
-          {
-            "point": "Observed Toast and Paytronix signals suggest sunday could align with existing restaurant systems.",
-            "evidence": [
-              "pos:toast",
-              "loyalty:paytronix"
-            ]
-          },
-          {
-            "point": "Large-party service and a rewards program indicate strong table-service and loyalty workflows.",
-            "evidence": [
-              "large_party:yes",
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Streamline table payments",
-        "email_body": "Hello to the operations team at Grimaldi's Pizzeria,\n\nI\u2019m reaching out because your four venues in New York and Dallas already show Toast and Paytronix signals. sunday works with existing restaurant systems, letting guests scan, split, tip, and pay on phone in about 10 seconds with no app download. Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\nA sunday outreach note",
-        "call_opener": "Hi, I\u2019m calling because Grimaldi's already shows Toast and Paytronix signals, and sunday fits into existing restaurant systems without replacing them.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -5473,39 +4625,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "One40Rooftop serves brunch, creating a strong moment for faster table-side payment during busy weekend turnover.",
-            "evidence": [
-              "brunch:yes"
-            ]
-          },
-          {
-            "point": "The restaurant runs events and private dining, where quicker bill splitting can reduce end-of-meal friction.",
-            "evidence": [
-              "private_dining:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "Toast and Resy are already visible, so sunday can fit into the current stack without replacing POS.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Faster closeouts at One40Rooftop",
-        "email_body": "Hello to the operations team at One40Rooftop,\n\nNoting your brunch, events, and private dining, sunday helps guests scan a QR, split, tip, and pay on their phone in about 10 seconds, with no app download. It integrates with your existing POS rather than replacing it, and fits venues already using Toast and Resy. The published Parched Hospitality Group case study reports 10% top-line revenue growth with sunday.\n\nBest,\n",
-        "call_opener": "Hello, I\u2019m reaching out because One40Rooftop\u2019s brunch, events, and private dining make faster QR payment worth considering.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -5660,41 +4779,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Toloache Taqueria operates four New York venues, which fits sunday's multi-location restaurant profile.",
-            "evidence": []
-          },
-          {
-            "point": "The site shows toast as POS and OpenTable plus Resy reservations, so one QR workflow could complement existing tools.",
-            "evidence": [
-              "pos:toast",
-              "reservations:opentable",
-              "reservations:resy"
-            ]
-          },
-          {
-            "point": "Private dining, brunch, bar program, gift cards, and a locations page suggest many guest journeys to streamline.",
-            "evidence": [
-              "private_dining:yes",
-              "brunch:yes",
-              "bar_program:yes",
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth after working with sunday.",
-        "email_subject": "Streamline guest payment",
-        "email_body": "Hello to the operations team at Toloache Taqueria,\n\nI noticed your four New York venues, Toast POS, OpenTable and Resy reservations, plus private dining and brunch. sunday lets guests scan a QR, see the live bill, split, tip and pay on their phone in about 10 seconds, with no app download, while working with the restaurant's existing POS.\n\nParched Hospitality Group reported 10% top-line revenue growth after working with sunday.\n\nBest,\nThe sunday team",
-        "call_opener": "Hi, I\u2019m calling because Toloache Taqueria\u2019s Toast, OpenTable, and Resy setup suggests a lot of guest touchpoints to simplify.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -5857,39 +4941,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Stout NYC operates five venues in New York, making centralized pay-at-table workflows more relevant.",
-            "evidence": []
-          },
-          {
-            "point": "The group uses Toast and Resy, plus brunch and bar programming, signaling busy service periods.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy",
-              "brunch:yes"
-            ]
-          },
-          {
-            "point": "Private dining, large-party service, and a locations page suggest frequent high-touch guest moments across venues.",
-            "evidence": [
-              "private_dining:yes",
-              "large_party:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Streamline Stout Payments",
-        "email_body": "Hello to the operations team at Stout NYC,\n\nStout NYC\u2019s five New York venues, Toast POS, Resy bookings, brunch service, and bar program point to frequent table-turn moments. sunday works with your existing POS and lets guests scan a QR, view the live bill, split, tip, and pay on their phone in about 10 seconds.\n\nA published case study from Parched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\n",
-        "call_opener": "I\u2019m reaching out because Stout NYC\u2019s five New York venues and busy dining patterns make faster table payments relevant.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 17940
     },
     {
@@ -6022,36 +5073,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Momoya operates three New York venues, making a single QR payment flow practical across locations.",
-            "evidence": []
-          },
-          {
-            "point": "The Soho site shows Toast point of sale, aligning with sunday's existing POS integration model.",
-            "evidence": [
-              "pos:toast"
-            ]
-          },
-          {
-            "point": "Reservations via Resy and an active brunch program suggest steady guest turnover and faster table closes.",
-            "evidence": [
-              "reservations:resy",
-              "brunch:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published 10% top-line revenue growth with sunday in New York.",
-        "email_subject": "Faster table payment",
-        "email_body": "Hello to the operations team at Momoya,\n\nMomoya\u2019s three New York venues and Soho Toast setup make a QR bill flow worth considering. sunday lets guests scan, see the live bill, split, tip and pay on their phone without an app download, while working with the existing POS. The group\u2019s Resy reservations and brunch service suggest frequent turnover where quicker payment can help. I can share a short overview of how sunday fits multi-venue full-service teams.\n\nBest,\n\n",
-        "call_opener": "Noticed Momoya\u2019s three New York venues, Toast POS, and Resy reservations; sunday may fit your table-service flow well.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -6191,39 +5212,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "La Esquina is a three-venue New York group with a brunch program and private dining.",
-            "evidence": [
-              "private_dining:yes",
-              "brunch:yes"
-            ]
-          },
-          {
-            "point": "The site shows Toast as the current POS, which sunday supports publicly.",
-            "evidence": [
-              "pos:toast"
-            ]
-          },
-          {
-            "point": "Large parties and reservations are already part of the guest flow.",
-            "evidence": [
-              "large_party:yes",
-              "reservations:resy"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth result with sunday.",
-        "email_subject": "Quick fit for La Esquina",
-        "email_body": "Hello to the operations team at La Esquina (NYC),\n\nI\u2019m reaching out because your three New York venues, brunch program, and private dining stand out. sunday works with Toast and lets guests scan, see the live bill, split, tip, and pay on phone in about 10 seconds, without an app download. It fits groups like yours that manage reservations and large parties across service-heavy rooms. Could I share how Parched Hospitality Group published a 10% top-line revenue growth result with sunday?\n\nBest,\n",
-        "call_opener": "Hi, I\u2019m calling because La Esquina\u2019s three-venue New York footprint and brunch plus private dining make sunday a relevant fit.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -6363,38 +5351,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Spicy Moon operates four New York venues, creating a strong multi-location service coordination need.",
-            "evidence": []
-          },
-          {
-            "point": "Your site shows Toast and Resy, so a QR pay flow could complement existing systems.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy"
-            ]
-          },
-          {
-            "point": "Public event, bar, and gift card pages suggest frequent guest-facing moments across venues.",
-            "evidence": [
-              "bar_program:yes",
-              "gift_cards:yes",
-              "events:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim in New York.",
-        "email_subject": "QR pay for Spicy Moon",
-        "email_body": "Hello to the operations team at Spicy Moon,\n\nI\u2019m reaching out because your four New York venues already show Toast and Resy, plus public events, bar, and gift card activity. sunday lets guests scan a QR, see the live bill, split it, tip, and pay on their phone in about 10 seconds, while working with the existing POS. In New York, Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\nOperations team",
-        "call_opener": "Hi, I\u2019m calling because Spicy Moon\u2019s four New York locations and visible Toast, Resy, events, bar, and gift card pages suggest a fit for sunday. ",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -6537,38 +5493,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Sushi by SR runs four venues across New York, Miami, Dallas, and Los Angeles.",
-            "evidence": []
-          },
-          {
-            "point": "The New York site shows private dining and events, matching sunday\u2019s table-side payment flow.",
-            "evidence": [
-              "private_dining:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "Their website also lists gift cards and SevenRooms reservations, alongside Toast as the POS.",
-            "evidence": [
-              "gift_cards:yes",
-              "reservations:sevenrooms",
-              "pos:toast"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Table-side checkout for SR",
-        "email_body": "Hello to the operations team at Sushi by SR,\n\nI\u2019m reaching out because Sushi by SR operates four venues, and your New York site shows private dining, events, gift cards, and SevenRooms reservations. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, while integrating with your existing Toast POS.\n\nParched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\n",
-        "call_opener": "Hi, I\u2019m calling because Sushi by SR has four venues and publicly lists private dining, events, gift cards, and SevenRooms reservations in New York.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -6700,38 +5624,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Stretch Pizza is a three-venue New York group with clear local fit for sunday.",
-            "evidence": []
-          },
-          {
-            "point": "Observed Toast and Resy usage suggests a streamlined guest experience and checkout workflow.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy"
-            ]
-          },
-          {
-            "point": "Private dining, events, and bar service indicate varied service moments where faster payment can help.",
-            "evidence": [
-              "private_dining:yes",
-              "events:yes",
-              "bar_program:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Streamline Stretch Pizza",
-        "email_body": "Hello to the operations team at Stretch Pizza,\n\nNoticing your three New York venues, Toast POS, Resy reservations, private dining, events, and bar program, sunday could fit your guest flow. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, while working with your existing POS. Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\nTeam sunday",
-        "call_opener": "Hi, I\u2019m calling because Stretch Pizza\u2019s Toast, Resy, private dining, events, and bar program match sunday\u2019s QR bill flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -6871,40 +5763,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "M\u00c1L\u00c0 PROJECT operates four New York venues, making a single checkout flow more useful.",
-            "evidence": []
-          },
-          {
-            "point": "Your site shows Toast and Resy, plus private dining and large-party reservations.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy",
-              "private_dining:yes",
-              "large_party:yes",
-              "locations_page:yes"
-            ]
-          },
-          {
-            "point": "A bar program and location page suggest frequent guest turnover across service periods.",
-            "evidence": [
-              "bar_program:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Faster table checkout",
-        "email_body": "Hello to the operations team at M\u00c1L\u00c0 PROJECT,\n\nWe noticed Toast and Resy across your four New York venues, along with private dining, large parties, and a bar program. sunday lets guests scan a QR code, review the live bill, split, tip, and pay on their phone in about 10 seconds, while working with your existing POS.\n\nParched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\n",
-        "call_opener": "Hi, I\u2019m reaching out because M\u00c1L\u00c0 PROJECT\u2019s four New York venues already show Toast, Resy, private dining, and large-party demand.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -7030,37 +5888,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "La Goulue operates in New York with three venues, which can benefit from a consistent payment flow.",
-            "evidence": []
-          },
-          {
-            "point": "Your site shows Toast, so sunday can fit alongside your existing POS setup without replacing it.",
-            "evidence": [
-              "pos:toast"
-            ]
-          },
-          {
-            "point": "Brunch, events, and private dining create busy service moments where faster table payment can help.",
-            "evidence": [
-              "brunch:yes",
-              "events:yes",
-              "private_dining:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Faster table payments",
-        "email_body": "Hello to the operations team at La Goulue,\n\nI\u2019m reaching out because your New York group has three venues, plus brunch, events, and private dining. sunday works with existing POS setups, including Toast, and lets guests scan, split, tip, and pay from the table on their phone in about 10 seconds, with no app download.\n\nA published sunday case study, Parched Hospitality Group, reported 10% top-line revenue growth.\n\nBest,\nYour team",
-        "call_opener": "Hi, I\u2019m calling because La Goulue\u2019s New York venues, brunch, events, and private dining suggest busy table-payment moments worth simplifying with sunday.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -7193,37 +6020,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Multiple service signals suggest sunday could streamline table payment across dine-in and brunch service.",
-            "evidence": [
-              "pos:toast",
-              "brunch:yes"
-            ]
-          },
-          {
-            "point": "Private dining and large-party hosting create moments where fast, split payment can reduce friction.",
-            "evidence": [
-              "private_dining:yes",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "Three New York venues make a consistent payment flow especially useful for the team.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Faster table payment",
-        "email_body": "Hello to the operations team at Nick's Pizza NYC,\n\nWith Toast and Resy already visible, sunday could fit a busy New York service flow. Your private dining, large-party hosting, and brunch service suggest several moments where guests may want a faster way to view, split, tip, and pay at the table. Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\nSunday",
-        "call_opener": "I saw Toast and Resy signals, plus private dining and brunch. Sunday helps guests scan, split, tip, and pay from the table.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -7362,41 +6158,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "CRAFT Miami runs Toast and already shows private dining, suggesting a smoother Sunday checkout flow.",
-            "evidence": [
-              "pos:toast",
-              "private_dining:yes"
-            ]
-          },
-          {
-            "point": "Its events, brunch, gift cards, and locations pages indicate frequent guest touchpoints across service periods.",
-            "evidence": [
-              "events:yes",
-              "brunch:yes",
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          },
-          {
-            "point": "OpenTable reservations plus a three-venue Miami footprint make consistent table-side payment especially relevant.",
-            "evidence": [
-              "reservations:opentable"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published 10% top-line revenue growth after adopting sunday.",
-        "email_subject": "Streamline Miami service",
-        "email_body": "Hello to the operations team at CRAFT Miami,\n\nI\u2019m reaching out because CRAFT Miami runs Toast and offers private dining, events, brunch, gift cards, and OpenTable reservations. sunday lets guests scan a QR code, see the live bill, split it, tip, and pay on their phone in about 10 seconds, while integrating with the existing POS. Parched Hospitality Group published 10% top-line revenue growth after adopting sunday.\n\nBest,\n\n",
-        "call_opener": "Hi, I\u2019m calling because CRAFT Miami uses Toast and has private dining, events, brunch, and OpenTable reservations across 3 Miami venues.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -7529,38 +6290,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Casablanca Seafood operates four Miami venues, which fits sunday's multi-location restaurant focus.",
-            "evidence": []
-          },
-          {
-            "point": "The group already shows Toast POS, so sunday can integrate without replacing existing systems.",
-            "evidence": [
-              "pos:toast"
-            ]
-          },
-          {
-            "point": "Events, a bar program, OpenTable reservations, and gift cards suggest several guest-facing touchpoints.",
-            "evidence": [
-              "events:yes",
-              "bar_program:yes",
-              "reservations:opentable",
-              "gift_cards:yes"
-            ]
-          }
-        ],
-        "case_study_id": "four-corners",
-        "proof_line": "Four Corners published a 6-minute-per-table savings claim with sunday.",
-        "email_subject": "Streamline table payments",
-        "email_body": "Hello to the operations team at Casablanca Seafood,\n\nI\u2019m reaching out because Casablanca Seafood\u2019s four Miami venues, Toast POS, events, bar program, OpenTable reservations, and gift cards suggest a strong fit for sunday\u2019s table payment flow. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone, while integrating with the existing POS. Four Corners published a 6-minute-per-table savings claim with sunday.\n\nBest,\n",
-        "call_opener": "Hello, I\u2019m calling because Casablanca Seafood\u2019s four Miami venues and Toast POS align with sunday\u2019s QR payment flow and published Four Corners result.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -7714,41 +6443,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Border Grill has four venues in Los Angeles, making table-side payment flow standardization valuable.",
-            "evidence": []
-          },
-          {
-            "point": "The group uses Toast and Resy, plus has private dining, events, brunch, and large-party service.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy",
-              "private_dining:yes",
-              "events:yes",
-              "brunch:yes",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "Border Grill also has a locations page and OpenTable reservations, showing a multi-touch guest journey.",
-            "evidence": [
-              "locations_page:yes",
-              "reservations:opentable"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Table-side payments at Border Grill",
-        "email_body": "Hello to the operations team at Border Grill,\n\nI\u2019m reaching out because Border Grill\u2019s Toast and Resy setup, plus private dining, events, brunch, and large-party service, fit sunday well. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, with no app download, while integrating with the existing POS. Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\nThe sunday team",
-        "call_opener": "Hi, I\u2019m calling because Border Grill\u2019s Toast, Resy, and multi-format dining model look well aligned with sunday\u2019s table-side payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -7911,39 +6605,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Zinqu\u00e9 fits sunday\u2019s ideal multi-venue, full-service profile with five Los Angeles locations.",
-            "evidence": []
-          },
-          {
-            "point": "Observed Toast POS and OpenTable reservations suggest a strong fit for integrated pay and ordering.",
-            "evidence": [
-              "pos:toast",
-              "reservations:opentable"
-            ]
-          },
-          {
-            "point": "Private dining, large parties, brunch, and a bar program create frequent table turns and payment moments.",
-            "evidence": [
-              "private_dining:yes",
-              "large_party:yes",
-              "bar_program:yes",
-              "brunch:yes"
-            ]
-          }
-        ],
-        "case_study_id": "four-corners",
-        "proof_line": "Four Corners published a 6 minutes saved per table result with sunday.",
-        "email_subject": "Faster table payments",
-        "email_body": "Hello to the operations team at zinqu\u00e9,\n\nZinqu\u00e9\u2019s five Los Angeles venues and full-service format look aligned with sunday\u2019s table payment flow. We also saw Toast and OpenTable, plus private dining, large parties, brunch, and a bar program, which can create frequent payment moments. In Four Corners, sunday published a 6 minutes saved per table result. If useful, I can share how sunday fits your existing setup.\n\nBest,\nsunday",
-        "call_opener": "Hi, I\u2019m calling because zinqu\u00e9\u2019s Toast and OpenTable setup, plus private dining and brunch, look well matched to sunday\u2019s QR payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 17940
     },
     {
@@ -8105,41 +6766,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "33 Taps already runs Toast and Resy, so sunday can fit existing guest flow.",
-            "evidence": [
-              "pos:toast",
-              "reservations:resy"
-            ]
-          },
-          {
-            "point": "Private dining, large parties, and events suggest frequent bill splits and fast table turns.",
-            "evidence": [
-              "private_dining:yes",
-              "large_party:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "Brunch and bar programming can create busy service periods where table-side payment helps.",
-            "evidence": [
-              "brunch:yes",
-              "bar_program:yes"
-            ]
-          }
-        ],
-        "case_study_id": "four-corners",
-        "proof_line": "Four Corners reports 6 minutes saved per table with sunday.",
-        "email_subject": "Faster table payment",
-        "email_body": "Hello to the operations team at 33 Taps,\n\nNoticed your Toast and Resy setup, plus private dining, large parties, events, brunch, and a strong bar program. sunday lets guests scan a QR, see the live bill, split it, tip, and pay on their phone in about 10 seconds, while working with your existing POS. Four Corners reports 6 minutes saved per table with sunday. Worth a quick look?\n\nBest,\n\n",
-        "call_opener": "Hi, I\u2019m calling because 33 Taps already uses Toast and Resy, and your events, brunch, and private dining suggest a good fit for sunday.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -8265,37 +6891,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Holy Cow BBQ operates four Los Angeles venues, so a table-first payment flow could help across locations.",
-            "evidence": []
-          },
-          {
-            "point": "Observed Toast usage matches sunday's publicly listed POS integration, reducing adoption friction for the team.",
-            "evidence": [
-              "pos:toast"
-            ]
-          },
-          {
-            "point": "Events, a bar program, and gift cards suggest busy service moments where faster checkout could matter.",
-            "evidence": [
-              "events:yes",
-              "bar_program:yes",
-              "gift_cards:yes"
-            ]
-          }
-        ],
-        "case_study_id": "four-corners",
-        "proof_line": "Four Corners published a claim of 6 minutes saved per table using sunday.",
-        "email_subject": "Faster table checkout",
-        "email_body": "Hello to the operations team at Holy Cow BBQ,\nNoticed your four Los Angeles venues, Toast setup, events, bar program, and gift cards. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, without an app download. It also works with your existing POS. One published case study, Four Corners, reported 6 minutes saved per table. Open to a brief conversation next week?\nBest,\n",
-        "call_opener": "Hi, I\u2019m reaching out because Holy Cow BBQ\u2019s Toast setup and busy service mix look like a strong fit for a table-first payment flow. Can I share a quick overview?",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -8485,37 +7080,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Two Boots operates twelve New York venues, creating a practical multi-location fit for table-side payment.",
-            "evidence": []
-          },
-          {
-            "point": "Observed Toast usage and large-party service suggest a workflow where faster bill settlement could help.",
-            "evidence": [
-              "pos:toast",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "Gift cards and a locations page indicate a broader guest flow across many sites.",
-            "evidence": [
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth in a published sunday case study.",
-        "email_subject": "Faster tableside pay",
-        "email_body": "Hello to the operations team at Two Boots,\n\nWith 12 New York venues and Toast already observed, sunday may be worth a look for tableside pay.\nIt also fits groups that handle large parties and guest gift-card activity across multiple locations.\nIn a published case study, Parched Hospitality Group reported 10% top-line revenue growth with sunday.\nOpen to a quick look?\nBest,\n",
-        "call_opener": "I\u2019m reaching out because Two Boots has 12 New York venues and observed Toast usage, which makes sunday relevant.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 43056
     },
     {
@@ -8670,41 +7234,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "True Food Kitchen shows online ordering through Olo and supports OpenTable reservations today.",
-            "evidence": [
-              "ordering:olo",
-              "reservations:opentable"
-            ]
-          },
-          {
-            "point": "The brand has private dining, large party, and event signals that suit one-table payment flows.",
-            "evidence": [
-              "private_dining:yes",
-              "large_party:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "Weekend brunch and a bar program suggest busy service periods where faster checkout matters.",
-            "evidence": [
-              "brunch:yes",
-              "bar_program:yes"
-            ]
-          }
-        ],
-        "case_study_id": "four-corners",
-        "proof_line": "Four Corners reported 6 minutes saved per table using sunday.",
-        "email_subject": "Faster table closeout",
-        "email_body": "Hello to the operations team at True Food Kitchen,\n\nTrue Food Kitchen\u2019s online ordering and OpenTable reservations suggest a busy guest journey across dine-in and takeout. With private dining, large parties, events, brunch, and a bar program, sunday can help guests scan, split, tip, and pay at the table on their phone in about 10 seconds, while integrating with the existing POS.\n\nFour Corners reported 6 minutes saved per table using sunday.\n\nBest,\nSunday",
-        "call_opener": "I\u2019m reaching out because your Olo ordering, OpenTable reservations, and event-heavy dining could fit sunday\u2019s table payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -8830,38 +7359,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Anassa Taverna operates three New York venues, making a unified guest payment flow timely.",
-            "evidence": []
-          },
-          {
-            "point": "The group shows active Resy reservations, plus private dining and brunch programming across locations.",
-            "evidence": [
-              "reservations:resy",
-              "private_dining:yes",
-              "brunch:yes"
-            ]
-          },
-          {
-            "point": "Gift cards and a locations page suggest multiple guest touchpoints where faster table payment fits.",
-            "evidence": [
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.",
-        "email_subject": "Faster table payment",
-        "email_body": "Hello to the operations team at null,\n\nI\u2019m reaching out because Anassa Taverna\u2019s three New York venues, Resy reservations, private dining, brunch, gift cards, and locations page point to a strong fit for sunday. sunday lets guests scan, see the live bill, split, tip, and pay on their phone in about 10 seconds, while working with the existing POS.\n\nCase study: Parched Hospitality Group published a 10% top-line revenue growth claim with sunday.\n\nBest,\n",
-        "call_opener": "Hi, I\u2019m calling because your New York group already shows Resy reservations, private dining, brunch, and gift cards across three venues.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -9026,38 +7523,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Del Frisco's Grille has five venues across New York, Dallas, and Los Angeles, supporting consistent service workflows.",
-            "evidence": []
-          },
-          {
-            "point": "Observed signals show Resy reservations, private dining, large parties, brunch, bar program, and events across locations.",
-            "evidence": [
-              "reservations:resy",
-              "private_dining:yes",
-              "large_party:yes",
-              "brunch:yes",
-              "bar_program:yes",
-              "events:yes"
-            ]
-          },
-          {
-            "point": "A published New York case study reports Parched Hospitality Group achieved 10% top-line revenue growth.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group in New York reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Service flow for Del Frisco's",
-        "email_body": "Hello to the operations team at Del Frisco's Grille,\n\nWe noticed your five venues across New York, Dallas, and Los Angeles, plus Resy reservations, private dining, large parties, brunch, a bar program, and events. sunday helps guests scan a QR code, see the live bill, split it, tip and pay on their phone in about 10 seconds, with no app download, while working with your existing POS. A New York case study reports Parched Hospitality Group delivered 10% top-line revenue growth.\n\nBest,\n",
-        "call_opener": "Noticed Del Frisco's Grille spans five venues with Resy, private dining, brunch, and events; worth a quick look at sunday?",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 17940
     },
     {
@@ -9199,37 +7664,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Zaytinya has reservations, private dining, brunch, events, and a visible bar program across locations.",
-            "evidence": [
-              "reservations:resy",
-              "private_dining:yes",
-              "brunch:yes",
-              "events:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "The group operates three venues in New York, Miami, and Los Angeles, supporting a multi-city service flow.",
-            "evidence": []
-          },
-          {
-            "point": "Sunday fits full-service groups needing faster pay-at-table experiences without replacing the existing POS setup.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Faster table pay",
-        "email_body": "Hello to the operations team at Zaytinya by Jos\u00e9 Andr\u00e9s,\n\nZaytinya\u2019s reservations, private dining, brunch, events, and bar program point to a busy, guest-facing operation across three cities. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, while working with the restaurant\u2019s existing POS. Parched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\n\n",
-        "call_opener": "Noticing Zaytinya\u2019s Resy reservations, private dining, brunch, events, and bar program across three cities, I thought sunday could fit your guest flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -9379,40 +7813,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Pink Taco operates four venues across New York, Miami, and Los Angeles, creating strong multi-location coordination needs.",
-            "evidence": []
-          },
-          {
-            "point": "Your site shows OpenTable reservations, private dining, brunch, and bar programming, all relevant to guest checkout flow.",
-            "evidence": [
-              "reservations:opentable",
-              "private_dining:yes",
-              "brunch:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "Your events page also shows ordering, gift cards, and additional location content, supporting streamlined digital guest experiences.",
-            "evidence": [
-              "ordering:olo",
-              "gift_cards:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group in New York published 10% top-line revenue growth with sunday.",
-        "email_subject": "Streamline Pink Taco checkout",
-        "email_body": "Hello to the operations team at Pink Taco,\n\nI\u2019m reaching out because Pink Taco has four venues across New York, Miami, and Los Angeles, plus OpenTable reservations, private dining, brunch, and bar programming. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, while integrating with the restaurant\u2019s existing POS. Parched Hospitality Group in New York published 10% top-line revenue growth with sunday.\n\nBest,\nSunday team",
-        "call_opener": "Hi team, I\u2019m calling because Pink Taco\u2019s multi-city setup and strong brunch, bar, and private-dining business point to a useful guest-payment workflow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -9554,39 +7954,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "OpenTable reservations plus large-party dining suggest a smoother table-close and payment flow matters.",
-            "evidence": [
-              "reservations:opentable",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "Weekend brunch and an active bar program create frequent checkouts and faster-turnover opportunities.",
-            "evidence": [
-              "brunch:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "Locations page confirms a multi-venue brand, aligning with sunday's group-level restaurant workflow.",
-            "evidence": [
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday, according to sunday's case study.",
-        "email_subject": "Faster table closeouts",
-        "email_body": "Hello to the operations team at The Henry,\n\nThe Henry\u2019s OpenTable reservations, large-party dining, brunch, and bar program point to busy service periods where faster table closeout can help. sunday lets guests scan a QR code, see the live bill, split it, tip, and pay on their phone in about 10 seconds, without an app download. It integrates with the restaurant\u2019s existing POS. Parched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\n",
-        "call_opener": "Calling because The Henry\u2019s OpenTable, large-party, brunch, and bar program suggest high-volume closeouts where QR pay can streamline service.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -9757,40 +8124,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Yardbird runs four venues across Miami, Dallas, and Los Angeles, fitting multi-location operations.",
-            "evidence": []
-          },
-          {
-            "point": "Observed private dining, events, large parties, brunch, and bar program suggest high table-turn volume.",
-            "evidence": [
-              "private_dining:yes",
-              "events:yes",
-              "large_party:yes",
-              "brunch:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "Reservations signals include Resy and SevenRooms, showing active hosted dining and booking workflows.",
-            "evidence": [
-              "reservations:resy",
-              "reservations:sevenrooms"
-            ]
-          }
-        ],
-        "case_study_id": "four-corners",
-        "proof_line": "Four Corners published a 6 minutes saved per table claim using sunday.",
-        "email_subject": "Streamline Yardbird Service",
-        "email_body": "Hello to the operations team at Yardbird,\n\nYardbird\u2019s four venues and hosted dining mix point to busy service flows across Miami, Dallas, and Los Angeles. sunday works with the existing POS and lets guests scan a QR code, see the live bill, split, tip and pay on their phone in about 10 seconds, with no app download. Four Corners published a 6 minutes saved per table claim using sunday.\n\nBest,\n\n",
-        "call_opener": "Hi, I\u2019m reaching out because Yardbird\u2019s multi-venue, event-heavy service profile aligns with sunday\u2019s QR pay-at-table workflow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -9915,38 +8248,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Three Los Angeles venues suggest a multi-location team that can standardize service across sites.",
-            "evidence": []
-          },
-          {
-            "point": "The locations page shows OpenTable reservations, event space, and an active bar program.",
-            "evidence": [
-              "locations_page:yes",
-              "reservations:opentable",
-              "events:yes",
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "The ordering signal points to Olo, indicating existing digital ordering workflows worth streamlining.",
-            "evidence": [
-              "ordering:olo"
-            ]
-          }
-        ],
-        "case_study_id": "four-corners",
-        "proof_line": "Four Corners published a claim of 6 minutes saved per table with sunday.",
-        "email_subject": "Streamline table payments",
-        "email_body": "Hello to the operations team at index.html,\n\nI\u2019m reaching out because El Cholo has 3 Los Angeles venues, plus OpenTable reservations, events, and a bar program. sunday helps guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, while working with the existing POS. Four Corners published a claim of 6 minutes saved per table with sunday.\n\nBest,\nTeam",
-        "call_opener": "Noticing three Los Angeles venues, OpenTable reservations, events, and a bar program, I wanted to share a quick fit for sunday\u2019s QR payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 7164
     },
     {
@@ -10137,37 +8438,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Salata operates twelve venues across Dallas and Los Angeles, making consistent guest payment flow important.",
-            "evidence": []
-          },
-          {
-            "point": "Observed Paytronix loyalty and gift cards suggest a connected guest journey worth extending at scale.",
-            "evidence": [
-              "loyalty:paytronix",
-              "gift_cards:yes"
-            ]
-          },
-          {
-            "point": "Locations and events pages indicate active multi-location and promotion-driven operations needing smooth table-side payment.",
-            "evidence": [
-              "locations_page:yes",
-              "events:yes"
-            ]
-          }
-        ],
-        "case_study_id": "lettuce",
-        "proof_line": "Lettuce Entertain You published a 550,000-email database result with sunday.",
-        "email_subject": "Guest payment flow",
-        "email_body": "Hello to the operations team at Salata,\n\nSalata\u2019s twelve venues across Dallas and Los Angeles show a multi-location operation where consistent guest payment flow matters. Your Paytronix loyalty, gift cards, locations page, and events activity suggest a connected guest journey. sunday lets guests scan a QR code, see the live bill, split it, tip and pay on their phone in about 10 seconds, without replacing your POS. In a published case study, Lettuce Entertain You built a 550,000-email database with sunday.\n\nBest,\n",
-        "call_opener": "Hi Salata team \u2014 I\u2019m reaching out because your multi-venue footprint and Paytronix loyalty signal a good fit for smoother guest payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 43056
     },
     {
@@ -10369,37 +8639,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Red Lobster has a locations page, which suggests a multi-venue operating environment suited to faster table payments.",
-            "evidence": [
-              "locations_page:yes"
-            ]
-          },
-          {
-            "point": "The menu shows a late-night happy hour bar program, where quick ordering and payment can reduce friction.",
-            "evidence": [
-              "bar_program:yes"
-            ]
-          },
-          {
-            "point": "Group dining appears on the site, indicating larger-party service where a QR bill flow can help.",
-            "evidence": [
-              "large_party:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth in its published sunday case study.",
-        "email_subject": "Faster table payments",
-        "email_body": "Hello to the operations team at Red Lobster Seafood Restaurants,\n\nWith 14 venues across New York, Miami, Dallas, and Los Angeles, sunday could fit a multi-location dining flow. Your late-night happy hour bar program and group dining pages suggest moments where quicker table payment may help service feel smoother. In the Parched case study, sunday reported 10% top-line revenue growth.\n\nBest,\n",
-        "call_opener": "I\u2019m reaching out because Red Lobster\u2019s multi-city footprint, bar program, and group dining pages suggest a strong fit for sunday\u2019s QR payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 50232
     },
     {
@@ -10590,38 +8829,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Morton's operates ten venues across New York, Miami, Dallas, and Los Angeles, suggesting coordination needs.",
-            "evidence": []
-          },
-          {
-            "point": "Reservations are handled through Resy, while private dining and large parties are clearly emphasized.",
-            "evidence": [
-              "reservations:resy",
-              "private_dining:yes",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "The website also highlights events and a locations page, supporting centralized guest communication.",
-            "evidence": [
-              "events:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Faster table payments",
-        "email_body": "Hello to the operations team at Morton's The Steakhouse,\n\nMorton's multi-city footprint, Resy reservations, private dining, large parties, and events point to a busy guest flow. sunday lets guests scan a QR code, see the live bill, split it, tip, and pay on their phone in about 10 seconds, while working with your existing POS. In a published case study, Parched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\nsunday",
-        "call_opener": "Hi, I\u2019m reaching out because Morton's multi-city operation and private dining focus suggest a strong fit for sunday\u2019s QR payment flow and guest experience.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 35880
     },
     {
@@ -10956,36 +9163,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Wolfgang Puck operates 29 venues across New York, Dallas, and Los Angeles, so a consistent guest payment flow matters.",
-            "evidence": []
-          },
-          {
-            "point": "Your restaurants publicly show OpenTable and SevenRooms reservations, suggesting guests already move between booking and dining touchpoints.",
-            "evidence": [
-              "reservations:opentable",
-              "reservations:sevenrooms"
-            ]
-          },
-          {
-            "point": "Private dining is listed on the website, which can benefit a faster mobile bill experience after service.",
-            "evidence": [
-              "private_dining:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth with sunday.",
-        "email_subject": "Guest payment flow",
-        "email_body": "Hello to the operations team at Wolfgang Puck,\n\nWith 29 venues across New York, Dallas, and Los Angeles, a consistent guest payment flow can support busy full-service service. Your site also shows OpenTable and SevenRooms reservations, plus private dining, which makes a fast phone-based bill experience relevant after service. sunday works with your existing POS and is already used by full-service restaurant groups.\n\nParched Hospitality Group reported 10% top-line revenue growth with sunday.\n\nBest,\n",
-        "call_opener": "Noticed Wolfgang Puck spans 29 venues and uses OpenTable and SevenRooms, so I thought this could be relevant for your operations team.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 104052
     },
     {
@@ -11120,39 +9297,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "OL'DAYS runs brunch across New York and Miami, which suits faster table-side QR ordering.",
-            "evidence": [
-              "brunch:yes"
-            ]
-          },
-          {
-            "point": "The group already uses Toast, aligning with sunday's POS integration approach for low-friction adoption.",
-            "evidence": [
-              "pos:toast"
-            ]
-          },
-          {
-            "point": "Gift cards, locations, and events suggest repeat visits and multiple service moments to streamline.",
-            "evidence": [
-              "gift_cards:yes",
-              "locations_page:yes",
-              "events:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published 10% top-line revenue growth with sunday.",
-        "email_subject": "Faster service at OL'DAYS",
-        "email_body": "Hello to the operations team at OL'DAYS,\n\nNoticed OL'DAYS runs brunch, gift cards, locations, and events across New York and Miami, with Toast already in place. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, without an app download, while working with the existing POS. Parched Hospitality Group published 10% top-line revenue growth with sunday.\n\nBest,\n\n",
-        "call_opener": "Hello to the operations team at OL'DAYS, I noticed your brunch, events, and multi-city setup, plus Toast on the menu side.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 14352
     },
     {
@@ -11391,39 +9535,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "1 Hotels has private dining across locations, which fits faster table-side payment and service flow.",
-            "evidence": [
-              "private_dining:yes"
-            ]
-          },
-          {
-            "point": "Events and large-party hosting suggest staff need a quicker way to close checks smoothly.",
-            "evidence": [
-              "events:yes",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "Your bar program and locations page indicate multi-space operations that benefit from one guest payment flow.",
-            "evidence": [
-              "bar_program:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published a 10% top-line revenue growth claim with sunday in New York.",
-        "email_subject": "Faster guest payment",
-        "email_body": "Hello to the operations team at 1 Hotels,\n\nsunday helps guests scan a QR code, view the live bill, split, tip, and pay on phone in about 10 seconds. It integrates with existing POS systems, and can support smoother service across private dining, events, and bar areas. Parched Hospitality Group published a 10% top-line revenue growth claim with sunday in New York.\n\nBest,\nYour team",
-        "call_opener": "Hi, I\u2019m reaching out because 1 Hotels\u2019 private dining, events, and bar program could benefit from faster guest payment flow across locations, especially with existing POS in place.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 60996
     },
     {
@@ -11742,38 +9853,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "SBE operates 27 venues across New York, Miami, and Los Angeles, creating a broad rollout opportunity.",
-            "evidence": []
-          },
-          {
-            "point": "The group shows private dining and large-party activity, which aligns with faster table-side payment flows.",
-            "evidence": [
-              "private_dining:yes",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "SBE publicly lists reservations through OpenTable and event programming across locations, supporting smoother guest turnover.",
-            "evidence": [
-              "reservations:opentable",
-              "events:yes",
-              "locations_page:yes"
-            ]
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group reported 10% top-line revenue growth in New York.",
-        "email_subject": "Faster table-side pay",
-        "email_body": "Hello to the operations team at SBE Restaurant Group,\n\nSBE\u2019s 27 venues across New York, Miami, and Los Angeles point to a strong rollout fit. Your private dining, large-party, and event activity, plus OpenTable reservations, suggest sunday could help guests scan, split, tip, and pay from a QR in about 10 seconds. The published Parched Hospitality Group case study reported 10% top-line revenue growth in New York.\n\nBest,\n",
-        "call_opener": "I\u2019m reaching out because SBE\u2019s multi-city venue footprint and event activity look well matched to sunday\u2019s QR payment flow.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 96876
     },
     {
@@ -11964,38 +10043,6 @@
           "confidence": 0.9
         }
       ],
-      "outreach": {
-        "why_now": [
-          {
-            "point": "Default operates multiple full-service venues across several cities, making faster table-side payment flow relevant.",
-            "evidence": []
-          },
-          {
-            "point": "Observed ordering, events, bar program, gift cards, locations, and large-party signals suggest active dine-in complexity.",
-            "evidence": [
-              "ordering:olo",
-              "events:yes",
-              "bar_program:yes",
-              "gift_cards:yes",
-              "locations_page:yes",
-              "large_party:yes"
-            ]
-          },
-          {
-            "point": "The group\u2019s New York base aligns with sunday\u2019s published case-study footprint in the same city.",
-            "evidence": []
-          }
-        ],
-        "case_study_id": "parched",
-        "proof_line": "Parched Hospitality Group published 10% top-line revenue growth with sunday in New York.",
-        "email_subject": "Table-side payment flow",
-        "email_body": "Hello to the operations team at Default,\n\nI\u2019m reaching out because Default spans 10 venues across New York, Miami, Dallas, and Los Angeles, with observed ordering, events, bar program, gift cards, locations, and large-party signals. sunday lets guests scan a QR code, see the live bill, split, tip, and pay on their phone in about 10 seconds, with no app download. Parched Hospitality Group published 10% top-line revenue growth with sunday in New York.\n\nBest,\n",
-        "call_opener": "Hi, I\u2019m calling because Default\u2019s multi-city, full-service footprint and observed dine-in signals make QR bill payment worth a look.",
-        "guard_passed": true,
-        "guard_errors": [],
-        "prompt_version": "outreach-v2",
-        "generation": "local-openai"
-      },
       "est_arr": 35880
     },
     {

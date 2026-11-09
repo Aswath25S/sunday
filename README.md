@@ -2,7 +2,7 @@
 
 A static restaurant prospect engine and competitor watch, with a local Python collection pipeline. Built in the `sunday` project root from `SPEC.md`.
 
-**Current state:** production static app with Overture + Foursquare data for four active cities and Chicago reference, Census 2023 metro counts, a resumable multi-venue website scan, guarded OpenAI outreach, 25 generated SQL questions, classified competitor announcements and period digests. The shortlist is provisional: human classification/grouping checks and detector labels remain outstanding. See [docs/MILESTONES.md](docs/MILESTONES.md).
+**Current state:** production static app with Overture + Foursquare data for four active cities and Chicago reference, Census 2023 metro counts, a resumable multi-venue website scan, 25 generated SQL questions, classified competitor announcements and period digests. The shortlist is provisional: human classification/grouping checks and detector labels remain outstanding. See [docs/MILESTONES.md](docs/MILESTONES.md).
 
 ## Run the app
 
@@ -31,7 +31,7 @@ The output is `web/out/`: plain HTML, CSS, JavaScript, JSON, Parquet, fonts and 
 - Config-driven scoring, conservative customer exclusion, domain grouping, official Overture adapter, Foursquare OS Places Parquet importer, Census adapter, robots-respecting crawler, HTML/PDF menu-price parsing, RSS collection, dedupe, page diff / Wayback / public job board / App Store adapters, human evaluation tools, and local AI cost reservations.
 - A six-step guided introduction and replay control.
 
-The snapshot includes 60 guarded OpenAI outreach drafts, generated period digests, 25 generated SQL questions and source-linked findings. Human accuracy and independent editorial acceptance remain pending. See [build report](docs/BUILD_REPORT.md).
+The snapshot includes generated period digests, 25 generated SQL questions and source-linked findings. Human accuracy and independent editorial acceptance remain pending. See [build report](docs/BUILD_REPORT.md).
 
 ## Local pipeline
 

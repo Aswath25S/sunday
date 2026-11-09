@@ -2,12 +2,13 @@
 import json
 import pytest
 
-def test_public_group_excludes_crawler_text_and_unapproved_draft():
+@pytest.mark.parametrize("approved", [False, True])
+def test_public_group_excludes_crawler_text_and_retired_drafts(approved):
     from radar.export.snapshot import public_group
     group={'id':'g','name':'Example','group_evidence':'private crawl body',
            'venue_rows':[{'id':'v','name':'Example','website':'https://example.org','lat':1,'lng':2,'city_id':'nyc','tel':'private','signals':[{'raw':'private'}],'group_evidence':'private'}],
            'signals':[{'type':'pos','value':'toast','url':'https://example.org','snippet':'word '*30,'confidence':.9}]*2,
-           'outreach':{'guard_passed':False,'email_body':'unsafe'}}
+           'outreach':{'guard_passed':approved,'email_body':'unsafe'}}
     result=public_group(group)
     assert 'private' not in json.dumps(result)
     assert 'outreach' not in result and 'group_evidence' not in result

@@ -140,7 +140,7 @@ export default function Prospects() {
         description={
           data._mock
             ? "Explore fictional restaurant groups to try the filters, scores, and profile pages in this preview."
-            : "Compare restaurant groups ranked by how well their needs match sunday’s payment tools. Filter by city, number of restaurants, or software provider, then open a group to review its score, sources, and any available email draft."
+            : "Compare restaurant groups ranked by how well their needs match sunday’s payment tools. Filter by city, number of restaurants, or software provider, then open a group to review its score and supporting sources."
         }
       />
       <section className="prospect-explainer" aria-labelledby="prospect-method-heading">
@@ -149,7 +149,7 @@ export default function Prospects() {
         <div className="prospect-method-grid">
           <div><h3>1. Check customer status</h3><p>Groups with a known sunday customer signal are excluded. “No signal found” means no match was detected in the collected evidence, not confirmed non-customer status.</p></div>
           <div><h3>2. Score fit and opportunity</h3><p>The score combines operational fit (60%) with sales opportunity (40%). Restaurant count, price level, point-of-sale compatibility, private dining, loyalty, and reservations contribute to the ranking.</p></div>
-          <div><h3>3. Prioritise for research</h3><p>Other pay-at-table providers reduce the score; local customer proof can add a bonus. Groups scoring at least {data.scoring.threshold} qualify. Profiles expose the calculation and sources; these are research priorities, not verified sales leads.</p></div>
+          <div><h3>3. Identify groups worth a sales conversation</h3><p>Other pay-at-table providers reduce the score; local customer proof can add a bonus. Groups scoring at least {data.scoring.threshold} qualify. Profiles expose the calculation and sources; these are research priorities, not verified sales leads.</p></div>
         </div>
         <Link className="source-link" href="/method/">Full methodology and coverage <ArrowUpRight size={14} /></Link>
       </section>

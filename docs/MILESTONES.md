@@ -9,7 +9,7 @@ The production app and local collection/generation pipeline work. Full research 
 | M2 Signals | Resumable robots-aware multi-venue domain scan, source snippets, HTML/PDF menu tests | ≥70% of all venues with websites fetched; human detector validation |
 | M3 Groups | Domain/text/override/name grouping, indexed conflation, propagated customer exclusion | Location-page address matching; independent 15-group accuracy check |
 | M4 Scoring | Config-driven scores, public-seed backtest without weight tuning, labelling tool | Human labels and measured field precision/recall |
-| M5 Outreach | 60 published, guarded local OpenAI drafts; cost ledger and dry run | Independent sales-copy review |
+| M5 Outreach | Retired at the user’s request; removed from UI, public exports and generation workflow | Not part of the current product |
 | M6 Cities | Four active markets, Chicago reference, Census counts, threshold/expansion code | No expansion needed under current yields; further candidates if future thresholds trigger |
 | M7 Competitors | 13 seeds, accessible primary-source backfill, paid batch classification, careers/discovery adapters, approval flow | Blocked newsrooms/RSS limit completeness; no verified historical page changes or collected relevant roles |
 | M8 Digests | All 68 periods generated/empty as appropriate; reference checks; historical selector; custom dates; printable brief | Independent editorial review |

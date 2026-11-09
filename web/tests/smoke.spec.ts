@@ -23,7 +23,7 @@ test('filters and lead score explanations work',async({page})=>{
 test('DuckDB runs a query entirely from static assets',async({page})=>{await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());await page.goto('/ask/');await page.getByRole('button',{name:'Run SQL',exact:true}).click();await expect(page.getByRole('status')).toContainText('ran entirely in your browser',{timeout:45000});await expect(page.locator('.query-error')).toHaveCount(0);await page.getByLabel('SQL query').fill('SELECT * FROM v_groups; DROP TABLE v_groups');await page.getByRole('button',{name:'Run SQL',exact:true}).click();await expect(page.locator('.query-error')).toBeVisible()});
 test('digest custom ranges and tour work',async({page})=>{await page.goto('/digest/');await page.getByRole('button',{name:'Custom',exact:true}).click();await page.getByLabel('Start date').fill('2020-01-01');await page.getByLabel('End date').fill('2020-01-02');await expect(page.getByRole('heading',{name:'No events in this window'})).toBeVisible();await page.getByRole('button',{name:'Replay guided tour'}).click();for(let i=0;i<5;i++)await page.getByRole('button',{name:'Next',exact:true}).click();await expect(page.getByRole('dialog')).toContainText('Explore the data yourself');await page.getByRole('button',{name:'Explore on my own'}).click();await expect(page.getByRole('dialog')).toBeHidden()});
 test('capture desktop and mobile home',async({page})=>{await page.setViewportSize({width:1440,height:1000});await page.goto('/');if(await page.getByLabel('Dismiss tour invitation').isVisible())await page.getByLabel('Dismiss tour invitation').click();await page.screenshot({path:'test-results/home-desktop.png',fullPage:true});await page.setViewportSize({width:375,height:950});await page.screenshot({path:'test-results/home-mobile.png',fullPage:true})});
-test('historical digests and generated outreach are published',async({page})=>{
+test('historical digests and focused prospect profiles are published',async({page})=>{
   await page.goto('/digest/');
   const period=page.getByRole('combobox',{name:'Digest period'});
   await period.click();
@@ -31,7 +31,9 @@ test('historical digests and generated outreach are published',async({page})=>{
   const previous=data.digests.filter(d=>d.period_type==='month')[1];
   await page.getByRole('option').nth(1).click();
   await expect(page.getByRole('heading',{name:previous.headline,exact:true})).toBeVisible();
-  const prospect=data.groups.find(g=>g.outreach?.guard_passed)!;
+  const prospect=data.groups[0];
   await page.goto(`/prospects/${prospect.slug}/`);
-  await expect(page.getByText(prospect.outreach!.email_subject,{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Why this score?',exact:true})).toBeVisible();
+  await expect(page.locator('#outreach, #proof')).toHaveCount(0);
+
 });
