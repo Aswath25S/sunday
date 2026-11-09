@@ -250,12 +250,12 @@ export function GroupTable({
               </td>
               <td>
                 <Link
-                  className="row-arrow"
+                  className="row-profile-link"
                   prefetch={false}
                   aria-label={"View " + g.name}
                   href={"/prospects/" + g.slug + "/"}
                 >
-                  <ArrowUpRight size={18} />
+                  <span className="row-arrow"><ArrowUpRight size={18} /></span>
                 </Link>
               </td>
             </tr>

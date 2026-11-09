@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import dynamic from "next/dynamic";
 import {
   Search,
+  Check,
   MapPin,
   List,
   Map as MapIcon,
@@ -244,6 +245,7 @@ export default function Prospects() {
             checked={privateDining}
             onChange={(e) => setPrivate(e.target.checked)}
           />
+          <Check className="filter-check" size={16} aria-hidden="true" />
           Private dining
         </label>
         <label className="filter-toggle">
@@ -253,6 +255,7 @@ export default function Prospects() {
             checked={loyalty}
             onChange={(e) => setLoyalty(e.target.checked)}
           />
+          <Check className="filter-check" size={16} aria-hidden="true" />
           Loyalty
         </label>
       </fieldset>

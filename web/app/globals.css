@@ -17,6 +17,9 @@
   --shadow-1: 0 6px 30px #0002;
   --control-height: 43px;
   --target-min: 24px;
+  --dialog-gutter: 20px;
+  --dialog-width: 680px;
+  --dialog-max-height: 90dvh;
   --radius-pill: 999px;
   --text-caption: 0.75rem;
   --text-small: 0.875rem;
@@ -3429,3 +3432,62 @@ a.company-icon:hover { background: var(--accent); color: var(--bg); }
 .question-chip.selected:hover { transform: translateY(-2px); }
 summary { min-height: var(--target-min); transition: color var(--dur-fast) var(--ease-out); }
 summary:hover { color: var(--accent); }
+
+/* Follow-up: clear navigation, grouped filters, and whole-row profile links. */
+.prospect-row { position: relative; cursor: pointer; }
+.prospect-row td { transition: background-color var(--dur-fast) var(--ease-out); }
+.prospect-row:hover td, .prospect-row:focus-within td { background: var(--surface); }
+.shortlist-section .prospect-row:hover td { color: var(--ink); }
+.prospect-row .row-profile-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.prospect-row .group-name { position: relative; z-index: 2; }
+.prospect-row .row-profile-link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--radius-sm); }
+.score-button:hover { color: inherit; }
+.filter-checkboxes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; border: 0; padding: 0; margin: 16px 0 24px; min-width: 0; }
+.filter-checkboxes .filter-toggle { position: relative; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); min-height: var(--control-height); cursor: pointer; transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.filter-checkboxes .filter-toggle:has(input:checked) { border-color: var(--accent); color: var(--accent); }
+.filter-checkboxes .filter-toggle:hover { background: var(--surface); }
+.filter-checkboxes input { appearance: none; width: 18px; height: 18px; margin: 0; padding: 0; border: 1px solid var(--muted); border-radius: 4px; background: var(--bg); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.filter-checkboxes input:checked { background: var(--accent); border-color: var(--accent); }
+.filter-checkboxes .filter-check { position: absolute; left: 13px; top: 50%; transform: translateY(-50%) scale(.8); color: var(--bg); opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.filter-checkboxes input:checked + .filter-check { opacity: 1; transform: translateY(-50%) scale(1); }
+.market-count-note { font-size: var(--text-small); margin: 16px 0 24px; max-width: 900px; }
+.tour-navigation { display: flex; gap: 12px; flex-wrap: wrap; }
+.tour-navigation .button:disabled { cursor: not-allowed; }
+.tour-bottom { flex-wrap: wrap; gap: 24px; }
+.tour-modal h2 { text-wrap: balance; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.contact-links a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow-wrap: anywhere; min-width: 0; }
+.contact-links a:hover { border-color: var(--accent); color: var(--accent); }
+.about-card h2:not(:first-child) { margin-top: 32px; }
+.site-header { view-transition-name: site-header; }
+::view-transition-group(root) { animation-duration: var(--dur-base); animation-timing-function: var(--ease-out); }
+::view-transition-old(root) { animation: route-out var(--dur-base) var(--ease-out) both; }
+::view-transition-new(root) { animation: route-in var(--dur-base) var(--ease-out) both; }
+::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; }
+::view-transition { pointer-events: none; }
+@keyframes route-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes route-out { from { opacity: 1; } to { opacity: 0; } }
+@media (max-width: 650px) {
+  .tour-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tour-navigation .button { padding: 10px 8px; gap: 8px; white-space: normal; }
+  .filter-checkboxes { gap: 12px; }
+  .contact-links a { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(root) { animation: none !important; }
+  .filter-checkboxes input, .filter-checkboxes label, .prospect-row td { transition: none; }
+}
+
+@media (max-width: 650px) {
+  .prospect-row td:last-child { position: static; }
+  .prospect-row .row-arrow { position: absolute; right: 18px; bottom: 22px; }
+}
+.shared-dialog { position: fixed; inset: 0; margin: auto; width: calc(100% - 2 * var(--dialog-gutter)); max-width: var(--dialog-width); max-height: var(--dialog-max-height); height: fit-content; }
+.button { max-width: 100%; min-width: 0; }
+@media (max-width: 650px) { .button { white-space: normal; text-align: center; } }
+.prospect-table td[data-label="Score"] { text-align: right; }
+.prospect-table .score-button { display: inline-flex; }
+.row-profile-link:hover, .row-profile-link:focus-visible { color: var(--accent); }
+.row-profile-link:hover .row-arrow { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.ask-teaser:hover { transform: translateY(-2px); }
+@media (max-width: 650px) { .prospect-table td[data-label="Score"] { text-align: left; } }

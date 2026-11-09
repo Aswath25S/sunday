@@ -91,7 +91,7 @@ Current reduced-motion CSS disables animations, transitions and smooth scrolling
 | Input / select | 43px high; 9px radius; 16px text. Shared Select replaces native dropdowns, with the same control height and readable mobile values |
 | Table | Prospect cells use a 78px nominal height on desktop. Mobile prospects use cards; other wide tables scroll inside their container |
 | Icons | `lucide-react`; commonly 14–18px next to labels and 25px on feature cards. Keep the SVG icon approach |
-| Score | Plain score plus explicit Why? button opens the shared Dialog |
+| Score | Plain score in lists; “Why this score?” lives on each group profile |
 | KPI | Shared `Stat` component has a focus/hover/tap explanation, Escape dismissal, and no SQL action |
 
 ## Breakpoints and targets
@@ -107,3 +107,9 @@ Spacing base and scale; remaining card/large radius roles; second elevation role
 ## Review implementation — 7 November 2026
 
 The first polish pass standardises existing values: `--radius-sm: 9px` for controls, `--radius-md: 18px` for panels, `--control-height: 43px`, `--dur-fast: 180ms`, `--dur-base: 200ms`, `--ease-out: ease`, `--focus: var(--accent)` (white on inverse chrome), and `--shadow-1: 0 6px 30px #0002`. The shared select uses these tokens, keeps selected text visible in a two-column mobile filter layout, and supports keyboard navigation. Interactive targets use `--target-min: 24px`. Hash navigation is instant. The mobile tour invitation occupies normal document flow so it cannot cover page content. Other TBD roles above remain unresolved rather than claimed as fully standardised.
+
+## User feedback — 9 November 2026
+
+The tour uses plain task-based instructions with Previous and Next controls. Navigable prospect rows highlight on hover/focus and open the group profile; score explanations live on that profile. Checkbox filters form their own semantic row and transition checked state using the existing fast duration. Route navigation uses one shared cross-fade with the base duration/easing, persistent header, native view-transition support, a fallback content fade and an instant reduced-motion path. About describes the builder’s motivation and supplied contact links. No ranking weights, source records, or research acceptance status changed.
+
+Dialog viewport bounds: `--dialog-gutter: 20px`, `--dialog-width: 680px`, `--dialog-max-height: 90dvh`; native dialogs use fixed positioning and scroll internally when content is tall.

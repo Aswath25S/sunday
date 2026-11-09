@@ -41,7 +41,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 - **B-10** Numbers, currency and percentages are right-aligned and use tabular figures; text columns are left-aligned. *Check: audit:table-numeric-align*
 - **B-11** All tables share one header style, one row height and one cell padding. *Check: audit:table-consistency*
-- **B-12** Every number shows the same format for the same kind of value everywhere (decimals, units, thousands separators, currency position). Every live or tabular value carries its unit; dates and numbers go through shared formatters. *Check: visual*
+- **B-12** Every number shows the same format for the same kind of value everywhere (decimals, units, thousands separators, currency position). Every live or tabular value carries its unit; metric labels identify what is counted and its time or geographic scope, explaining unfamiliar terms nearby. Dates and numbers go through shared formatters. *Check: visual*
 
 ## Forms and dropdowns
 
@@ -98,7 +98,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 - **R-05** Tabular data is a real `<table>`; tables whose rows expand, filter or sort use fixed column widths so columns never shift. *Check: visual*
 - **R-06** Expandable rows: the whole row toggles, a labelled chevron button carries `aria-expanded`/`aria-controls`, inner links still navigate, the open row keeps its highlighted surface, and the detail row takes no hover state. *Check: visual*
-- **R-07** A row that leads to a detail page is clickable across its full width and also shows one consistent visible action. *Check: visual*
+- **R-07** A row that leads to a detail page highlights on hover and keyboard focus, opens the same destination from its full width, and shows one consistent visible link. Preserve native link behavior for keyboard activation, modified clicks and open-in-new-tab. *Check: visual*
 - **R-08** Numbers are displayed as plain values, never styled as links or buttons; the action lives on an explicit control. *Check: visual*
 - **R-15** Any colour that carries meaning has a legend from one shared Legend component, and the same colour means the same thing everywhere. *Check: visual*
 - **R-21** Tables show only scan-critical columns; secondary detail lives in an expandable row, a disclosure or the detail page. *Check: visual*
@@ -119,9 +119,14 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 - **R-01** Expand/collapse comes from one shared Collapse component that animates open *and* closed, makes closed content inert, and snaps under reduced motion; never a conditional render or a native `<details>` jump. *Check: visual*
 - **R-02** A disclosure or menu chevron is one icon rotated with `transform`, using the same duration and easing token as the content it reveals. *Check: visual*
 - **R-03** Menus, sheets and overlays animate both entry and exit: they stay mounted with their last content until the exit finishes, are inert when closed, and their shadow transitions with them. *Check: visual*
-- **R-04** Route changes use one cross-fade on the motion tokens: persistent chrome (header, nav) stays still, clicks are never blocked, reduced motion makes it instant, and every in-site link goes through the router so all navigations behave the same. *Check: visual*
+- **R-04** Route changes use one shared cross-fade on the motion tokens (a fallback fade where native transitions are unavailable): persistent chrome (header, nav) stays still, clicks are never blocked, reduced motion makes it instant, and every in-site link goes through the router so all navigations behave the same. *Check: visual*
 - **R-22** Open/selected state can be restored from the URL, but the UI updates locally first; syncing the URL never delays an animation. *Check: visual*
 
 ### Responsive
 
 - **R-16** On phones a desktop side panel becomes a bottom sheet (dialog role, safe-area padding, close button). *Check: visual*
+
+### Guided flows and filter groups
+
+- **R-23** Multi-step tours provide labelled Previous and Next controls, expose the current step, disable Previous on the first step, and keep controls reachable without overflow on phones. Each step names the task and tells the user what to do in plain language. *Check: visual*
+- **R-24** Group filter controls by interaction type with a semantic label; checkbox/toggle filters occupy a distinct responsive group, update immediately, and use consistent checked, unchecked, hover and focus transitions that respect reduced motion. *Check: visual*

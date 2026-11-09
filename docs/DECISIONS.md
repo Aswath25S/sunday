@@ -1,3 +1,7 @@
+# Product presentation update — 9 November 2026
+
+User-requested refinements: clearer tour with Previous/Next; explicit competitor-announcement and metro-area Census labels; homepage emphasis on estimated sales potential; whole-row prospect navigation; score explanations on the group profile; separate checkbox filters; shared route transitions; and an About page explaining Aswath Suresh’s application and supplied contact links. The Census figure is the wider metropolitan-area sit-down restaurant establishment count, not the sampled venue count. These changes do not complete any pending human research acceptance. Changes remain uncommitted for user review.
+
 # Product presentation update — 7 November 2026
 
 The user identified sunday’s founders as the audience and requested removal of the repeated “Show SQL” controls. The homepage introduction now focuses on outreach and competitor developments. SQL popovers and links have been removed from the product pages, including KPI tooltips. The dedicated Ask page retains its prepared answers and query editor. This explicit user request supersedes the specification’s requirement for a “Show SQL” control beside every KPI. Source links and score explanations remain available.

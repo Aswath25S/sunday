@@ -1,48 +1,37 @@
 import Link from "next/link";
+import { ArrowUpRight, Github, Linkedin, Mail, Globe } from "lucide-react";
 import { PageHeading, Button } from "@/components/ui";
+const role = "https://careers.sundayapp.com/jobs/8430086-founder-s-associate-data-ai-full-time-or-vie-for-eligible-candidates";
 export const metadata = {
-  title: "About Table Radar",
-  description:
-    "Learn why Table Radar was built for sunday and how it uses public data to find restaurant groups and follow competitors.",
+  title: "Why I built Table Radar — Aswath Suresh",
+  description: "A project by Aswath Suresh for his application to sunday’s Founder’s Associate, Data & AI role: turning public restaurant and competitor data into a useful working product.",
 };
 export default function Page() {
-  return (
-    <div className="container page-body">
-      <PageHeading
-        eyebrow="ABOUT TABLE RADAR"
-        title="About Table Radar"
-        description="Learn why this independent demo was built for sunday. See how it helps identify restaurant groups to contact, follow competitor news, and explore public data."
-      />
-      <article className="about-card">
-        <h2>What this project helps you do</h2>
-        <p>
-          Which restaurant groups look like a natural fit for sunday, and what
-          is changing in the market around them?
-        </p>
-        <p>
-          Table Radar brings the evidence into the workflow: find venues in open
-          data, read how they operate, check for existing customers, and make
-          the ranking easy to inspect. Competitor context sits alongside it, so
-          a sales priority can be understood in the wider market.
-        </p>
-        <p>
-          This build is a local, static product with a preliminary real-data
-          snapshot. Venue records come from Overture Maps and Foursquare OS Places, operational signals
-          from a bounded website sample, and competitor events from
-          primary-source announcements. Complete collection, human evaluation
-          and review are still required before sales use.
-        </p>
-        <Button href="/method/">See how it works</Button>
-        <div className="about-note">
-          <div className="eyebrow">INDEPENDENT DEMO</div>
-          <p style={{ marginTop: 15 }}>
-            Built for the Founder’s Associate, Data & AI application at sunday.
-            Not affiliated with or endorsed by sunday. Built from public, openly
-            licensed data. No sunday brand assets or internal data are used.
-          </p>
-          <p>The builder’s name and public links have not been configured.</p>
+  return <div className="container page-body">
+    <PageHeading eyebrow="ABOUT THIS PROJECT" title="Why I built Table Radar"
+      description="I’m Aswath Suresh. I built this project as part of my application for the Founder’s Associate, Data & AI role at sunday, to show how I approach a business question and turn data into a working product." />
+    <article className="about-card">
+      <h2>Start with a useful business question</h2>
+      <p>Which restaurant groups should sunday research for its next sales conversations, and what are competitors announcing?</p>
+      <p>I wanted to make those questions practical: a shortlist you can filter, restaurant profiles with evidence you can check, and competitor news you can read by period. The aim is to help someone decide what to investigate next, with the reasoning close at hand.</p>
+      <h2>Why this project fits the role</h2>
+      <p>The role brings together business analysis, competitive research, and building useful tools with data and AI. I built Table Radar to demonstrate that combination through a product you can explore, rather than describing it only in an application.</p>
+      <p>The project connects public restaurant records and website evidence to group rankings, uses AI at build time to help prepare summaries and outreach, and makes the collected data available for questions in the browser.</p>
+      <a className="source-link" href={role} target="_blank" rel="noreferrer">Read the role description <ArrowUpRight size={16} /></a>
+      <h2>What I’d validate next</h2>
+      <p>This is an independent prototype with a preliminary real-data snapshot. I’d next check the restaurant groupings and website signals with people who know the market, review the outreach with a sales team, and test whether the ranking helps them find worthwhile conversations. The current scores are research priorities, not proven sales outcomes.</p>
+      <Button href="/method/">Review the sources and limitations</Button>
+      <section className="about-note" aria-labelledby="contact-heading">
+        <div className="eyebrow">BUILT BY ASWATH SURESH</div>
+        <h2 id="contact-heading">Let’s connect</h2>
+        <div className="contact-links">
+          <a href="https://www.linkedin.com/in/aswathsuresh25/" target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn <ArrowUpRight size={16} /></a>
+          <a href="https://github.com/Aswath25S" target="_blank" rel="noreferrer"><Github size={18} /> GitHub <ArrowUpRight size={16} /></a>
+          <a href="https://aswath.app/" target="_blank" rel="noreferrer"><Globe size={18} /> Portfolio <ArrowUpRight size={16} /></a>
+          <a href="mailto:aswathsureshjhu@gmail.com" aria-label="Email Aswath at aswathsureshjhu@gmail.com"><Mail size={18} /> Email</a>
         </div>
-      </article>
-    </div>
-  );
+        <p>Built independently for my application. Not affiliated with or endorsed by sunday. Uses public data; no sunday internal data or brand assets.</p>
+      </section>
+    </article>
+  </div>;
 }
