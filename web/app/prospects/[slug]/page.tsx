@@ -108,14 +108,14 @@ export default async function Page({
           <div className="eyebrow">OPERATIONAL FIT</div>
           <b>
             {g.fit ?? "—"}
-            <small style={{ fontSize: 14, color: "#888" }}> / 100</small>
+            <small className="score-unit"> / 100</small>
           </b>
         </div>
         <div>
           <div className="eyebrow">OPPORTUNITY</div>
           <b>
             {g.opportunity ?? "—"}
-            <small style={{ fontSize: 14, color: "#888" }}> / 100</small>
+            <small className="score-unit"> / 100</small>
           </b>
         </div>
         <div>
@@ -129,7 +129,7 @@ export default async function Page({
           {[
             ["why", "Reasons to consider this group"],
             ["operations", "Operations and software"],
-            ["score", "Score calculation"],
+            ["score", "Why this score?"],
             ["venues", "Restaurant locations"],
             ["proof", "Customer example"],
             ["outreach", "Email draft and call opener"],
@@ -194,7 +194,8 @@ export default async function Page({
             </p>
           </section>
           <section className="article-section" id="score">
-            <h2>How the score is calculated</h2>
+            <h2>Why this score?</h2>
+            <p>The score combines operational fit (60%) and sales opportunity (40%), then applies the competitor adjustment and any local customer proof bonus. Missing website evidence does not establish that a feature is absent.</p>
             <div className="score-breakdown">
               {[
                 ["Fit", g.fit, data.scoring.fit],

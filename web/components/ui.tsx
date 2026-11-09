@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useId, useRef, useEffect, type CSSProperties } from "react";
 import {
   ArrowUpRight,
+  ArrowRight,
   Copy,
   Check,
   X,
@@ -112,15 +113,41 @@ export function Stat({
   caption: string;
   detail: string;
 }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [position, setPosition] = useState<CSSProperties>({ position: "fixed", left: 16, top: 0, width: "min(240px, calc(100vw - 32px))" });
+  const show = () => {
+    const box = trigger.current?.getBoundingClientRect();
+    if (box) {
+      const width = Math.min(240, innerWidth - 32);
+      setPosition({ position: "fixed", width, left: Math.max(16, Math.min(box.left - width / 2, innerWidth - width - 16)),
+        ...(box.top > 180 ? { top: "auto", bottom: innerHeight - box.top + 8 } : { top: box.bottom + 8, bottom: "auto" }) });
+    }
+    setOpen(true);
+  };
+  useEffect(() => {
+    if (!open) return;
+    const hide = () => setOpen(false);
+    const outside = (event: PointerEvent) => { if (!trigger.current?.contains(event.target as Node)) hide(); };
+    const reposition = () => { if (document.activeElement === trigger.current) show(); else hide(); };
+    window.addEventListener("scroll", reposition, true);
+    window.addEventListener("resize", reposition);
+    document.addEventListener("pointerdown", outside);
+    return () => { window.removeEventListener("scroll", reposition, true); window.removeEventListener("resize", reposition); document.removeEventListener("pointerdown", outside); };
+  }, [open]);
   return (
     <div className="stat">
       <div className="stat-caption">
         {caption}
-        <span className="info-wrap">
-          <button aria-label={"About " + caption} className="info-button">
+        <span className="info-wrap" data-open={open} onMouseEnter={show} onMouseLeave={() => setOpen(false)}>
+          <button ref={trigger} aria-label={"About " + caption} className="info-button"
+            aria-describedby={open ? id : undefined} aria-expanded={open}
+            onFocus={event => { if (event.currentTarget.matches(":focus-visible")) show(); }} onBlur={() => setOpen(false)}
+            onClick={() => open ? setOpen(false) : show()} onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}>
             <Info size={14} />
           </button>
-          <span className="info-popover">
+          <span className="info-popover" style={position} id={id} role="tooltip">
             {detail}
             <br />
             {data._mock ? "Illustrative data. " : ""}As of {data.as_of}.
@@ -132,79 +159,10 @@ export function Stat({
   );
 }
 export function Score({ group }: { group: Group }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button
-        className="score-button"
-        onClick={() => setOpen(true)}
-        aria-label={"Why " + group.name + " scores " + group.total}
-      >
-        <strong>{group.total ?? "—"}</strong>
-        <span className="score-track">
-          <i style={{ width: Math.min(group.total || 0, 100) + "%" }} />
-        </span>
-        <span className="why">Why?</span>
-      </button>
-      {open && (
-        <div className="modal-backdrop" onClick={() => setOpen(false)}>
-          <section
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Score breakdown"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              aria-label="Close breakdown"
-              className="icon-button modal-close"
-              onClick={() => setOpen(false)}
-            >
-              <X size={20} />
-            </button>
-            <div className="eyebrow">Score explained</div>
-            <h2>{group.name}</h2>
-            <div className="score-equation">
-              <span>
-                {group.fit}
-                <small>Fit × 0.6</small>
-              </span>
-              <b>+</b>
-              <span>
-                {group.opportunity}
-                <small>Opportunity × 0.4</small>
-              </span>
-              <b>→</b>
-              <span className="pink-text">
-                {group.total}
-                <small>Total score</small>
-              </span>
-            </div>
-            <p>
-              Competition multiplier: <b>{group.competition_mult ?? 1}×</b> ·
-              Local proof bonus: <b>{group.proof_bonus ?? 0}</b>
-            </p>
-            <div className="detail-list">
-              {Object.entries(data.scoring.fit).map(([k, v]) => (
-                <div key={k}>
-                  <span>{label(k)} fit weight</span>
-                  <b>{v * 100}%</b>
-                </div>
-              ))}
-            </div>
-            <p className="muted">
-              {data._mock
-                ? "Illustrative features for testing the scoring formula."
-                : "Derived from website signals. Missing evidence does not mean a feature is absent."}
-            </p>
-            <Link className="button" href={"/prospects/" + group.slug + "/"}>
-              See group evidence <ArrowUpRight size={16} />
-            </Link>
-          </section>
-        </div>
-      )}
-    </>
-  );
+  return <span className="score-button" aria-label={"Score " + (group.total ?? "unknown") + " out of 100"}>
+    <strong>{group.total ?? "—"}</strong>
+    <span className="score-track" aria-hidden="true"><i style={{ width: Math.min(group.total || 0, 100) + "%" }} /></span>
+  </span>;
 }
 export function GroupTable({
   groups,
@@ -224,10 +182,10 @@ export function GroupTable({
       <table className={"prospect-table " + (compact ? "compact" : "")}>
         <thead>
           <tr>
-            <th>#</th>
+            <th className="numeric">#</th>
             <th>Restaurant group</th>
             <th>City</th>
-            <th>Venues</th>
+            <th className="numeric">Venues</th>
             <th>POS</th>
             {!compact && (
               <>
@@ -236,10 +194,10 @@ export function GroupTable({
               </>
             )}
             <th>Score</th>
-            <th>
+            <th className="numeric">
               Est. ARR{" "}
               <span title="Subscription at list price; excludes payment revenue.">
-                ⓘ
+                <Info size={14} aria-label="Subscription at list price; excludes payment revenue." />
               </span>
             </th>
             <th>
@@ -249,7 +207,7 @@ export function GroupTable({
         </thead>
         <tbody>
           {groups.map((g, i) => (
-            <tr key={g.id}>
+            <tr key={g.id} className="prospect-row">
               <td data-label="Rank" className="rank">
                 {String(i + 1).padStart(2, "0")}
               </td>
@@ -257,6 +215,7 @@ export function GroupTable({
                 <Link
                   href={"/prospects/" + g.slug + "/"}
                   className="group-name"
+                  prefetch={false}
                 >
                   {g.name}
                 </Link>
@@ -268,7 +227,7 @@ export function GroupTable({
                 </small>
               </td>
               <td data-label="City">{g.city}</td>
-              <td data-label="Venues">{g.venues}</td>
+              <td className="numeric" data-label="Venues">{g.venues}</td>
               <td data-label="POS">
                 <span className="vendor">
                   <i />
@@ -292,6 +251,7 @@ export function GroupTable({
               <td>
                 <Link
                   className="row-arrow"
+                  prefetch={false}
                   aria-label={"View " + g.name}
                   href={"/prospects/" + g.slug + "/"}
                 >

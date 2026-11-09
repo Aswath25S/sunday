@@ -1,4 +1,5 @@
 "use client";
+import { Select } from "./select";
 import { useState, useEffect, useMemo } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -149,13 +150,14 @@ export default function Prospects() {
                   Venues in scope <b>{c.venues_total}</b>
                 </span>
                 <span>
-                  Metro full-service count{" "}
-                  <b>{c.market_full_service_establishments ?? "—"}</b>
+                  Sit-down restaurants across the metro area{" "}
+                  <b>{c.market_full_service_establishments?.toLocaleString("en-US") ?? "—"}</b>
                 </span>
               </div>
             </button>
           ))}
       </div>
+      <p className="market-count-note muted">Metro-area counts come from the 2023 US Census and cover the city and surrounding communities. They count sit-down restaurant establishments across that wider area, not just the locations sampled here.</p>
       <div className="page-toolbar">
         <div className="eyebrow">FIND YOUR NEXT GROUP</div>
       </div>
@@ -170,7 +172,7 @@ export default function Prospects() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <select
+        <Select
               disabled={!loaded}
           aria-label="City"
           value={city}
@@ -184,8 +186,8 @@ export default function Prospects() {
                 {c.name}
               </option>
             ))}
-        </select>
-        <select
+        </Select>
+        <Select
               disabled={!loaded}
           aria-label="POS vendor"
           value={pos}
@@ -198,8 +200,8 @@ export default function Prospects() {
               {label(p)}
             </option>
           ))}
-        </select>
-        <select
+        </Select>
+        <Select
               disabled={!loaded}
           aria-label="Minimum venues"
           value={min}
@@ -210,8 +212,8 @@ export default function Prospects() {
               {n}+ venues
             </option>
           ))}
-        </select>
-        <select
+        </Select>
+        <Select
               disabled={!loaded}
           aria-label="Price band"
           value={price}
@@ -221,8 +223,8 @@ export default function Prospects() {
           {["$", "$$", "$$$", "$$$$"].map((p) => (
             <option key={p}>{p}</option>
           ))}
-        </select>
-        <select
+        </Select>
+        <Select
               disabled={!loaded}
           aria-label="Existing competition"
           value={competition}
@@ -231,7 +233,10 @@ export default function Prospects() {
           <option value="all">Any competition</option>
           <option value="yes">Other pay-at-table</option>
           <option value="no">No competitor signal</option>
-        </select>
+        </Select>
+      </div>
+      <fieldset className="filter-checkboxes">
+        <legend className="sr-only">Website signals to include</legend>
         <label className="filter-toggle">
           <input
               disabled={!loaded}
@@ -250,7 +255,7 @@ export default function Prospects() {
           />
           Loyalty
         </label>
-      </div>
+      </fieldset>
       <div className="filter-count">
         <span>
           {filtered.length} groups ·{" "}

@@ -1,0 +1,44 @@
+{
+  "url": "http://127.0.0.1:3000",
+  "routes": [
+    "/",
+    "/prospects/",
+    "/competitors/",
+    "/digest/",
+    "/brief/",
+    "/ask/",
+    "/findings/",
+    "/method/",
+    "/about/",
+    "/prospects/planta-new-york-9f5d1f/",
+    "/prospects/blue-sushi-sake-grill-privacy-policy-flagship-restaurant-group-cf67ab/",
+    "/competitors/toast/",
+    "/competitors/square/"
+  ],
+  "maxRoutes": 20,
+  "spacingBase": 4,
+  "spacingAllow": [
+    1,
+    2
+  ],
+  "maxFontSizes": 8,
+  "maxRadii": 5,
+  "maxButtonVariants": 5,
+  "maxInputVariants": 2,
+  "maxDurations": 3,
+  "minTapTarget": 24,
+  "banNativeSelect": true,
+  "bannedChars": "\u2192\u2190\u2191\u2193\u2197\u2198\u2199\u2196\u21e2\u21e0\u27f6\u27f5\u279c\u2794\u279d\u25be\u25bc\u25b2\u25b4\u25b8\u25ba\u25c2\u25c4\u203a\u2039\u00bb\u00ab\u2713\u2714\u2715\u2716",
+  "ignoreSelectors": [
+    ".maplibregl-map",
+    ".leaflet-container",
+    "canvas",
+    "pre",
+    "code",
+    "nextjs-portal",
+    ".sr-only",
+    ".strip-separator"
+  ],
+  "openPopovers": 4,
+  "screenshotSlices": 6
+}

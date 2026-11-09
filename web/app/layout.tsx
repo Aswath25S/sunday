@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s · Table Radar",
   },
   description:
-    "Prioritise outreach with ranked restaurant groups, website evidence, and draft emails. Follow competitor product launches, partnerships, and market expansion.",
+    "Prioritise outreach with ranked restaurant groups, website evidence, and estimated sales potential. Follow competitor product launches, partnerships, and market expansion.",
   robots: { index: false, follow: false },
 };
 export default function RootLayout({

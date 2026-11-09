@@ -1,10 +1,13 @@
 "use client";
 import Link from "next/link";
+import { Dialog } from "./dialog";
+import { RouteTransition } from "./route-transition";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
+  ArrowLeft,
   Menu,
   X,
   ChevronRight,
@@ -26,38 +29,38 @@ export function startTour() {
 }
 const steps = [
   {
-    title: "One market. A clearer next move.",
-    text: "Table Radar ranks restaurant groups for sunday and brings competitor signals into one brief. A preliminary snapshot shows collected evidence; the Method page explains the remaining checks.",
+    title: "Find restaurant groups and follow competitor news",
+    text: "Use this project to decide which restaurant groups to research for outreach and catch up on competitor announcements. The data is a collected snapshot; some findings still need checking.",
     href: "/",
     label: "Start with the overview",
   },
   {
-    title: "Find the next right group.",
-    text: "Compare city yield, filter by POS and venue count, and open a group to see the evidence behind its score.",
+    title: "Choose restaurant groups to contact",
+    text: "On Prospects, filter groups by city, restaurant count, or point-of-sale software. Click a row to open the group’s profile and review its evidence.",
     href: "/prospects/",
     label: "Explore prospects",
   },
   {
-    title: "A score you can question.",
-    text: "Click any score for its fit, opportunity and competition breakdown. Every real signal links back to its source.",
+    title: "Understand why a group ranks highly",
+    text: "Open a restaurant group and find “Why this score?” to see how its software, operations, and competitor signals affect the ranking. Check the linked sources before acting.",
     href: "/prospects/",
     label: "Inspect the ranking",
   },
   {
-    title: "From evidence to a conversation.",
-    text: "Group profiles show operational signals, comparable case studies and a place for guarded, evidence-based outreach.",
+    title: "Prepare for an outreach conversation",
+    text: "Each profile brings together restaurant locations, website evidence, and any available email draft or call opener. Use these as a starting point and verify the details before contacting the group.",
     href: "/prospects/" + (data.groups[0]?.slug || "") + "/",
     label: "Open a group",
   },
   {
-    title: "Keep an eye on the wider market.",
-    text: "Switch between a week, month, quarter or custom date range. A real digest includes only reviewed, source-linked events.",
+    title: "Catch up on competitor announcements",
+    text: "On Digest, choose a week, month, quarter, or your own dates to read the announcements collected for that period. Each item links to its source; coverage is incomplete.",
     href: "/digest/",
     label: "Read the digest",
   },
   {
-    title: "Ask a question. See the work.",
-    text: "Choose a question or edit its SQL. DuckDB runs queries in your browser over the bundled snapshot.",
+    title: "Explore the data yourself",
+    text: "On Ask, choose a prepared question to see an answer from the collected data. You can also edit the database query, called SQL, and run it in your browser.",
     href: "/ask/",
     label: "Try Ask",
   },
@@ -97,6 +100,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             table radar<span className="demo-tag">DEMO</span>
           </Link>
           <nav
+            onKeyDown={event => { if (event.key === "Escape") { setMenu(false); document.querySelector<HTMLButtonElement>(".mobile-toggle")?.focus(); } }}
             aria-label="Main navigation"
             className={menu ? "nav-links mobile-open" : "nav-links"}
           >
@@ -145,7 +149,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           About this data <ChevronRight size={12} />
         </Link>
       </div>
-      <main id="main-content">{children}</main>
+      <RouteTransition><main id="main-content">{children}</main></RouteTransition>
       <section className="cta-band">
         <div className="container">
           <div>
@@ -226,21 +230,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <X size={15} />
           </button>
           <span className="eyebrow">NEW HERE?</span>
-          <h3>A minute to get your bearings.</h3>
-          <p>See how a public signal becomes a better next move.</p>
+          <h3>See how to use Table Radar</h3>
+          <p>A short guide to restaurant prospects, scores, competitor news, and the data.</p>
           <button className="button small" onClick={startTour}>
             Take the tour <ArrowRight size={15} />
           </button>
         </aside>
       )}
-      {tour !== null && (
-        <div className="modal-backdrop">
-          <section
-            className="modal tour-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Guided tour"
-          >
+      <Dialog open={tour !== null} onClose={dismiss} label="Guided tour" className="tour-modal">
+        {tour !== null && <>
             <button
               className="icon-button modal-close"
               onClick={dismiss}
@@ -274,11 +272,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   <button
                     key={i}
                     aria-label={"Tour step " + (i + 1)}
+                    aria-current={i === tour ? "step" : undefined}
                     className={i === tour ? "selected" : ""}
                     onClick={() => setTour(i)}
                   />
                 ))}
               </div>
+              <div className="tour-navigation">
+              <button className="button small outline" disabled={tour === 0} onClick={() => setTour(Math.max(0, tour - 1))}>
+                <ArrowLeft size={16} /> Previous
+              </button>
               <button
                 className="button small"
                 onClick={() => (tour === 5 ? dismiss() : setTour(tour + 1))}
@@ -286,10 +289,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 {tour === 5 ? "Explore on my own" : "Next"}
                 <ArrowRight size={16} />
               </button>
+              </div>
             </div>
-          </section>
-        </div>
-      )}
+        </>}
+      </Dialog>
     </>
   );
 }

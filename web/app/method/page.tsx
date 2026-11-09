@@ -138,7 +138,7 @@ export default function Page() {
                       <td>
                         {url ? (
                           <a href={url} target="_blank" rel="noreferrer">
-                            {name} ↗
+                            {name} <ArrowUpRight size={14} aria-hidden="true" />
                           </a>
                         ) : (
                           name

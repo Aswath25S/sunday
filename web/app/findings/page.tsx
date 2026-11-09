@@ -120,7 +120,7 @@ export default function Page() {
           <div className="eyebrow">IN THIS PAGE</div>
           <a href="#takeaways">The takeaways</a>
           <a href="#first-month">First 30 days</a>
-          <a href="/method/">Method & limits ↗</a>
+          <a href="/method/">Method & limits <ArrowUpRight size={14} aria-hidden="true" /></a>
         </nav>
         <div className="article-body">
           <section id="takeaways">

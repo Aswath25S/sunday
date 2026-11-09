@@ -41,7 +41,7 @@ export default function Home() {
             </h1>
             <p>
               Prioritise outreach with ranked restaurant groups, website evidence,
-              and draft emails. Follow competitor product launches, partnerships,
+              and estimated sales potential. Follow competitor product launches, partnerships,
               and market expansion.
             </p>
             <div className="hero-actions">
@@ -84,8 +84,8 @@ export default function Home() {
                     .slice(0, 10),
               ).length
             }
-            caption="Moves in the last 30 days"
-            detail="Reviewed competitor events within 30 days of this snapshot."
+            caption="Competitor announcements · last 30 days"
+            detail="Collected competitor announcements dated within 30 days of this snapshot, not a live news feed."
           />
         </section>
       </div>
@@ -173,7 +173,7 @@ export default function Home() {
         <div className="insight-grid">
           <Link href="/digest/" className="digest-teaser">
             <div className="eyebrow">
-              COMPETITOR WATCH <span>↗</span>
+              COMPETITOR WATCH <ArrowUpRight size={18} />
             </div>
             <h3>
               Read competitor

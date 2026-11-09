@@ -1,4 +1,5 @@
 "use client";
+import { Select } from "./select";
 import { useState } from "react";
 import { Printer } from "lucide-react";
 import { data, dateLabel } from "@/lib/data";
@@ -34,7 +35,7 @@ export default function Brief() {
       </div>
       <div className="filters no-print">
         <label className="toolbar-label">Brief period</label>
-        <select
+        <Select
           value={period}
           aria-label="Brief period"
           onChange={(e) => setPeriod(e.target.value)}
@@ -42,7 +43,7 @@ export default function Brief() {
           <option value="7">Last 7 days</option>
           <option value="30">Last 30 days</option>
           <option value="90">Last 90 days</option>
-        </select>
+        </Select>
       </div>
       <SectionTitle
         eyebrow="SALES PRIORITIES"

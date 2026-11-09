@@ -1,4 +1,5 @@
 "use client";
+import { Select } from "./select";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
@@ -98,7 +99,7 @@ export default function Competitors() {
             placeholder="Search the landscape…"
           />
         </div>
-        <select
+        <Select
           aria-label="Competitor category"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
@@ -114,8 +115,8 @@ export default function Competitors() {
               {label(c)}
             </option>
           ))}
-        </select>
-        <select
+        </Select>
+        <Select
           aria-label="Market"
           value={market}
           onChange={(e) => setMarket(e.target.value)}
@@ -124,7 +125,7 @@ export default function Competitors() {
           <option>US</option>
           <option>UK</option>
           <option>France</option>
-        </select>
+        </Select>
       </div>
       <div className="filter-count">
         <span>

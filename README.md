@@ -107,6 +107,20 @@ npm --prefix web run smoke
 
 Playwright checks every generated route at 375 and 1440 pixels, filter state, source/score panels, SQL execution with external network blocked, digest date ranges and the tour. Axe audits representative pages. Tests are not a claim of human-labelled detector accuracy.
 
+## UI polish agent
+
+Project instructions and the current theme contract are in `AGENTS.md`, `docs/ui-rules.md`, and `docs/theme-contract.md`. The audit uses the local agent at `~/.polish-agent`.
+
+Start the site with `npm run dev`. In another terminal, from the project root, run:
+
+```sh
+npm run polish:audit
+```
+
+The command checks the configured pages at phone and desktop widths and writes `polish-report/audit.md`, `audit.json`, and screenshots. Reports are ignored by Git. Configuration is in `polish.config.json`; the initial baseline includes all nine main pages and representative restaurant/company profiles. The project-specific ignore list excludes Next.js development chrome, screen-reader-only labels, and the decorative date separator from visual measurements. A report with high-severity findings exits with code 2.
+
+Some shared design tokens are still marked TBD in the theme contract. The contract records the existing values and the user's palette, typography, and product decisions so subsequent reviews can distinguish current behaviour from proposed changes. In Claude Code, `/polish-review` adds a visual review and `/polish-review fix` runs the agent's component fix loop.
+
 ## Deployment
 
 A Vercel static deployment is not created by this local build. Import this repository with **Root Directory `web`**, build command `npm run build`, output directory `out`, and no environment variables. `web/vercel.json` supplies those static settings. Run the export secret check before deployment.

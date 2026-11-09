@@ -144,12 +144,12 @@ export default function Ask() {
             </div>
           )}
           {rows.length ? (
-            <div className="result-table">
+            <div className="result-table" tabIndex={0} role="region" aria-label="Query results">
               <table>
                 <thead>
                   <tr>
                     {cols.map((c) => (
-                      <th key={c}>{c.replaceAll("_", " ")}</th>
+                      <th key={c} className={rows.some(row => typeof row[c] === "number" || typeof row[c] === "bigint") ? "numeric" : undefined}>{c.replaceAll("_", " ")}</th>
                     ))}
                   </tr>
                 </thead>
@@ -157,7 +157,7 @@ export default function Ask() {
                   {rows.map((row, i) => (
                     <tr key={i}>
                       {cols.map((c) => (
-                        <td key={c}>
+                        <td key={c} className={typeof row[c] === "number" || typeof row[c] === "bigint" ? "numeric" : undefined}>
                           {row[c] === null
                             ? "—"
                             : typeof row[c] === "object"

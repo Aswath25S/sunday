@@ -1,4 +1,5 @@
 "use client";
+import { Select } from "./select";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
@@ -81,10 +82,10 @@ export default function Digest() {
         ))}
       </div>
       {period !== "custom" && (data.digests?.length || 0) > 0 && (
-        <div className="range-controls"><label>Published period <select aria-label="Digest period" value={computed ? `${computed.start_date}/${computed.end_date}` : ""} onChange={event => {
+        <div className="range-controls"><label>Published period <Select aria-label="Digest period" value={computed ? `${computed.start_date}/${computed.end_date}` : ""} onChange={event => {
           setEdition(event.target.value);
           history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({period, edition:event.target.value}));
-        }}>{data.digests?.filter(d => d.period_type === period).map(d => <option key={d.start_date} value={`${d.start_date}/${d.end_date}`}>{dateLabel(d.start_date)} — {dateLabel(d.end_date)}</option>)}</select></label></div>
+        }}>{data.digests?.filter(d => d.period_type === period).map(d => <option key={d.start_date} value={`${d.start_date}/${d.end_date}`}>{dateLabel(d.start_date)} — {dateLabel(d.end_date)}</option>)}</Select></label></div>
       )}
       {period === "custom" && (
         <div className="range-controls">
@@ -148,7 +149,7 @@ export default function Digest() {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          {e.publisher} ↗
+                          {e.publisher} <ArrowUpRight size={14} aria-hidden="true" />
                         </a>
                       ) : null;
                     })}
@@ -158,7 +159,7 @@ export default function Digest() {
               {computed.trends.length > 0 && <h3>Patterns across the moves</h3>}
               {computed.trends.map((trend, i) => <p key={i}>{trend.text} {trend.event_ids.map(id => {
                 const e=data.events.find(e=>e.id===id);
-                return e?.url ? <a className="source-link" key={id} href={e.url} target="_blank" rel="noreferrer">{e.publisher} ↗ </a> : null;
+                return e?.url ? <a className="source-link" key={id} href={e.url} target="_blank" rel="noreferrer">{e.publisher} <ArrowUpRight size={14} aria-hidden="true" /> </a> : null;
               })}</p>)}
             </section>
           )}
@@ -190,7 +191,7 @@ export default function Digest() {
           </p>
           {computed?.so_what_for_sunday.map((move, i) => <p key={i}>{move.text} {move.event_ids.map(id => {
             const e=data.events.find(e=>e.id===id);
-            return e?.url ? <a className="source-link" key={id} href={e.url} target="_blank" rel="noreferrer">Source ↗ </a> : null;
+            return e?.url ? <a className="source-link" key={id} href={e.url} target="_blank" rel="noreferrer">Source <ArrowUpRight size={14} aria-hidden="true" /> </a> : null;
           })}</p>)}
           <div
             style={{

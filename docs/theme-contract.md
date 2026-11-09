@@ -1,0 +1,109 @@
+# Theme contract
+
+This contract records Table Radar's current design from `web/app/globals.css` and the user's latest instructions. Explicit user instructions take priority over earlier examples in SPEC.md and general polish rules. Existing CSS values are recorded as evidence, not as a claim that every component already follows a shared token.
+
+## Product and presentation constraints
+
+- The audience is sunday's founders. Use clear page titles and concise descriptions.
+- Use white, black, and one dark pink accent. Neutral greys support text and borders. Light pink, purple, orange and other decorative hues, and colour gradients, were explicitly removed.
+- The navigation, statistics band, homepage shortlist and footer use black backgrounds. Reading areas and cards use white. Dark pink highlights and callouts are intentional.
+- These contrasting sections are one approved composition, not a selectable dark/light mode. Preserve their roles when applying the consistency rules.
+- Use the existing larger typography, based on the hyphenate reference project. Preserve readable type on mobile.
+- The homepage has no decorative radar panel to the right of the title.
+- Repeated Show SQL buttons and popovers were removed at the user's request. Query editing belongs on Ask. Source links and score explanations support the sales and competitor views.
+- No changes to product copy, data, ranking weights, customer exclusions, or research claims are authorised by an audit finding. Apply the project's data-integrity instructions in AGENTS.md.
+
+## Colour roles
+
+| Role | Token | Current value and source |
+|---|---|---|
+| Page and reading background | `--bg` | `#ffffff` |
+| Neutral utility surface | `--surface` | `#f7f7f7`; cards mostly use white |
+| Primary text / inverse section ground | `--ink` | `#0a0a0a` |
+| Secondary text | `--ink-2` | `#3d3d3d` |
+| Muted text | `--muted` | `#666666` |
+| Borders | `--line` | `#e6e6e6`; inverse sections currently use `#353535` |
+| Accent fills and decoration | `--accent` | `#a9008b` |
+| Accent text on white | `--accent-strong` | Alias of `--accent` |
+| Inverse text | No shared token | White, with neutral grey supporting text |
+| Positive / warning / negative | No separate colour tokens | Use the approved palette with text or icons; do not add semantic hues |
+| Focus ring | `--focus` | `var(--accent)`; white on header/footer. 2px outline, 4px offset |
+
+Use white text on the dark pink fill. Small dark pink text belongs on white. Assess contrast in each actual context.
+
+## Type scale
+
+Fonts are self-hosted Inter (400, 500, 600) and Inter Tight (500, 600). Headings use Inter Tight at weight 600 with line-height 1.08. Body text uses Inter at weight 400 with line-height 1.6.
+
+| Role | Existing size / line-height / weight | Font |
+|---|---|---|
+| Hero display | 76px desktop, 85px above 1450px, 65px below 1150px, 55px below 850px, 60px below 650px; line-height 1 | Inter Tight 600 |
+| Page H1 | 54px desktop, 46px below 850px, 43px below 650px; line-height 1.08 | Inter Tight 600 |
+| H2 / H3 | Base 42px / 25px; section, card and responsive sizes currently vary | Inter Tight 600 |
+| Body | `--text-body: 1rem` (16px), line-height 1.6 | Inter 400 |
+| Compact text | `--text-small: 0.875rem` (14px) | Inter |
+| Controls | `--text-control: 0.9375rem` (15px) | Inter 500 |
+| Lead description | `--text-lead: 1.125rem` (18px), line-height 1.65 | Inter 400 |
+| Eyebrow / table header | `--text-caption: 0.75rem` (12px), uppercase | Inter 500–600 |
+| Numbers | Metric values use Inter Tight. Tabular figures/right alignment are not applied consistently and should be reviewed against B-10 | Inter / Inter Tight |
+
+Do not solve dense layouts by shrinking body copy below the approved scale. The compact icon-only mobile controls intentionally hide their text label while retaining an accessible name.
+
+## Spacing scale
+
+Base unit and allowed steps: **TBD**. The current CSS contains mixed raw spacing values and has no approved global spacing token scale. The audit's 4px base and [1, 2] exceptions are the agent's initial measurement defaults, not a claim of compliance.
+
+Observed values to preserve until reviewed:
+
+- Content container max-width 1280px; horizontal padding 48px desktop, 32px below 1150px, 22px below 650px. Navigation has its own 1450px maximum.
+- Section padding 82px top/bottom desktop and 46px mobile.
+- Card padding varies by component, commonly 25px, 30px or 35px.
+- Table cells use 15px vertical / 14px horizontal padding, with 22px at the leading edge.
+
+## Shape
+
+| Role | Token | Existing value |
+|---|---|---|
+| General card token | `--radius-card` | 28px is declared; existing components also use raw values |
+| Pill | `--radius-pill` | 999px |
+| Small shapes | `--radius-sm` | 9px for shared form controls; chips still use 5px |
+| Medium shapes | `--radius-md` | 18px panel role; existing cards still include 20px |
+| Large shapes | `--radius-lg` | TBD. Page headers and modals use 24px |
+| Elevation | `--shadow-1`, `--shadow-2` | TBD. Existing examples include `0 6px 30px #0002` for the tour offer and `0 20px 70px #0002` for modals |
+
+## Motion
+
+| Role | Token | Existing behaviour |
+|---|---|---|
+| Fast hover / press | `--dur-fast` | 180ms |
+| Base controls | `--dur-base` | 200ms |
+| Page / panel motion | `--dur-slow` | TBD. No standard page/panel duration is defined |
+| Standard easing | `--ease-out` | `ease` |
+| Enter / exit easing | `--ease-in-out` | TBD. Overlay and menu transitions need review |
+
+Current reduced-motion CSS disables animations, transitions and smooth scrolling. Some hover styles change position with `transform`; route and overlay motion are not consistently defined. Treat these as implementation findings, not an approved new motion scheme.
+
+## Components
+
+| Pattern | Current dimensions / behaviour |
+|---|---|
+| Button | Primary minimum 48px high; small 38px; mobile hero 45px; footer callout 42px; query action 34px |
+| Input / select | 43px high; 9px radius; 16px text. Shared Select replaces native dropdowns, with the same control height and readable mobile values |
+| Table | Prospect cells use a 78px nominal height on desktop. Mobile prospects use cards; other wide tables scroll inside their container |
+| Icons | `lucide-react`; commonly 14–18px next to labels and 25px on feature cards. Keep the SVG icon approach |
+| Score | Plain score plus explicit Why? button opens the shared Dialog |
+| KPI | Shared `Stat` component has a focus/hover/tap explanation, Escape dismissal, and no SQL action |
+
+## Breakpoints and targets
+
+Existing breakpoints are 1450px, 1150px, 850px and 650px. Audit reference widths are 375px mobile and 1440px desktop.
+
+Minimum touch target: `--target-min: 24px`, applied to the first-pass shared controls. Existing icon buttons are 32px, floating help is 35px, and some inline controls are smaller. Larger text and keyboard accessibility remain requirements.
+
+## Values still to standardise
+
+Spacing base and scale; remaining card/large radius roles; second elevation role; page/panel motion; and a consolidated heading scale. Resolve these from the review before a component refactor. Do not silently invent them during installation.
+
+## Review implementation — 7 November 2026
+
+The first polish pass standardises existing values: `--radius-sm: 9px` for controls, `--radius-md: 18px` for panels, `--control-height: 43px`, `--dur-fast: 180ms`, `--dur-base: 200ms`, `--ease-out: ease`, `--focus: var(--accent)` (white on inverse chrome), and `--shadow-1: 0 6px 30px #0002`. The shared select uses these tokens, keeps selected text visible in a two-column mobile filter layout, and supports keyboard navigation. Interactive targets use `--target-min: 24px`. Hash navigation is instant. The mobile tour invitation occupies normal document flow so it cannot cover page content. Other TBD roles above remain unresolved rather than claimed as fully standardised.

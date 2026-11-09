@@ -16,3 +16,4 @@ web/playwright-report/
 
 *.tsbuildinfo
 .vercel/
+polish-report/
