@@ -1,3 +1,7 @@
+# Second presentation update — 9 November 2026
+
+The user requested About after Method, no Previous on the first tour step, rounded restored focus, aligned KPI values, descriptive process/shortlist copy, a prospect-ranking explanation, and progressive prospect rendering. The initial batch is 25, Load 25 more reveals further rows, and Load all becomes available after the first expansion. Counts and filtering still use the full dataset. Expanded batches are represented in the URL, and browser Back restores the batch and reading position. The user explicitly chose to describe prepared questions and custom SQL on Ask rather than add arbitrary-English translation. Source data, scoring and pending independent reviews remain unchanged.
+
 # Product presentation update — 9 November 2026
 
 User-requested refinements: clearer tour with Previous/Next; explicit competitor-announcement and metro-area Census labels; homepage emphasis on estimated sales potential; whole-row prospect navigation; score explanations on the group profile; separate checkbox filters; shared route transitions; and an About page explaining Aswath Suresh’s application and supplied contact links. The Census figure is the wider metropolitan-area sit-down restaurant establishment count, not the sampled venue count. These changes do not complete any pending human research acceptance. Changes remain uncommitted for user review.

@@ -93,29 +93,29 @@ export default function Home() {
         <SectionTitle
           eyebrow="FROM A PUBLIC SIGNAL TO A SALES CONVERSATION"
           title="How Table Radar works"
-          description="Find restaurant groups, review their websites, and use the evidence to decide who to contact."
+          description="Table Radar turns public restaurant records and website evidence into a ranked list of potential customers for sunday."
         />
         <div className="how-grid">
           {[
             {
               n: "01",
               icon: MapPin,
-              title: "Find the right places.",
-              text: "Start with open map data. Find full-service venues across US cities, then bring them together into groups.",
+              title: "Restaurants grouped by business",
+              text: "Restaurant records from Overture and Foursquare are grouped using shared websites and business names, so the list focuses on potential customer groups rather than individual locations.",
               tag: "OPEN DATA",
             },
             {
               n: "02",
               icon: ScanLine,
-              title: "Read how they operate.",
-              text: "Look for POS, reservations, private dining and loyalty on their own websites. Keep the source with every signal.",
+              title: "Evidence of how each group operates",
+              text: "Restaurant websites provide clues about point-of-sale software, reservations, private dining, and loyalty programs. Each detected signal retains its source for review.",
               tag: "WEBSITE EVIDENCE",
             },
             {
               n: "03",
               icon: Target,
-              title: "Make the next move.",
-              text: "Rank the fit. Check for existing customers. Pair each conversation with a relevant sunday success story.",
+              title: "A ranking with a clear rationale",
+              text: "The ranking combines fit with sunday’s tools and sales opportunity. Known sunday customer signals exclude groups, while other payment providers affect the score.",
               tag: "EXPLAINABLE RANKING",
             },
           ].map((x) => (
@@ -139,7 +139,7 @@ export default function Home() {
             description={
               data._mock
                 ? "An illustrative shortlist. Real leads arrive after source collection and review."
-                : "The highest-ranked groups in a bounded website sample. Validate the evidence before outreach."
+                : "These groups rank highest for their restaurant footprint, software compatibility, and service needs. Profiles show the website evidence, score breakdown, and estimated subscription value behind each sales priority."
             }
           >
             <Button outline href="/prospects/">
@@ -208,8 +208,7 @@ export default function Home() {
               <ArrowUpRight size={15} />
             </div>
             <p>
-              Choose a prepared question to see an answer from the collected
-              restaurant and competitor data.
+              Explore prepared questions or write your own SQL query across restaurant groups, website signals, and competitor news. Custom queries run directly in your browser on the collected data.
             </p>
             <span className="teaser-link">
               Go from question to evidence <ArrowRight size={18} />

@@ -23,6 +23,7 @@ const nav = [
   ["Brief", "/brief/"],
   ["Ask", "/ask/"],
   ["Method", "/method/"],
+  ["About", "/about/"],
 ];
 export function startTour() {
   window.dispatchEvent(new Event("radar-tour"));
@@ -279,9 +280,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 ))}
               </div>
               <div className="tour-navigation">
-              <button className="button small outline" disabled={tour === 0} onClick={() => setTour(Math.max(0, tour - 1))}>
+              {tour > 0 && <button className="button small outline" onClick={() => setTour(tour - 1)}>
                 <ArrowLeft size={16} /> Previous
-              </button>
+              </button>}
               <button
                 className="button small"
                 onClick={() => (tour === 5 ? dismiss() : setTour(tour + 1))}

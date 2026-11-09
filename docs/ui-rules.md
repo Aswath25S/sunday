@@ -23,7 +23,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 - **B-01** Spacing (margin, padding, gap) uses only the contract's spacing scale. *Check: audit:spacing*
 - **B-02** No horizontal page scroll at any viewport; wide content (tables, code) scrolls inside its own container. *Check: audit:overflow*
-- **B-03** Sibling elements share one alignment edge; card grids align tops and match card heights within a row. *Check: visual*
+- **B-03** Sibling elements share one alignment edge; card grids align tops and match card heights within a row. Metric values share a baseline even when their labels wrap to different heights. *Check: visual*
 - **B-04** Section spacing is consistent: the gap between page sections is the same token on every page. *Check: visual*
 
 ## Typography
@@ -54,7 +54,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ## Interaction states
 
-- **B-16** Every interactive element has a visible hover state (pointer devices) and a visible keyboard focus state. *Check: audit:hover, audit:focus*
+- **B-16** Every interactive element has a visible hover state (pointer devices) and a visible keyboard focus state. Focus rings follow the control’s shape, including focus restored after a dialog closes. *Check: audit:hover, audit:focus*
 - **B-17** Disabled, loading, empty and error states exist for every component that can be in them, and look the same across pages. *Check: visual*
 - **B-18** Touch targets are at least the contract's minimum size on mobile. *Check: audit:tap-targets*
 
@@ -68,7 +68,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ## Responsive
 
-- **B-24** Each page works at 375 px and 1440 px. On phones, tables keep their primary columns and fold secondary values into a meta line under the main cell, with no sideways scroll; navigation collapses, secondary controls fold behind a disclosure, and nothing overlaps. *Check: audit:offscreen + visual*
+- **B-24** Each page works at the reference mobile/desktop widths and intermediate widths around every breakpoint; recheck navigation fit whenever items are added. On phones, tables keep their primary columns and fold secondary values into a meta line under the main cell, with no sideways scroll; navigation collapses, secondary controls fold behind a disclosure, and nothing overlaps. *Check: audit:offscreen + visual*
 
 ## Accessibility
 
@@ -128,5 +128,11 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ### Guided flows and filter groups
 
-- **R-23** Multi-step tours provide labelled Previous and Next controls, expose the current step, disable Previous on the first step, and keep controls reachable without overflow on phones. Each step names the task and tells the user what to do in plain language. *Check: visual*
+- **R-23** Multi-step tours provide labelled Previous and Next controls, expose the current step, omit Previous on the first step, and keep controls reachable without overflow on phones. Each step names the task and tells the user what to do in plain language. *Check: visual*
 - **R-24** Group filter controls by interaction type with a semantic label; checkbox/toggle filters occupy a distinct responsive group, update immediately, and use consistent checked, unchecked, hover and focus transitions that respect reduced motion. *Check: visual*
+
+### Explanations and large result sets
+
+- **P-5** Descriptive sections explain what the product does in plain language; action labels tell the user what to do. Describe supported capabilities accurately without implying unsupported input types or data access. *Check: visual*
+- **R-25** Long result lists render a bounded initial batch with a visible shown/total count and labelled incremental/full-list actions; filtering applies to the whole dataset and resets the visible batch. Preserve ordering and row actions across batches, and restore the expanded batch and reading position when returning from a detail page. *Check: visual*
+- **R-26** Before a ranked result list, explain its input sources, inclusion/exclusion criteria, ordering, and what the result means; keep the explanation readable and link to deeper methodology. *Check: visual*

@@ -113,3 +113,11 @@ The first polish pass standardises existing values: `--radius-sm: 9px` for contr
 The tour uses plain task-based instructions with Previous and Next controls. Navigable prospect rows highlight on hover/focus and open the group profile; score explanations live on that profile. Checkbox filters form their own semantic row and transition checked state using the existing fast duration. Route navigation uses one shared cross-fade with the base duration/easing, persistent header, native view-transition support, a fallback content fade and an instant reduced-motion path. About describes the builder’s motivation and supplied contact links. No ranking weights, source records, or research acceptance status changed.
 
 Dialog viewport bounds: `--dialog-gutter: 20px`, `--dialog-width: 680px`, `--dialog-max-height: 90dvh`; native dialogs use fixed positioning and scroll internally when content is tall.
+
+## Second user feedback — 9 November 2026
+
+About is directly after Method in the navigation. The first tour step omits Previous; later steps retain it. The header tour control has a pill-shaped focus ring, including restored focus after Escape. Shared metric containers align values beneath wrapping captions. Prospects includes a ranking explanation and initially renders 25 rows, with incremental and full-list actions; filters apply to all records and reset the visible batch. The homepage and Ask accurately describe prepared questions plus custom SQL; arbitrary-English translation is not implemented or advertised.
+
+With seven navigation links, the header uses its collapsed menu through 950px to preserve padding above the previous 850px breakpoint. The action buttons are hidden in that collapsed range.
+
+Expanded prospect batches use a bounded `shown` URL parameter. Browser Back restores the visible batch and saved reading position; fresh unexpanded visits and filter changes start with 25 rows.

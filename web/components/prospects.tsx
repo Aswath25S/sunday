@@ -1,5 +1,6 @@
 "use client";
 import { Select } from "./select";
+import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -28,6 +29,11 @@ export default function Prospects() {
   const [competition, setCompetition] = useState("all");
   const [view, setView] = useState("list");
   const [loaded, setLoaded] = useState(false);
+  const [page, setPage] = useState({ key: "", limit: 25 });
+  const filterKey = JSON.stringify([city, search, pos, min, price, privateDining, loyalty, competition]);
+  // Reset the batch before committing rows whenever the filter identity changes.
+  if (page.key !== filterKey) setPage({ key: filterKey, limit: 25 });
+  const visibleLimit = page.key === filterKey ? page.limit : 25;
   useEffect(() => {
     const p = new URLSearchParams(location.search);
     setCity(p.get("city") || "all");
@@ -39,6 +45,9 @@ export default function Prospects() {
     setLoyalty(p.get("loyalty") === "1");
     setCompetition(p.get("competition") || "all");
     setView(p.get("view") === "map" ? "map" : "list");
+    const savedKey = JSON.stringify([p.get("city") || "all", p.get("q") || "", p.get("pos") || "all", p.get("min") || "1", p.get("price") || "all", p.get("private") === "1", p.get("loyalty") === "1", p.get("competition") || "all"]);
+    const requested = Number(p.get("shown") || 25);
+    setPage({ key: savedKey, limit: Number.isFinite(requested) ? Math.max(25, Math.min(data.groups.length, Math.floor(requested))) : 25 });
     setLoaded(true);
   }, []);
   useEffect(() => {
@@ -54,6 +63,7 @@ export default function Prospects() {
       loyalty: loyalty ? "1" : "",
       competition,
       view,
+      shown: visibleLimit > 25 ? String(visibleLimit) : "",
     })) {
       if (
         v &&
@@ -63,7 +73,7 @@ export default function Prospects() {
       )
         p.set(k, v);
     }
-    history.replaceState(null, "", location.pathname + (p.size ? "?" + p : ""));
+    history.replaceState(history.state, "", location.pathname + (p.size ? "?" + p : ""));
   }, [
     city,
     search,
@@ -75,7 +85,14 @@ export default function Prospects() {
     competition,
     view,
     loaded,
+    visibleLimit,
   ]);
+  useEffect(() => {
+    if (!loaded || typeof history.state?.radarProspectScroll !== "number") return;
+    const top = history.state.radarProspectScroll;
+    const frame = requestAnimationFrame(() => window.scrollTo({ top, behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [loaded]);
   const filtered = useMemo(
     () =>
       data.groups.filter(
@@ -105,6 +122,7 @@ export default function Prospects() {
     [city, search, pos, min, price, privateDining, loyalty, competition],
   );
   function reset() {
+    setPage({ key: filterKey, limit: 25 });
     setCity("all");
     setSearch("");
     setPos("all");
@@ -125,6 +143,16 @@ export default function Prospects() {
             : "Compare restaurant groups ranked by how well their needs match sunday’s payment tools. Filter by city, number of restaurants, or software provider, then open a group to review its score, sources, and any available email draft."
         }
       />
+      <section className="prospect-explainer" aria-labelledby="prospect-method-heading">
+        <h2 id="prospect-method-heading">How this prospect list is built</h2>
+        <p>Public restaurant records are grouped by shared websites and business names across the four active cities. Website evidence then helps identify which groups could benefit from sunday.</p>
+        <div className="prospect-method-grid">
+          <div><h3>1. Check customer status</h3><p>Groups with a known sunday customer signal are excluded. “No signal found” means no match was detected in the collected evidence, not confirmed non-customer status.</p></div>
+          <div><h3>2. Score fit and opportunity</h3><p>The score combines operational fit (60%) with sales opportunity (40%). Restaurant count, price level, point-of-sale compatibility, private dining, loyalty, and reservations contribute to the ranking.</p></div>
+          <div><h3>3. Prioritise for research</h3><p>Other pay-at-table providers reduce the score; local customer proof can add a bonus. Groups scoring at least {data.scoring.threshold} qualify. Profiles expose the calculation and sources; these are research priorities, not verified sales leads.</p></div>
+        </div>
+        <Link className="source-link" href="/method/">Full methodology and coverage <ArrowUpRight size={14} /></Link>
+      </section>
       <div className="city-grid" id="city-cards">
         {data.cities
           .filter((c) => c.status === "active")
@@ -287,9 +315,20 @@ export default function Prospects() {
       {view === "map" ? (
         <VenueMap groups={filtered} />
       ) : (
-        <div className="table-card">
-          <GroupTable groups={filtered} />
+        <>
+        <div className="table-card" onClickCapture={event => {
+          if ((event.target as Element).closest(".prospect-row a")) history.replaceState({ ...history.state, radarProspectScroll: window.scrollY }, "", location.href);
+        }}>
+          <GroupTable groups={filtered.slice(0, visibleLimit)} />
         </div>
+        {filtered.length > 0 && <div className="list-loading" aria-label="Prospect list navigation">
+          <p role="status">Showing {Math.min(visibleLimit, filtered.length).toLocaleString("en-US")} of {filtered.length.toLocaleString("en-US")} groups</p>
+          {visibleLimit < filtered.length && <div className="list-loading-actions">
+            <button className="button small" onClick={() => setPage({ key: filterKey, limit: visibleLimit + 25 })}>Load 25 more</button>
+            {visibleLimit > 25 && <button className="button small outline" onClick={() => setPage({ key: filterKey, limit: filtered.length })}>Load all {filtered.length.toLocaleString("en-US")} groups</button>}
+          </div>}
+        </div>}
+        </>
       )}
       <p className="table-note">
         Subscription at list price; excludes payment revenue. Scores reflect
@@ -308,9 +347,9 @@ export default function Prospects() {
       <div className="inline-note">
         <b>Chicago is the reference market.</b> It is used to check what a
         sunday customer looks like, rather than added to the sales shortlist.{" "}
-        <a href="/method/" className="source-link">
+        <Link href="/method/" className="source-link">
           See the method <ArrowUpRight size={12} />
-        </a>
+        </Link>
       </div>
     </div>
   );

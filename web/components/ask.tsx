@@ -65,7 +65,7 @@ export default function Ask() {
       <PageHeading
         eyebrow="ASK THE DATA"
         title="Ask questions about the data"
-        description="Choose a prepared question about restaurant groups, competitors, or data coverage to see its answer. Each answer shows how it was calculated. If you use SQL, you can edit and run the query yourself."
+        description="Explore prepared questions or write your own SQL query about restaurant groups, competitors, and data coverage. Queries run in your browser against the collected snapshot, with no live AI or external data access."
       />
       <div className="ask-layout">
         <aside className="question-library" id="question-library">
