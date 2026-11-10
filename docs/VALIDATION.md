@@ -1,3 +1,14 @@
+# News backfill verification — 10 November 2026
+
+The news snapshot remains dated **9 November 2026**. These checks verify the software and exported data; they do not constitute independent human editorial acceptance.
+
+- Production static build passed: 1,293 generated pages including framework output; TypeScript passed. Exact-secret/static-only export scan passed.
+- 141 Python tests, 53 Vitest tests and all 24 focused Playwright regression tests passed.
+- Snapshot checks passed for 296 unique reviewed/classified events, publication-date bounds, newest-first ordering, public excerpt removal, per-company report counts, all 68 digest periods and their valid in-period source references. An unchanged-input dry run requires zero digest calls.
+- All 13 company profiles were checked at 375px and 1440px: HTTP 200, displayed news counts match the export, no horizontal overflow. The separate 24 route/viewport check reports no page errors or overflow. Its 137 cancelled HEAD fetches are recorded separately from document/asset delivery.
+- The 12-route, two-width polish audit completed at 2026-11-10 02:29 UTC. Raw output is 24 high / 9 medium / 53 low; these reproduce the previously assessed cancelled HEAD checks and component measurement flags. The current scoped assessment is recorded in ui-review.md. It is not a claim that all audit screenshots received a new independent review.
+- Exported restaurant group objects and scores are unchanged from the pre-backfill snapshot. News coverage, source gaps and current local cost estimates are in [NEWS_COVERAGE.md](NEWS_COVERAGE.md).
+
 # Verification — 3 November 2026
 
 > Historical record of the November 3 build. Email drafts and call openers were retired on November 9 and removed from public exports and generation. Historical spend and checks below are retained as evidence; current scope is in MILESTONES.md.
