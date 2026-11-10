@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import data from '../public/data/snapshot.json';
-const routes=['/','/prospects/','/competitors/','/digest/','/brief/','/ask/','/findings/','/method/','/about/',...data.groups.map(g=>'/prospects/'+g.slug+'/'),...data.competitors.map(c=>'/competitors/'+c.slug+'/')];
+const routes=['/','/prospects/','/competitors/','/digest/','/ask/','/findings/','/method/','/about/',...data.groups.map(g=>'/prospects/'+g.slug+'/'),...data.competitors.map(c=>'/competitors/'+c.slug+'/')];
 for(const width of [375,1440])test('routes render without overflow at '+width,async({page})=>{test.setTimeout(600000);await page.setViewportSize({width,height:950});const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));for(const route of routes){const response=await page.goto(route);expect(response?.status(),route).toBe(200);await expect(page.locator('h1')).toBeVisible();const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);expect(overflow,route).toBe(false)}expect(errors).toEqual([])});
 test('filters and lead score explanations work',async({page})=>{
  await page.goto('/prospects/');

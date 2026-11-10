@@ -233,3 +233,57 @@ test("About highlights identity and shortlist action stays on one line", async (
   await expect(button).toHaveCSS("white-space","nowrap");
   await expect(button).toHaveCSS("flex-shrink","0");
 });
+
+test("section navigation tracks scrolling on profiles, Method and Findings", async ({ page }) => {
+  for (const [route,id] of [["/prospects/planta-new-york-9f5d1f/","score"],["/method/","scoring"],["/findings/","first-month"]]) {
+    await page.goto(route);
+    await page.locator(`#${id}`).evaluate(el=>el.scrollIntoView({block:"start"}));
+    await expect(page.getByRole("navigation",{name:"In this page"}).locator(`a[href="#${id}"]`)).toHaveAttribute("aria-current","location");
+  }
+});
+
+test("Digest starts concise and reveals additional context and sources on demand", async ({ page }) => {
+  await page.goto("/digest/");
+  const more=page.getByRole("button",{name:"More context and coverage",exact:true});
+  await expect(more).toHaveAttribute("aria-expanded","false");
+  expect(await page.locator(".event-card").count()).toBeLessThanOrEqual(5);
+  await page.getByRole("combobox",{name:"Digest period"}).click();
+  await page.getByRole("option").nth(1).click();
+  await expect(page.locator(".event-card")).toHaveCount(5);
+  const countText = await page.getByRole("status").textContent();
+  const total = Number(countText?.match(/of (\d+)/)?.[1]);
+  await page.getByRole("button",{name:/Show \d+ more announcements/}).click();
+  await expect(page.locator(".event-card")).toHaveCount(Math.min(10,total));
+  await more.click();
+  await expect(more).toHaveAttribute("aria-expanded","true");
+  await expect(page.getByRole("heading",{name:"Companies without a collected announcement",exact:true})).toBeVisible();
+  await expect(page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Brief",exact:true})).toHaveCount(0);
+});
+
+test("company scope labels distinguish commerce platforms and order-and-pay products", async ({ page }) => {
+  await page.goto("/competitors/");
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Restaurant technology landscape");
+  await expect(page.locator(".competitor-card").filter({hasText:"Square"})).toContainText("retail");
+  await page.getByRole("combobox",{name:"Competitor category"}).click();
+  await page.getByRole("option",{name:"Order-and-pay products",exact:true}).click();
+  await expect(page.locator(".competitor-card")).toHaveCount(3);
+});
+
+test("mobile in-page navigation remains visible and does not scroll the page when its active link changes", async ({ page }) => {
+  await page.setViewportSize({width:375,height:950});
+  await page.goto("/prospects/planta-new-york-9f5d1f/");
+  await page.locator("#score").evaluate(el=>el.scrollIntoView({block:"start"}));
+  const toc=page.getByRole("navigation",{name:"In this page"});
+  const score=toc.locator('a[href="#score"]');
+  await expect(score).toHaveAttribute("aria-current","location");
+  await expect(toc).toBeInViewport();
+  const box=(await toc.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(60);
+  expect(box.y).toBeLessThan(100);
+  const before=await page.evaluate(()=>scrollY);
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(before);
+  await toc.locator('a[href="#venues"]').click();
+  await expect(toc.locator('a[href="#venues"]')).toHaveAttribute("aria-current","location");
+  const heading=await page.locator("#venues h2").boundingBox();
+  expect(heading!.y).toBeGreaterThanOrEqual(box.y+box.height);
+});

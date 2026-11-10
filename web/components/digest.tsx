@@ -1,229 +1,72 @@
 "use client";
-import { Select } from "./select";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays } from "lucide-react";
-import { data, dateLabel } from "@/lib/data";
-import { PageHeading, Empty, Pill } from "./ui";
+import { Printer } from "lucide-react";
+import { Select } from "./select";
+import { Disclosure } from "./disclosure";
+import { data, dateLabel, type Event } from "@/lib/data";
+import { PageHeading, Empty, Pill, SourceLink } from "./ui";
 import { EventCard } from "./competitors";
+
+function AnnouncementFeed({ events }: { events: Event[] }) {
+  const [limit, setLimit] = useState(5);
+  return <section className="digest-announcements" aria-labelledby="announcements-heading">
+    <h2 id="announcements-heading">Source announcements</h2>
+    <p className="muted">Collected items, with the highest-importance items first. Each card links to the original source.</p>
+    <div className="event-feed">{events.slice(0, limit).map(event => <EventCard key={event.id} event={event} />)}</div>
+    <div className="list-loading"><p role="status">Showing {Math.min(limit, events.length)} of {events.length} announcements</p>{limit < events.length && <div className="list-loading-actions"><button className="button small" onClick={() => setLimit(value => value + 5)}>Show {Math.min(5, events.length - limit)} more announcements</button>{limit > 5 && <button className="button small outline" onClick={() => setLimit(events.length)}>Show all announcements</button>}</div>}</div>
+  </section>;
+}
+function EventSources({ ids }: { ids: string[] }) {
+  return <div className="signal-sources">{[...new Set(ids)].map(id => { const event = data.events.find(event => event.id === id); return event?.url ? <SourceLink key={id} url={event.url}>{event.publisher}</SourceLink> : null; })}</div>;
+}
 export default function Digest() {
   const [period, setPeriod] = useState("month");
   const [edition, setEdition] = useState("");
-  const [start, setStart] = useState(
-    new Date(new Date(data.as_of).getTime() - 30 * 86400000)
-      .toISOString()
-      .slice(0, 10),
-  );
+  const [start, setStart] = useState(new Date(new Date(data.as_of).getTime() - 30 * 86400000).toISOString().slice(0, 10));
   const [end, setEnd] = useState(data.as_of);
   useEffect(() => {
-    const p = new URLSearchParams(location.search);
-    const per = p.get("period");
-    setEdition(p.get("edition") || "");
-    if (per && ["week", "month", "quarter", "custom"].includes(per))
-      setPeriod(per);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(p.get("start") || ""))
-      setStart(p.get("start")!);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(p.get("end") || "")) setEnd(p.get("end")!);
+    const params = new URLSearchParams(location.search);
+    const selected = params.get("period");
+    if (selected && ["week", "month", "quarter", "custom"].includes(selected)) setPeriod(selected);
+    setEdition(params.get("edition") || "");
+    if (/^\d{4}-\d{2}-\d{2}$/.test(params.get("start") || "")) setStart(params.get("start")!);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(params.get("end") || "")) setEnd(params.get("end")!);
   }, []);
-  const computed =
-    period === "custom"
-      ? undefined
-      : data.digests?.find(
-          (d) =>
-            d.period_type === period &&
-            (edition ? `${d.start_date}/${d.end_date}` === edition : d.end_date === data.as_of),
-        );
-  const from =
-    period === "custom"
-      ? start
-      : computed?.start_date || new Date(
-          new Date(data.as_of + "T12:00:00").getTime() -
-            ({ week: 6, month: 30, quarter: 90 }[period] || 30) * 86400000,
-        )
-          .toISOString()
-          .slice(0, 10);
+  const computed = period === "custom" ? undefined : data.digests?.find(digest => digest.period_type === period && (edition ? `${digest.start_date}/${digest.end_date}` === edition : digest.end_date === data.as_of));
+  const from = period === "custom" ? start : computed?.start_date || new Date(new Date(data.as_of + "T12:00:00").getTime() - ({week:6,month:30,quarter:90}[period] || 30) * 86400000).toISOString().slice(0,10);
   const to = period === "custom" ? end : computed?.end_date || data.as_of;
-  const events = data.events
-    .filter((e) => e.event_date >= from && e.event_date <= to)
-    .sort((a, b) => b.importance - a.importance);
-  const active = new Set(events.map((e) => e.competitor_id));
-  function change(per: string, s = start, e = end) {
-    setEdition("");
-    setPeriod(per);
-    setStart(s);
-    setEnd(e);
-    history.replaceState(
-      null,
-      "",
-      location.pathname +
-        "?" +
-        new URLSearchParams({
-          period: per,
-          ...(per === "custom" ? { start: s, end: e } : {}),
-        }),
-    );
+  const events = data.events.filter(event => event.event_date >= from && event.event_date <= to).sort((a,b) => b.importance - a.importance || b.event_date.localeCompare(a.event_date));
+  const active = new Set(events.map(event => event.competitor_id));
+  function change(next: string, first = start, last = end) {
+    setPeriod(next); setEdition(""); setStart(first); setEnd(last);
+    history.replaceState(history.state, "", location.pathname + "?" + new URLSearchParams({period:next,...(next === "custom" ? {start:first,end:last} : {})}));
   }
-  return (
-    <div className="container page-body">
-      <PageHeading
-        eyebrow="THE MARKET DIGEST"
-        title="Read competitor news by date"
-        description="Choose a week, month, quarter, or your own date range to see the competitor announcements collected for that period. Available summaries highlight the main changes and what they could mean for sunday."
-      />
-      <div className="tabs" id="digest-tabs">
-        {["week", "month", "quarter", "custom"].map((p) => (
-          <button
-            key={p}
-            className={p === period ? "selected" : ""}
-            onClick={() => change(p)}
-          >
-            {p.charAt(0).toUpperCase() + p.slice(1)}
-          </button>
-        ))}
-      </div>
-      {period !== "custom" && (data.digests?.length || 0) > 0 && (
-        <div className="range-controls"><label>Published period <Select aria-label="Digest period" value={computed ? `${computed.start_date}/${computed.end_date}` : ""} onChange={event => {
-          setEdition(event.target.value);
-          history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({period, edition:event.target.value}));
-        }}>{data.digests?.filter(d => d.period_type === period).map(d => <option key={d.start_date} value={`${d.start_date}/${d.end_date}`}>{dateLabel(d.start_date)} — {dateLabel(d.end_date)}</option>)}</Select></label></div>
-      )}
-      {period === "custom" && (
-        <div className="range-controls">
-          <label>
-            From{" "}
-            <input
-              aria-label="Start date"
-              type="date"
-              value={start}
-              max={end}
-              onChange={(e) => change("custom", e.target.value, end)}
-            />
-          </label>
-          <label>
-            To{" "}
-            <input
-              aria-label="End date"
-              type="date"
-              value={end}
-              min={start}
-              onChange={(e) => change("custom", start, e.target.value)}
-            />
-          </label>
-        </div>
-      )}
-      <div className="digest-layout">
-        <div>
-          <div className="digest-intro">
-            <div className="eyebrow">
-              <CalendarDays size={13} />
-              {dateLabel(from)} — {dateLabel(to)}
-            </div>
-            <h2>
-              {events.length
-                ? `${events.length} collected announcements in this period`
-                : "No collected announcements in this period"}
-            </h2>
-            <p>
-              {data._mock
-                ? "Illustrative event view. These are fictional examples, not AI summaries or reported competitor news."
-                : "Source-linked announcements collected and classified during the build. Available AI period summaries appear below. Coverage is limited to accessible sources."}
-            </p>
-          </div>
-          {computed && (
-            <section className="article-section">
-              <Pill tone="pink">
-                {computed.generation === "local-openai" ? "AI summary" : "Period summary"} · {computed.start_date} — {computed.end_date}
-              </Pill>
-              <h2 style={{ marginTop: 20 }}>{computed.headline}</h2>
-              {computed.top_moves.map((move, i) => (
-                <div className="finding-card" key={i}>
-                  <p>{move.text}</p>
-                  <div className="quiet-list">
-                    {move.event_ids.map((id) => {
-                      const e = data.events.find((e) => e.id === id);
-                      return e?.url ? (
-                        <a
-                          className="source-link"
-                          key={id}
-                          href={e.url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {e.publisher} <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      ) : null;
-                    })}
-                  </div>
-                </div>
-              ))}
-              {computed.trends.length > 0 && <h3>Patterns across the moves</h3>}
-              {computed.trends.map((trend, i) => <p key={i}>{trend.text} {trend.event_ids.map(id => {
-                const e=data.events.find(e=>e.id===id);
-                return e?.url ? <a className="source-link" key={id} href={e.url} target="_blank" rel="noreferrer">{e.publisher} <ArrowUpRight size={14} aria-hidden="true" /> </a> : null;
-              })}</p>)}
-            </section>
-          )}
-          <div className="event-feed">
-            {start > end && period === "custom" ? (
-              <Empty title="Choose a valid date range">
-                The start date must come before the end date.
-              </Empty>
-            ) : events.length ? (
-              events.map((e) => <EventCard event={e} key={e.id} />)
-            ) : (
-              <Empty title="No events in this window">
-                Choose a longer period or another date range. Missing events are
-                not evidence of no activity.
-              </Empty>
-            )}
-          </div>
-        </div>
-        <aside className="digest-sidebar">
-          <div className="eyebrow">SO WHAT FOR SUNDAY?</div>
-          <h3 style={{ marginTop: 18 }}>
-            What this could
-            <br />
-            mean for sunday.
-          </h3>
-          <p>
-            Check the overlap with the guest checkout experience. Verify a move
-            against its original source before using it in a sales conversation.
-          </p>
-          {computed?.so_what_for_sunday.map((move, i) => <p key={i}>{move.text} {move.event_ids.map(id => {
-            const e=data.events.find(e=>e.id===id);
-            return e?.url ? <a className="source-link" key={id} href={e.url} target="_blank" rel="noreferrer">Source <ArrowUpRight size={14} aria-hidden="true" /> </a> : null;
-          })}</p>)}
-          <div
-            style={{
-              marginTop: 25,
-              paddingTop: 20,
-              borderTop: "1px solid #ddd",
-            }}
-          >
-            <div className="eyebrow">NO EVENTS IN THIS WINDOW</div>
-            <div className="quiet-list">
-              {data.competitors
-                .filter((c) => !active.has(c.id))
-                .map((c) => (
-                  <Link key={c.id} href={"/competitors/" + c.slug + "/"}>
-                    <Pill>{c.name}</Pill>
-                  </Link>
-                ))}
-            </div>
-            <p style={{ marginTop: 15, fontSize: 14 }}>
-              “Quiet” refers to this snapshot’s coverage, not the company’s
-              activity.
-            </p>
-          </div>
-          <Link
-            className="source-link"
-            style={{ marginTop: 20 }}
-            href="/brief/"
-          >
-            Put this in a brief <ArrowUpRight size={12} />
-          </Link>
-        </aside>
-      </div>
+  return <div className="container page-body">
+    <PageHeading eyebrow="MARKET DIGEST" title="Competitor news, made easier to follow"
+      description="A short summary of collected restaurant-technology announcements, followed by the original sources. The latest month is selected to start; other dates and deeper context are optional.">
+      <button className="button small outline no-print" onClick={() => window.print()}><Printer size={16} /> Print summary</button>
+    </PageHeading>
+    <div className="digest-reading">
+      <div className="tabs no-print" id="digest-tabs" aria-label="News period">{["week","month","quarter","custom"].map(value => <button key={value} aria-pressed={period === value} className={period === value ? "selected" : ""} onClick={() => change(value)}>{value[0].toUpperCase()+value.slice(1)}</button>)}</div>
+      {period !== "custom" && !!data.digests?.length && <div className="range-controls no-print"><label>Published period <Select aria-label="Digest period" value={computed ? `${computed.start_date}/${computed.end_date}` : ""} onChange={event => { setEdition(event.target.value); history.replaceState(history.state,"",location.pathname+"?"+new URLSearchParams({period,edition:event.target.value})); }}>{data.digests.filter(digest => digest.period_type === period).map(digest => <option key={digest.start_date} value={`${digest.start_date}/${digest.end_date}`}>{dateLabel(digest.start_date)} — {dateLabel(digest.end_date)}</option>)}</Select></label></div>}
+      {period === "custom" && <div className="range-controls no-print"><label>From <input type="date" aria-label="Start date" value={start} max={end} onChange={event => change("custom",event.target.value,end)} /></label><label>To <input type="date" aria-label="End date" value={end} min={start} onChange={event => change("custom",start,event.target.value)} /></label></div>}
+      <div className="digest-period-note"><b>{dateLabel(from)} — {dateLabel(to)}</b><span>{events.length} collected {events.length === 1 ? "announcement" : "announcements"}</span><p>Coverage is limited to accessible sources in the snapshot dated {dateLabel(data.as_of)}. This is not a live or exhaustive news feed.</p></div>
+      {start > end && period === "custom" ? <Empty title="Choose a valid date range">The start date must come before the end date.</Empty> : <>
+        {computed && events.length > 0 && <section className="digest-at-a-glance">
+          <div className="eyebrow">AT A GLANCE</div><h2>{computed.headline}</h2>
+          <p className="muted">{computed.generation === "local-openai" ? "Build-time AI summary; independent editorial review is pending." : "Summary of the collected period."}</p>
+          <ol>{computed.top_moves.slice(0,3).map((move,index) => <li key={index}><p>{move.text}</p><EventSources ids={move.event_ids} /></li>)}</ol>
+        </section>}
+        {events.length ? <AnnouncementFeed key={`${from}/${to}`} events={events} /> : <Empty title="No events in this window">Another period may contain collected announcements. Missing items do not establish that a company was inactive.</Empty>}
+        <Disclosure title="More context and coverage">
+          {computed && computed.trends.length > 0 && <><h3>Patterns across the announcements</h3>{computed.trends.map((trend,index) => <div className="digest-context-item" key={index}><p>{trend.text}</p><EventSources ids={trend.event_ids} /></div>)}</>}
+          {computed && computed.so_what_for_sunday.length > 0 && <><h3>Possible implications for sunday</h3>{computed.so_what_for_sunday.map((move,index) => <div className="digest-context-item" key={index}><p>{move.text}</p><EventSources ids={move.event_ids} /></div>)}</>}
+          <h3>Companies without a collected announcement</h3><p>This describes the snapshot’s coverage for the selected period, not the companies’ actual activity.</p>
+          <div className="quiet-list">{data.competitors.filter(company => !active.has(company.id)).map(company => <Link key={company.id} href={`/competitors/${company.slug}/`}><Pill>{company.name}</Pill></Link>)}</div>
+          <Link className="source-link" href="/method/">How collection and coverage work</Link>
+        </Disclosure>
+      </>}
     </div>
-  );
+  </div>;
 }

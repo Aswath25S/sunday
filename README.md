@@ -24,7 +24,7 @@ The output is `web/out/`: plain HTML, CSS, JavaScript, JSON, Parquet, fonts and 
 
 ## What works
 
-- Responsive home, prospects, group profiles, competitors, company profiles, digest, printable brief, Ask, findings, Method and About.
+- Responsive home, prospects, group profiles, competitors, company profiles, digest with printable summary, Ask, findings, Method and About.
 - URL-linked prospect filters; table/map views; score explanations; source snippets; shared export SQL.
 - Date-filtered competitor event views; approved-entrant handling; print styles.
 - Twenty-five precomputed questions, editable SQL, read-only guard, local DuckDB-WASM over bundled Parquet.

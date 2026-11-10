@@ -12,7 +12,7 @@ The production app and local collection/generation pipeline work. Full research 
 | M5 Outreach | Retired at the user’s request; removed from UI, public exports and generation workflow | Not part of the current product |
 | M6 Cities | Four active markets, Chicago reference, Census counts, threshold/expansion code | No expansion needed under current yields; further candidates if future thresholds trigger |
 | M7 Competitors | 13 seeds, accessible primary-source backfill, paid batch classification, careers/discovery adapters, approval flow | Blocked newsrooms/RSS limit completeness; no verified historical page changes or collected relevant roles |
-| M8 Digests | All 68 periods generated/empty as appropriate; reference checks; historical selector; custom dates; printable brief | Independent editorial review |
+| M8 Digests | All 68 periods generated/empty as appropriate; reference checks; historical selector; custom dates; printable Digest summary (Brief retired) | Independent editorial review |
 | M9 Ask | 25 generated queries executed at export; browser SQL; 49 guard tests | Independent human library review |
 | M10 Explanation | Source links, score dialogs, findings copyedit, sources/licences/cost/limits, browser QA | Two independent cold-reader tests |
 | M11 Deployment | Static export and exact-secret scanner; Vercel-ready output; teardown | Vercel sign-in/public deployment; external OpenAI project cap not verified |

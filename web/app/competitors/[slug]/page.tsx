@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { companyScope, scopeLabels } from "@/lib/competitor-scope";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { data, label } from "@/lib/data";
@@ -22,8 +23,8 @@ export async function generateMetadata({
   const company = data.competitors.find((c) => c.slug === slug);
   if (!company) notFound();
   return {
-    title: `${company.name} — Payment company profile`,
-    description: `Review ${company.name}’s role in restaurant payments, collected announcements, and any available website or hiring updates.`,
+    title: `${company.name} — Restaurant technology profile`,
+    description: `Review ${company.name}’s restaurant-technology products, collected announcements, and any available website or hiring updates.`,
   };
 }
 export default async function Page({
@@ -40,13 +41,13 @@ export default async function Page({
     <div className="container page-body">
       <div style={{ paddingTop: 25 }}>
         <Link className="text-button muted" href="/competitors/">
-          <ArrowLeft size={13} /> All payment companies
+          <ArrowLeft size={13} /> All tracked companies
         </Link>
       </div>
       <PageHeading
-        eyebrow="PAYMENT COMPANY PROFILE"
+        eyebrow="RESTAURANT TECHNOLOGY PROFILE"
         title={c.name}
-        description={`${c.description} Review the company’s collected news and any available website or hiring updates, with links to the original sources.`}
+        description={`${companyScope(c.id).description} Review the company’s collected news and any available website or hiring updates, with links to the original sources.`}
       >
         <span
           style={{ width: 80, height: 80, fontSize: 50 }}
@@ -59,15 +60,14 @@ export default async function Page({
         className="profile-badges"
         style={{ marginTop: 0, marginBottom: 25 }}
       >
-        <Pill tone="pink">{label(c.category)}</Pill>
+        <Pill tone="pink">{scopeLabels[companyScope(c.id).type] || "Product scope under review"}</Pill>
         <Pill>{c.markets.join(" · ")}</Pill>
         <Pill>
-          {c.verified || watch?.website_verified
-            ? "Source verified"
-            : "Seed · not independently verified"}
+          Product scope checked
         </Pill>
       </div>
       <SourceLink url={c.website}>Company website</SourceLink>
+      <p className="company-scope-note muted">Product scope checked on 9 November 2026. This does not verify a sunday partnership or every product feature. <SourceLink url={companyScope(c.id).source}>Product-scope source</SourceLink></p>
       <section className="section">
         <SectionTitle
           title="Collected company news"

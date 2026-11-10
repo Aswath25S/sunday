@@ -106,7 +106,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 ### Navigation
 
 - **R-13** Every detail page has a back link at the top that returns to its parent list with filters, sort, open row and scroll restored. *Check: visual*
-- **R-14** The nav marks the owning section active on its detail pages, with the same active treatment on desktop and mobile. *Check: visual*
+- **R-14** The nav marks the owning section active on detail pages. In-page navigation tracks the section being read, exposes aria-current, and uses more than colour for its active state; scrolling must not rewrite the hash or jump the page. Keep the active link reachable in narrow layouts. *Check: visual*
 
 ### Interaction states
 
@@ -133,6 +133,6 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ### Explanations and large result sets
 
-- **P-5** Descriptive sections explain what the product does in plain language; action labels tell the user what to do. Describe supported capabilities and recorded facts accurately without implying unsupported inputs or data access; never present raw widget/asset URLs as prose or rephrase fragments as attributed quotations. *Check: visual*
-- **R-25** Long result lists render a bounded initial batch with a visible shown/total count and labelled incremental/full-list actions; filtering applies to the whole dataset and resets the visible batch. Preserve ordering and row actions across batches, and restore the expanded batch and reading position when returning from a detail page. *Check: visual*
+- **P-5** Descriptive sections explain what the product does in plain language; action labels tell the user what to do. Describe supported capabilities and recorded facts accurately without implying unsupported inputs or data access; never present raw widget/asset URLs as prose or rephrase fragments as attributed quotations. Detail introductions reflect the entity’s recorded attributes, not only a substituted name; category labels describe the actual scope without implying unverified relationships. *Check: visual*
+- **R-25** First-time views lead with a concise summary and make secondary context optional. Long result lists render a bounded initial batch with a visible shown/total count and labelled incremental/full-list actions; filtering applies to the whole dataset and resets the visible batch. Preserve ordering and row actions across batches, and restore the expanded batch and reading position when returning from a detail page. *Check: visual*
 - **R-26** Before a ranked result list, explain its input sources, inclusion/exclusion criteria, ordering, and what the result means; keep the explanation readable and link to deeper methodology. Weighted scores show recorded factors, weights and point contributions leading to the stored total, with defaults and unknowns distinguished from observed facts. *Check: visual*

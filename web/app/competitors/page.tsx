@@ -1,8 +1,8 @@
 import Competitors from "@/components/competitors";
 export const metadata = {
-  title: "Restaurant payment companies",
+  title: "Restaurant technology landscape",
   description:
-    "Compare restaurant payment and ordering companies, review their profiles, and follow collected competitor announcements.",
+    "Compare restaurant POS, ordering, payments, and guest-software providers, review their profiles, and follow collected competitor announcements.",
 };
 export default function Page() {
   return <Competitors />;

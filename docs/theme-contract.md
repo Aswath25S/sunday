@@ -125,3 +125,9 @@ Expanded prospect batches use a bounded `shown` URL parameter. Browser Back rest
 ## Prospect simplification — 9 November 2026
 
 About highlights the applicant’s name and role with semantic strong text and the existing accent. Email drafts/call openers and the optional case-study profile section are retired by explicit request. Operation cards use readable structured-signal summaries with source links rather than crawler fragments. Score explanations show stored factors, weights, contributions and final arithmetic; defaults/uncertainty remain explicit. Same-name map records retain city/coordinate identifiers; exact duplicates may be hidden without changing scoring counts. Shared section-heading actions retain their label width and icon alignment.
+
+## Navigation and news simplification — 9 November 2026
+
+“Feature score” is the public score-component label. In-page navigation uses the accent plus a visible marker/underline and aria-current to follow the visible section; scrolling does not rewrite the hash. Group intros describe recorded footprint, cities, software, service signals and score. Brief is retired. Digest has one reading column, at most three summary points and five source announcements initially, with secondary context in the shared animated Disclosure. Competitors describes product scope across restaurant technology, using linked primary-source scope notes rather than assuming every provider is exclusively a restaurant-payment company or verified partner.
+
+At the horizontal-TOC breakpoint (1150px and below), the shared section bar stays below the measured header. `--site-header-height` and `--toc-scroll-offset` provide measured sticky/anchor offsets; active-link scrolling moves only the horizontal nav, not the document.

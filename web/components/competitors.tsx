@@ -1,5 +1,6 @@
 "use client";
 import { Select } from "./select";
+import { companyScope, scopeLabels } from "@/lib/competitor-scope";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
@@ -78,7 +79,7 @@ export default function Competitors() {
   const [market, setMarket] = useState("all");
   const filtered = data.competitors.filter(
     (c) =>
-      (category === "all" || c.category === category) &&
+      (category === "all" || companyScope(c.id).type === category) &&
       (market === "all" || c.markets.includes(market)) &&
       c.name.toLowerCase().includes(search.toLowerCase()),
   );
@@ -86,8 +87,8 @@ export default function Competitors() {
     <div className="container page-body">
       <PageHeading
         eyebrow="COMPETITOR WATCH"
-        title="Restaurant payment companies"
-        description="Explore restaurant payment and ordering companies tracked in this project. Filter by product type or country, then open a company profile to review its products and collected news."
+        title="Restaurant technology landscape"
+        description="This watchlist spans POS and commerce platforms, ordering and guest software, and order-and-pay products. Some companies serve other industries too. Their overlap with sunday varies by product; inclusion does not establish a direct competitor or partnership."
       />
       <div className="filters">
         <div className="search-box">
@@ -105,16 +106,7 @@ export default function Competitors() {
           onChange={(e) => setCategory(e.target.value)}
         >
           <option value="all">All categories</option>
-          {[
-            "partner_and_rival",
-            "pos_platform",
-            "pat_specialist",
-            "payments",
-          ].map((c) => (
-            <option key={c} value={c}>
-              {label(c)}
-            </option>
-          ))}
+          {Object.entries(scopeLabels).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
         </Select>
         <Select
           aria-label="Market"
@@ -129,7 +121,7 @@ export default function Competitors() {
       </div>
       <div className="filter-count">
         <span>
-          {filtered.length} companies · seed profiles require verification
+          {filtered.length} companies · product scope checked against linked primary sources
         </span>
       </div>
       <div className="directory-grid">
@@ -144,10 +136,10 @@ export default function Competitors() {
               <ArrowUpRight size={17} />
             </div>
             <h3>{c.name}</h3>
-            <p>{c.description}</p>
+            <p>{companyScope(c.id).description}</p>
             <div className="competitor-card-bottom">
-              <Pill tone={c.category === "pat_specialist" ? "pink" : "neutral"}>
-                {label(c.category)}
+              <Pill tone={companyScope(c.id).type === "order_pay" ? "pink" : "neutral"}>
+                {scopeLabels[companyScope(c.id).type]}
               </Pill>
               <span>{c.markets.join(" · ")}</span>
             </div>
@@ -174,7 +166,7 @@ export default function Competitors() {
       <SectionTitle
         eyebrow="NEW-ENTRANT RADAR"
         title="New companies to watch"
-        description="Additional restaurant payment companies appear here after a person reviews and approves them."
+        description="Additional restaurant-technology companies appear here after a person reviews and approves their relevance."
       />
       {data.entrants.length ? (
         <div className="directory-grid">

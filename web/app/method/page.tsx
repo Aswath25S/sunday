@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TableOfContents } from "@/components/table-of-contents";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { data, label, dateLabel } from "@/lib/data";
 import { PageHeading, Empty, Pill, SourceLink } from "@/components/ui";
@@ -54,28 +55,16 @@ export default function Page() {
         description="See where the restaurant and competitor data comes from, how restaurant groups are matched and scored, and what still needs checking. Review the source links, collection coverage, costs, and known limitations."
       />
       <div className="article-layout">
-        <nav className="toc" aria-label="In this page">
-          <div className="eyebrow">IN THIS PAGE</div>
-          {[
-            ["pipeline", "The pipeline"],
-            ["sources", "Data sources"],
-            ["scoring", "Scoring"],
-            ["validation", "Validation"],
-            ["customers", "Customer checks"],
-            ["cost", "Build cost"],
-            ["limits", "Known limits"],
-          ].map(([id, title]) => (
-            <a href={"#" + id} key={id}>
-              {title}
-            </a>
-          ))}
-        </nav>
+        <TableOfContents items={[
+          {id:"pipeline",label:"The pipeline"},{id:"sources",label:"Data sources"},{id:"scoring",label:"Scoring"},
+          {id:"validation",label:"Validation"},{id:"customers",label:"Customer checks"},{id:"cost",label:"Build cost"},{id:"limits",label:"Known limits"}
+        ]} />
         <div className="article-body">
           <section className="article-section" id="pipeline">
             <h2>How the data is collected</h2>
             <div
               className="pipeline-flow"
-              aria-label="Pipeline: Find, Classify, Read, Group, Customer check, Score, Draft, Watch, Digest"
+              aria-label="Pipeline: Find, Classify, Read, Group, Customer check, Score, Watch, Digest"
             >
               {[
                 "Find",
@@ -84,13 +73,12 @@ export default function Page() {
                 "Group",
                 "Check customers",
                 "Score",
-                "Draft",
                 "Watch",
                 "Digest",
               ].map((s, i) => (
                 <span style={{ display: "contents" }} key={s}>
                   <span className="pipeline-node">{s}</span>
-                  {i < 8 && <ArrowRight size={12} color="#aaa" />}
+                  {i < 7 && <ArrowRight size={12} color="#aaa" />}
                 </span>
               ))}
             </div>

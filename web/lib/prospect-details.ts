@@ -66,3 +66,13 @@ export function scoreRows(group: Group, weights: Record<string, number>, kind: "
     return { key, title: names[key] || label(key), observation: observations[key] || "See the recorded evidence", weight, value: value ?? null, points: value == null ? null : Math.round(value * weight * 100) / 100 };
   });
 }
+
+/** Group-specific copy comes only from recorded fields; no inferred sales claims. */
+export function profileIntroduction(group: Group): string {
+  const footprint = `${group.venues} observed restaurant ${group.venues === 1 ? "record" : "records"} in ${group.cities.join(", ")}`;
+  const software = group.pos ? `${vendorName(group.pos)} appears in its website evidence` : "Its point-of-sale provider has not been identified";
+  const services = [group.private_dining ? "private dining" : null, group.loyalty ? `${vendorName(group.loyalty)} loyalty` : null, group.reservations ? `${vendorName(group.reservations)} reservations` : null].filter(Boolean);
+  const detail = services.length ? `Recorded service signals include ${services.join(", ")}` : "No private-dining, loyalty, or reservation signals are recorded";
+  const rank = group.total == null ? "A complete score is not available." : `Its ${group.total}-point score places it ${group.qualified ? "at or above" : "below"} the qualification threshold.`;
+  return `${group.name} has ${footprint}. ${software}. ${detail}. ${rank} These are collected signals, not independently confirmed installations or sales intent.`;
+}

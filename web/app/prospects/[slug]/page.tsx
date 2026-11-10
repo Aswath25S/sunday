@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { TableOfContents } from "@/components/table-of-contents";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
 import { data, label, money } from "@/lib/serverData";
-import { operationDetails, distinctLocations, scoreRows } from "@/lib/prospect-details";
+import { operationDetails, distinctLocations, scoreRows, profileIntroduction } from "@/lib/prospect-details";
 import {
   PageHeading,
   Pill,
@@ -23,7 +24,7 @@ export async function generateMetadata({
   if (!group) notFound();
   return {
     title: `${group.name} — Restaurant group profile`,
-    description: `Review the collected restaurant locations, website evidence and score for ${group.name}.`,
+    description: profileIntroduction(group),
   };
 }
 export default async function Page({
@@ -63,7 +64,7 @@ export default async function Page({
         description={
           data._mock
             ? "Explore this fictional restaurant group to see how locations, scores, and website evidence appear in a profile."
-            : `Review the restaurant locations and website evidence collected for ${g.name} in ${g.cities.join(", ")}. Use its score and supporting sources to decide whether to contact the group.`
+            : profileIntroduction(g)
         }
       >
         <div>
@@ -101,19 +102,12 @@ export default async function Page({
         </div>
       </div>
       <div className="article-layout">
-        <nav className="toc" aria-label="In this page">
-          <div className="eyebrow">IN THIS PAGE</div>
-          {[
-            ["why", "Reasons to consider this group"],
-            ["operations", "Operations and software"],
-            ["score", "Why this score?"],
-            ["venues", "Restaurant locations"],
-          ].map(([id, title]) => (
-            <a href={"#" + id} key={id}>
-              {title}
-            </a>
-          ))}
-        </nav>
+        <TableOfContents items={[
+          { id: "why", label: "Reasons to consider this group" },
+          { id: "operations", label: "Operations and software" },
+          { id: "score", label: "Why this score?" },
+          { id: "venues", label: "Restaurant locations" },
+        ]} />
         <div className="article-body">
           <section className="article-section" id="why">
             <h2>Reasons to consider this group</h2>
@@ -162,7 +156,7 @@ export default async function Page({
           </section>
           <section className="article-section" id="score">
             <h2>Why this score?</h2>
-            <p>This is a prioritisation model, not a probability of winning a customer. Each feature receives a factor from 0 to 100. Multiplying that factor by its weight gives its contribution to the fit or opportunity score. Unknowns use the model’s stated defaults; they are not confirmed restaurant facts.</p>
+            <p>This is a prioritisation model, not a probability of winning a customer. Each feature receives a feature score from 0 to 100. Multiplying that score by its weight gives its contribution to the fit or opportunity score. Unknowns use the model’s stated defaults; they are not confirmed restaurant facts.</p>
             <div className="score-breakdown score-explained">
               {(["fit", "opportunity"] as const).map(kind => <section className="score-component" key={kind}>
                 <h3>{kind === "fit" ? "Operational fit" : "Sales opportunity"}: {fmt(kind === "fit" ? g.fit : g.opportunity)} / 100</h3>
@@ -170,7 +164,7 @@ export default async function Page({
                 <div className="score-feature-list">{scoreRows(g, data.scoring[kind], kind).map(row => <div key={row.key} className="score-feature">
                   <h4>{row.title}</h4><p>{row.observation}</p>
                   <dl className="score-feature-math">
-                    <div><dt>Factor</dt><dd>{row.value == null ? "Not recorded" : `${fmt(row.value)} / 100`}</dd></div>
+                    <div><dt>Feature score</dt><dd>{row.value == null ? "Not recorded" : `${fmt(row.value)} / 100`}</dd></div>
                     <div><dt>Weight</dt><dd>{fmt(row.weight * 100)}%</dd></div>
                     <div><dt>Contribution</dt><dd>{row.points == null ? "—" : `${fmt(row.points)} points`}</dd></div>
                   </dl>
@@ -186,7 +180,7 @@ export default async function Page({
               </ol>
               <p className="formula">{fmt(baseScore)} × {fmt(g.competition_mult ?? 1)} + {fmt(g.proof_bonus ?? 0)} = {fmt(g.total)} points</p>
             </div>}
-            <p>The qualification threshold is {data.scoring.threshold} points. This group is {g.qualified ? "at or above that threshold" : "below that threshold"}. Existing sunday customer signals cause exclusion before ranking. Individual feature factors and the stored total are rounded, so a displayed sum may differ slightly.</p>
+            <p>The qualification threshold is {data.scoring.threshold} points. This group is {g.qualified ? "at or above that threshold" : "below that threshold"}. Existing sunday customer signals cause exclusion before ranking. Individual feature scores and the stored total are rounded, so a displayed sum may differ slightly.</p>
           </section>
           <section className="article-section" id="venues">
             <h2>Restaurant locations in the collected data</h2>

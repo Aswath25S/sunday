@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { data, type Group } from "./data";
-import { distinctLocations, operationDetails, scoreRows } from "./prospect-details";
+import { distinctLocations, operationDetails, scoreRows, profileIntroduction } from "./prospect-details";
 
 const group = (overrides: Partial<Group> = {}): Group => ({ ...data.groups[0], ...overrides });
 
@@ -27,4 +27,14 @@ describe("profile evidence presentation", () => {
     expect(rows[1].value).toBeNull();
     expect(rows[1].points).toBeNull();
   });
+});
+
+it("describes each group from its recorded footprint and signals", () => {
+  const a=profileIntroduction(group({name:"Group A",venues:6,cities:["New York"],pos:"toast",private_dining:true,total:95.2,qualified:true}));
+  const b=profileIntroduction(group({name:"Group B",venues:1,cities:["Miami"],pos:null,private_dining:false,loyalty:null,reservations:null,total:20,qualified:false}));
+  expect(a).toContain("6 observed restaurant records in New York");
+  expect(a).toContain("Toast");
+  expect(b).toContain("point-of-sale provider has not been identified");
+  expect(b).not.toContain("Toast");
+  expect(a).not.toBe(b);
 });

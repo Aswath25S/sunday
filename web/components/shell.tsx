@@ -20,7 +20,6 @@ const nav = [
   ["Prospects", "/prospects/"],
   ["Competitors", "/competitors/"],
   ["Digest", "/digest/"],
-  ["Brief", "/brief/"],
   ["Ask", "/ask/"],
   ["Method", "/method/"],
   ["About", "/about/"],

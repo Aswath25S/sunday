@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TableOfContents } from "@/components/table-of-contents";
 import { ArrowUpRight } from "lucide-react";
 import { data, money } from "@/lib/data";
 import { PageHeading, Pill } from "@/components/ui";
@@ -116,12 +117,7 @@ export default function Page() {
         }
       />
       <div className="article-layout">
-        <nav className="toc" aria-label="In this page">
-          <div className="eyebrow">IN THIS PAGE</div>
-          <a href="#takeaways">The takeaways</a>
-          <a href="#first-month">First 30 days</a>
-          <a href="/method/">Method & limits <ArrowUpRight size={14} aria-hidden="true" /></a>
-        </nav>
+        <TableOfContents items={[{id:"takeaways",label:"The takeaways"},{id:"first-month",label:"First 30 days"},{href:"/method/",label:"Method & limits"}]} />
         <div className="article-body">
           <section id="takeaways">
             {data._mock && (
