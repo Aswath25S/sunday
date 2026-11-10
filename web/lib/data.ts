@@ -144,6 +144,7 @@ export type Snapshot = {
   ask: Question[];
 };
 export const data = raw as unknown as Snapshot;
+export const countLabel = (value: number) => value.toLocaleString("en-US");
 export const money = (n: number | null | undefined) =>
   n == null
     ? "—"

@@ -10,7 +10,7 @@ import {
   SourceLink,
   SectionTitle,
 } from "@/components/ui";
-import { EventCard } from "@/components/competitors";
+import { NewsFeed } from "@/components/news-feed";
 import { CompanyLogo } from "@/components/company-logo";
 export function generateStaticParams() {
   return data.competitors.map((c) => ({ slug: c.slug }));
@@ -73,13 +73,7 @@ export default async function Page({
               : "Read the announcements collected for this company. Open a source link to read the original announcement."
           }
         />
-        <div className="event-feed">
-          {events.length ? (
-            events.map((e) => <EventCard key={e.id} event={e} />)
-          ) : (
-            <Empty title="No announcements in this snapshot" />
-          )}
-        </div>
+        {events.length ? <NewsFeed key={c.id} events={events} /> : <Empty title="No announcements in this snapshot" />}
       </section>
       <div className="signal-grid">
         <section>

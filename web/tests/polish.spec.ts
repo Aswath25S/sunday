@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import snapshot from "../public/data/client.json";
 
 test("mobile filters show values and support keyboard selection and dismissal", async ({
   page,
@@ -302,7 +303,7 @@ test("company scope labels distinguish commerce platforms and order-and-pay prod
 });
 
 test("page headings and bodies share outer content edges across widths", async ({ page }) => {
-  for (const width of [375,768,1440]) {
+  for (const width of [375,768,950,1440]) {
     await page.setViewportSize({width,height:950});
     for (const [route,body] of [["/digest/",".digest-reading"],["/about/",".about-card"],["/competitors/",".directory-grid"],["/prospects/",".prospect-explainer"],["/method/",".article-layout"],["/findings/",".article-layout"],["/ask/",".ask-layout"]]) {
       await page.goto(route);
@@ -356,5 +357,59 @@ test("Digest period controls keep rounded padded shapes in hover and selected st
     await expect(week).toHaveCSS("color", "rgb(255, 255, 255)");
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.locator("#digest-tabs").screenshot({path:`test-results/digest-period-controls-${width}.png`, animations:"disabled"});
+  }
+});
+
+
+test("custom Digest dates show news immediately and reset progressive loading", async ({ page }) => {
+  await page.goto("/digest/?period=custom&start=2025-11-09&end=2026-11-09");
+  const feed=page.getByRole("region",{name:"Company news and product updates",exact:true});
+  await expect(feed).toBeVisible();
+  await expect(feed.locator(".event-card")).toHaveCount(2);
+  await expect(feed.locator(".event-card").first()).toBeVisible();
+  await feed.getByRole("button",{name:"Show 5 more announcements",exact:true}).click();
+  await expect(feed.locator(".event-card")).toHaveCount(7);
+  await expect(feed.getByRole("button",{name:"Show all announcements",exact:true})).toBeVisible();
+  await page.getByLabel("Start date",{exact:true}).fill("2026-06-01");
+  await page.getByLabel("End date",{exact:true}).fill("2026-06-30");
+  const matching=snapshot.events.filter(event=>event.event_date>="2026-06-01"&&event.event_date<="2026-06-30").sort((a,b)=>b.importance-a.importance||b.event_date.localeCompare(a.event_date));
+  await expect(feed.locator(".event-card")).toHaveCount(2);
+  await expect(feed.getByRole("status")).toHaveText(`Showing 2 of ${matching.length} announcements`);
+  await expect(feed.locator(".event-card h3")).toHaveText(matching.slice(0,2).map(event=>event.title));
+  await expect(feed.getByRole("button",{name:"Show all announcements",exact:true})).toHaveCount(0);
+  await expect(page).toHaveURL(/start=2026-06-01&end=2026-06-30/);
+});
+
+test("Method pipeline rows explain inputs, process and limitations on demand", async ({ page }) => {
+  for (const width of [375,768,1440]) {
+    await page.setViewportSize({width,height:950});
+    await page.goto("/method/");
+    const table=page.getByRole("table",{name:"Table Radar pipeline stages and outputs",exact:true});
+    const controls=table.getByRole("button");
+    await expect(controls).toHaveCount(8);
+    if (width<=650) {
+      const outer=await table.boundingBox();
+      const row=await table.locator(".expandable-summary > th").first().boundingBox();
+      expect(row!.width).toBeGreaterThan(outer!.width-2);
+    }
+    const first=controls.nth(0), second=controls.nth(1);
+    await expect(first).toHaveAttribute("aria-expanded","false");
+    const detail=table.locator(".expandable-detail").first();
+    await expect(detail).toHaveAttribute("aria-hidden","true");
+    await first.focus();
+    await first.press("Enter");
+    await expect(first).toHaveAttribute("aria-expanded","true");
+    await expect(detail.getByText("Inputs",{exact:true})).toBeVisible();
+    await expect(detail.getByText("What happens",{exact:true})).toBeVisible();
+    await expect(detail.getByText("Limitations",{exact:true})).toBeVisible();
+    if (width>650) await table.locator(".expandable-summary").nth(1).locator("td").click();
+    else await second.click();
+    await expect(first).toHaveAttribute("aria-expanded","false");
+    await expect(second).toHaveAttribute("aria-expanded","true");
+    await second.focus();
+    await second.press("Space");
+    await expect(second).toHaveAttribute("aria-expanded","false");
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await expect(page.locator(".pipeline-flow")).toHaveCount(0);
   }
 });

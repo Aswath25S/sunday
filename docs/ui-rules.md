@@ -28,7 +28,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ## Typography
 
-- **B-05** Text sizes come from the contract's type scale; no more distinct font sizes on a page than the scale defines. *Check: audit:font-sizes*
+- **B-05** Text sizes come from the contract's type scale; no more distinct font sizes on a page than the scale defines. Keep page introductions visibly above section headings and body text at every breakpoint, including compact header variants. *Check: audit:font-sizes*
 - **B-06** Headings don't skip levels, and each page has exactly one h1. *Check: audit:headings*
 - **B-07** Text is never clipped; truncation uses an ellipsis and exposes the full text (title or tooltip). *Check: audit:clipped-text*
 
@@ -68,12 +68,12 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ## Responsive
 
-- **B-24** Each page works at the reference mobile/desktop widths and intermediate widths around every breakpoint; recheck navigation fit whenever items are added. On phones, tables keep their primary columns and fold secondary values into a meta line under the main cell, with no sideways scroll; navigation collapses, secondary controls fold behind a disclosure, and nothing overlaps. *Check: audit:offscreen + visual*
+- **B-24** Each page works at the reference mobile/desktop widths and intermediate widths around every breakpoint; recheck navigation fit whenever items are added. On phones, tables keep their primary columns and fold secondary values below the main cell; verify usable full-width content as well as no sideways scroll, with no empty tracks left by hidden columns. Wide result tables that retain their columns keep readable text widths and scroll inside their region; navigation collapses, secondary controls fold behind a disclosure, and nothing overlaps. *Check: audit:offscreen + visual*
 
 ## Accessibility
 
 - **B-25** Text meets WCAG AA contrast against its background (4.5:1 body, 3:1 large text). *Check: audit:contrast*
-- **B-26** Images have appropriate alt text (empty `alt=""` for decorative ones), preserve their proportions within consistent reserved slots, and provide a readable fallback when informative assets are unavailable. *Check: audit:img-alt + visual*
+- **B-26** Images have appropriate alt text (empty `alt=""` for decorative ones), stay sharp at their rendered size and device pixel density, preserve proportions in consistent reserved slots, and provide readable fallbacks. Use suitable source assets rather than enlarging tiny icons. *Check: audit:img-alt + visual*
 
 ## Learned rules
 
@@ -97,7 +97,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 ### Tables and data
 
 - **R-05** Tabular data is a real `<table>`; tables whose rows expand, filter or sort use fixed column widths so columns never shift. *Check: visual*
-- **R-06** Expandable rows: the whole row toggles, a labelled chevron button carries `aria-expanded`/`aria-controls`, inner links still navigate, the open row keeps its highlighted surface, and the detail row takes no hover state. *Check: visual*
+- **R-06** Expandable rows share one Collapse mechanism: the whole row toggles, a native labelled button carries `aria-expanded`/`aria-controls`, columns stay stable, closed details are inert, inner links still navigate, the open row stays highlighted, and the detail row takes no hover state. *Check: visual*
 - **R-07** A row that leads to a detail page highlights on hover and keyboard focus, opens the same destination from its full width, and shows one consistent visible link. Preserve native link behavior for keyboard activation, modified clicks and open-in-new-tab. Records sharing a display name retain distinguishing location/source metadata; merge only matching identities, never names alone. *Check: visual*
 - **R-08** Numbers are displayed as plain values, never styled as links or buttons; the action lives on an explicit control. *Check: visual*
 - **R-15** Any colour that carries meaning has a legend from one shared Legend component, and the same colour means the same thing everywhere. *Check: visual*
@@ -133,6 +133,6 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ### Explanations and large result sets
 
-- **P-5** Descriptive sections explain what the product does in plain language; action labels tell the user what to do. Describe supported capabilities and recorded facts accurately without implying unsupported inputs or data access; never present raw widget/asset URLs as prose or rephrase fragments as attributed quotations. Detail introductions reflect the entity’s recorded attributes, not only a substituted name; category labels describe the actual scope without implying unverified relationships. *Check: visual*
-- **R-25** First-time views lead with a concise summary and make secondary context optional through clearly labelled shared disclosures where appropriate; keep the primary action and essential status visible. Keep supporting detail visibly tied to the summary or section it explains, with correctly nested headings. Long result lists render a bounded initial batch with a visible shown/total count and labelled incremental/full-list actions; filtering applies to the whole dataset and resets the visible batch. Reset result-specific expansion when its filter or date context changes, while preserving ordering and row actions across batches; restore the expanded batch and reading position when returning from a detail page. *Check: visual*
+- **P-5** Descriptive headings and sections explain their content in plain language; commands belong on actions. Define unfamiliar terms and explain concrete inputs, processing, outputs and what numbers mean. Describe supported capabilities and recorded facts accurately without implying unsupported inputs or data access; never present raw widget/asset URLs as prose or rephrase fragments as attributed quotations. Detail introductions reflect the entity’s recorded attributes, not only a substituted name; category labels describe the actual scope without implying unverified relationships. *Check: visual*
+- **R-25** First-time views lead with a concise summary and make secondary context optional through clearly labelled shared disclosures; keep primary results, actions and essential status visible. Secondary prompts must not obscure or intercept primary content and controls. Filter changes visibly update a small result preview or explicit empty/error state, rather than hiding all results behind a disclosure. Consolidate repeated secondary explanations without hiding important limitations. Keep supporting detail visibly tied to the summary or section it explains, with correctly nested headings, distinct reference labels and duplicate source identities consolidated. Long result lists render a bounded initial batch with a visible shown/total count and labelled incremental/full-list actions; filtering applies to the whole dataset and resets the visible batch. Reset result-specific expansion when its filter or date context changes, while preserving ordering and row actions across batches; restore the expanded batch and reading position when returning from a detail page. *Check: visual*
 - **R-26** Before a ranked result list, explain its input sources, inclusion/exclusion criteria, ordering, and what the result means; keep the explanation readable and link to deeper methodology. Weighted scores show recorded factors, weights and point contributions leading to the stored total, with defaults and unknowns distinguished from observed facts. *Check: visual*

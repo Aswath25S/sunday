@@ -11,7 +11,7 @@ import {
   ExternalLink,
   SearchX,
 } from "lucide-react";
-import { data, Group, money, label } from "@/lib/data";
+import { data, countLabel, Group, money, label } from "@/lib/data";
 export function Pill({
   children,
   tone = "neutral",
@@ -152,7 +152,7 @@ export function Stat({
           </span>
         </span>
       </div>
-      <div className="stat-value">{value}</div>
+      <div className="stat-value">{typeof value === "number" ? countLabel(value) : value}</div>
     </div>
   );
 }

@@ -9,10 +9,10 @@ Brand names and marks belong to their respective owners. Their use identifies th
 | square | [square.svg](../web/public/brands/square.svg) | [Official page](https://squareup.com) | Official header inline SVG (LogoJewel) |
 | lightspeed | [lightspeed.svg](../web/public/brands/lightspeed.svg) | [Official page](https://www.lightspeedhq.com) | [Original asset](https://www.lightspeedhq.com/favicon.svg?v=5) |
 | olo | [olo.png](../web/public/brands/olo.png) | [Official page](https://www.olo.com) | [Original asset](https://www.olo.com/hubfs/2024-Website/assets/logos/favicon-Olo.png) |
-| spoton | [spoton.png](../web/public/brands/spoton.png) | [Official page](https://www.spoton.com) | [Original asset](https://www.spoton.com/favicon.png) |
+| spoton | [spoton.svg](../web/public/brands/spoton.svg) | [Official page](https://www.spoton.com/) | [Original asset](https://www.spoton.com/_next/static/media/spoton-logo-black.2472723e.svg) |
 | clover | [clover.png](../web/public/brands/clover.png) | [Official page](https://www.clover.com) | [Original asset](https://cloverstatic.com/content/icons/web/favicons/android-chrome-192x192.png) |
 | qodeup | [qodeup.svg](../web/public/brands/qodeup.svg) | [Official page](https://qodeup.com) | [Original asset](https://qodeup.com/icon.svg?66d5b1fff31671ab) |
-| eats365 | [eats365.ico](../web/public/brands/eats365.ico) | [Official page](https://www.eats365pos.com) | [Original asset](https://www.eats365pos.com/themes/eats365/favicon.png) |
+| eats365 | [eats365.svg](../web/public/brands/eats365.svg) | [Official page](https://www.eats365pos.com/) | [Original asset](https://comm-cdn.eats365pos.com/v2/static/assets-v2/images/logo.svg) |
 | meandu | [meandu.svg](../web/public/brands/meandu.svg) | [Official page](https://www.meandu.com) | Official inline header logo (.navbar_logo svg) |
 | upngo | [upngo.svg](../web/public/brands/upngo.svg) | [Official page](https://www.upngo.com) | Official inline header logo (#nav__logo svg) |
 | qu | [qu.svg](../web/public/brands/qu.svg) | [Official page](https://www.qubeyond.com) | Official inline header logo (.nav-logo svg) |
@@ -23,3 +23,5 @@ Brand names and marks belong to their respective owners. Their use identifies th
 Exact source URLs, check dates, local filenames and SHA-256 hashes are stored in `web/lib/company-logos.json`. Extracted inline SVGs preserve the original path geometry; XML tag/attribute case is normalised for standalone SVG files. Unknown company identities fall back to their readable name rather than an invented logo.
 
 NCR Voyix uses its native 256×256 website icon rather than the 32px ICO. The Shift4/SkyTab entry uses the original vector Shift4 wordmark from its official investor site, replacing an enlarged 16px release-site favicon. Neither replacement is an upscaled copy of the old file.
+
+The final image-quality check also replaces SpotOn’s 48px icon and Eats365’s 64px icon with their original official header SVG wordmarks, preserving crisp rendering on high-density phone screens.

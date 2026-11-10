@@ -24,12 +24,12 @@
     "kind": "icon"
   },
   "spoton": {
-    "file": "spoton.png",
-    "page": "https://www.spoton.com",
-    "asset": "https://www.spoton.com/favicon.png",
+    "file": "spoton.svg",
+    "page": "https://www.spoton.com/",
+    "asset": "https://www.spoton.com/_next/static/media/spoton-logo-black.2472723e.svg",
     "checked_on": "2026-11-10",
-    "sha256": "5a8c3cfde14edb5b25c87ce6d247c8f1ac41341ad0216d0d91220bdd7a9c0915",
-    "kind": "icon"
+    "sha256": "748cabfbf496429ef9caf658db471c385c929c5cde8f0f0128ec5a97f178556a",
+    "kind": "wordmark"
   },
   "clover": {
     "file": "clover.png",
@@ -48,12 +48,12 @@
     "kind": "icon"
   },
   "eats365": {
-    "file": "eats365.ico",
-    "page": "https://www.eats365pos.com",
-    "asset": "https://www.eats365pos.com/themes/eats365/favicon.png",
+    "file": "eats365.svg",
+    "page": "https://www.eats365pos.com/",
+    "asset": "https://comm-cdn.eats365pos.com/v2/static/assets-v2/images/logo.svg",
     "checked_on": "2026-11-10",
-    "sha256": "3a467cb8a6dfffaca4ac647662e634d3dda08f50a704e18e865b8c4e60e2400c",
-    "kind": "icon"
+    "sha256": "7e85066d1c757966695c83a5f9550c88d6de0cd7ae66918018c865cba9ce0dbb",
+    "kind": "wordmark"
   },
   "meandu": {
     "file": "meandu.svg",

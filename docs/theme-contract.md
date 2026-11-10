@@ -145,7 +145,7 @@ Shared period buttons use the pill radius, control-height and control-type token
 
 ## Reading simplification — 10 November 2026
 
-Digest's detailed news lives in a closed-by-default shared Disclosure titled “Company news and product updates”. Its five-item initial batch and expansion controls remain available after opening; changing the period resets the disclosure and batch. Competitors no longer includes the announcement timeline section. About promotes the applicant introduction to its main heading, preserving the accented name and role. The shared PageHeading introduction variant uses `--text-introduction: 1.5625rem` (25px, the existing compact heading size), 1.5 line-height and regular text with strong emphasis.
+Digest's detailed news lives in a closed-by-default shared Disclosure titled “Company news and product updates”. Its five-item initial batch and expansion controls remain available after opening; changing the period resets the disclosure and batch. Competitors no longer includes the announcement timeline section. About promotes the applicant introduction to its main heading, preserving the accented name and role. The shared PageHeading introduction variant uses `--text-introduction: 2rem` (32px), 1.35 line-height and regular text with strong emphasis.
 
 ## Summary relationships and company identity — 10 November 2026
 
@@ -156,3 +156,23 @@ Company identification uses original official website marks/icons through one Co
 ## Compact source citations — 10 November 2026
 
 Digest summary/context citations use the shared Disclosure compact variant: borderless, no panel padding, compact text scale, existing minimum target and chevron/motion/focus behavior. One closed “View N sources” control replaces repeated publisher labels; expansion reveals distinct article titles. Duplicate URLs count once, and changing period resets citation disclosure state. Heading levels follow their parent summary/context hierarchy.
+
+## About heading hierarchy — 10 November 2026
+
+About's introduction is 32px through the shared introduction token; its card section headings use `--text-subheading: 1.5625rem` (25px), retaining their existing weight and spacing. The introduction remains larger on mobile as well as desktop, with the applicant name and role highlighted. Findings no longer shows the “FROM A DEMO TO A WORKFLOW” eyebrow.
+
+## Custom Digest preview — 10 November 2026
+
+Custom date ranges show the first two matching announcements directly below the date/coverage note, outside a disclosure. The same AnnouncementFeed/EventCard components serve the preview and saved-summary sources. Show more adds up to five items; Show all is available after the first expansion. The count uses the complete filtered set, and changing date or period resets the batch. Saved summaries retain their existing closed source disclosure and five-item initial batch. The visible feed heading uses the subheading token.
+
+## Expandable pipeline table — 10 November 2026
+
+Method replaces its pipeline chips with the shared ExpandableTable pattern, inspired by Hyphenate's StageList interaction. Column headings use the existing table header treatment; the stage column occupies 42% on desktop. At 650px and below, the stage occupies the full width and the output summary stacks beneath its name. Whole-row pointer activation and a native button provide equivalent keyboard access, aria-expanded/controls and an open-row highlight. One row is open at a time. Detail rows use the shared Collapse primitive, existing duration/easing/reduced-motion behavior and inert/aria-hidden closed content. The table uses the medium radius, line/surface colours, body/compact type and control-height tokens.
+
+## Final consistency refinements — 10 November 2026
+
+NewsFeed is shared by Digest and company profiles: five initial archive items, incremental/full-list actions, and a shown/total count; Custom Digest retains two initially visible items. The homepage optional tour offer is in-flow, using existing surface/line/radius tokens. Query text columns use `--result-text-min: 12rem` with local horizontal scrolling. Profile metric cells use flex-column layout with values aligned at the bottom; active TOC hover uses `--surface`. Integer counts share the grouped formatter. Directory tracks use `minmax(0, 1fr)` and wrapping card footers to fit intermediate widths. SpotOn/Eats365 use official SVG wordmarks with source provenance in COMPANY_LOGOS.md.
+
+## Shared snapshot strip removal — 10 November 2026
+
+The shared Preliminary snapshot strip is removed by user request. Page content follows the shared header directly. Next.js development indicators are disabled; the normal tour entry points remain available.

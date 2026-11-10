@@ -6,6 +6,7 @@ import "@fontsource/inter-tight/500.css";
 import "@fontsource/inter-tight/600.css";
 import "./globals.css";
 import { Shell } from "@/components/shell";
+import { WebAnalytics } from "@/components/web-analytics";
 export const metadata: Metadata = {
   title: {
     default: "Table Radar — Restaurant groups and competitor news",
@@ -27,6 +28,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Shell>{children}</Shell>
+        {process.env.VERCEL === "1" && <WebAnalytics />}
       </body>
     </html>
   );

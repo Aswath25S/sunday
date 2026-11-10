@@ -5,6 +5,7 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  devIndicators: false,
   webpack(config) {
     config.resolve.alias["@duckdb/duckdb-wasm$"] = path.resolve(
       process.cwd(),

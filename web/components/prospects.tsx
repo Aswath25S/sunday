@@ -12,7 +12,7 @@ import {
   ArrowUpRight,
   SlidersHorizontal,
 } from "lucide-react";
-import { data, money, label } from "@/lib/data";
+import { data, countLabel, money, label } from "@/lib/data";
 import { GroupTable, PageHeading } from "./ui";
 const VenueMap = dynamic(() => import("./map"), {
   ssr: false,
@@ -176,7 +176,7 @@ export default function Prospects() {
                   Subscription opportunity <b>{money(c.est_arr)}</b>
                 </span>
                 <span>
-                  Venues in scope <b>{c.venues_total}</b>
+                  Venues in scope <b>{countLabel(c.venues_total)}</b>
                 </span>
                 <span>
                   Sit-down restaurants across the metro area{" "}
@@ -289,8 +289,8 @@ export default function Prospects() {
       </fieldset>
       <div className="filter-count">
         <span>
-          {filtered.length} groups ·{" "}
-          {filtered.filter((g) => g.qualified).length} qualified
+          {countLabel(filtered.length)} groups ·{" "}
+          {countLabel(filtered.filter((g) => g.qualified).length)} qualified
         </span>
         <button className="text-button" onClick={reset}>
           Reset filters

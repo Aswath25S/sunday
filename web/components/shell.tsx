@@ -10,12 +10,11 @@ import {
   ArrowLeft,
   Menu,
   X,
-  ChevronRight,
   Radio,
   HelpCircle,
   Database,
 } from "lucide-react";
-import { data, dateLabel } from "@/lib/data";
+import { data } from "@/lib/data";
 const nav = [
   ["Prospects", "/prospects/"],
   ["Competitors", "/competitors/"],
@@ -133,23 +132,24 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </header>
-      <div className="snapshot-strip">
-        <div>
-          <span className="status-dot" />{" "}
-          {data._mock ? "Illustrative preview" : "Preliminary snapshot"}
-          <span className="strip-separator">/</span>
-          {dateLabel(data.as_of)}
-          <span className="strip-note">
-            {data._mock
-              ? "Fictional groups and events. Explore the product; do not use as sales leads."
-              : "Bounded website sample. Coverage and detector accuracy are not yet validated."}
-          </span>
-        </div>
-        <Link href="/method/">
-          About this data <ChevronRight size={12} />
-        </Link>
-      </div>
       <RouteTransition><main id="main-content">{children}</main></RouteTransition>
+      {offered && path === "/" && (
+        <div className="container"><aside className="tour-offer">
+          <button
+            className="icon-button"
+            onClick={dismiss}
+            aria-label="Dismiss tour invitation"
+          >
+            <X size={15} />
+          </button>
+          <span className="eyebrow">NEW HERE?</span>
+          <h3>See how to use Table Radar</h3>
+          <p>A short guide to restaurant prospects, scores, competitor news, and the data.</p>
+          <button className="button small" onClick={startTour}>
+            Take the tour <ArrowRight size={15} />
+          </button>
+        </aside></div>
+      )}
       <section className="cta-band">
         <div className="container">
           <div>
@@ -220,23 +220,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
       >
         ?
       </button>
-      {offered && (
-        <aside className="tour-offer">
-          <button
-            className="icon-button"
-            onClick={dismiss}
-            aria-label="Dismiss tour invitation"
-          >
-            <X size={15} />
-          </button>
-          <span className="eyebrow">NEW HERE?</span>
-          <h3>See how to use Table Radar</h3>
-          <p>A short guide to restaurant prospects, scores, competitor news, and the data.</p>
-          <button className="button small" onClick={startTour}>
-            Take the tour <ArrowRight size={15} />
-          </button>
-        </aside>
-      )}
       <Dialog open={tour !== null} onClose={dismiss} label="Guided tour" className="tour-modal">
         {tour !== null && <>
             <button

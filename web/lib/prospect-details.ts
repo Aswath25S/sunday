@@ -47,6 +47,11 @@ export function distinctLocations(group: Group) {
   });
 }
 
+export function scoreFeatureName(key: string) {
+  const names: Record<string, string> = { venues: "Restaurant footprint", price: "Price level", sit_down: "Full-service format", pos: "Point-of-sale compatibility", private_dining: "Private dining and group service", loyalty: "Loyalty compatibility", reservations: "Reservations", service: "Brunch or bar service", multi_city: "Presence across cities" };
+  return names[key] || label(key);
+}
+
 export function scoreRows(group: Group, weights: Record<string, number>, kind: "fit" | "opportunity") {
   const components = kind === "fit" ? group.fit_components : group.opportunity_components;
   const observations: Record<string, string> = {
@@ -60,10 +65,10 @@ export function scoreRows(group: Group, weights: Record<string, number>, kind: "
     service: "Brunch or bar-program wording contributes when detected",
     multi_city: `${group.cities.length} ${group.cities.length === 1 ? "city" : "cities"} in the collected records`,
   };
-  const names: Record<string, string> = { venues: "Restaurant footprint", price: "Price level", sit_down: "Full-service format", pos: "Point-of-sale compatibility", private_dining: "Private dining and group service", loyalty: "Loyalty compatibility", reservations: "Reservations", service: "Brunch or bar service", multi_city: "Presence across cities" };
+
   return Object.entries(weights).map(([key, weight]) => {
     const value = components?.[key];
-    return { key, title: names[key] || label(key), observation: observations[key] || "See the recorded evidence", weight, value: value ?? null, points: value == null ? null : Math.round(value * weight * 100) / 100 };
+    return { key, title: scoreFeatureName(key), observation: observations[key] || "See the recorded evidence", weight, value: value ?? null, points: value == null ? null : Math.round(value * weight * 100) / 100 };
   });
 }
 

@@ -148,7 +148,6 @@ export default function Page() {
             ))}
           </section>
           <section className="first-days" id="first-month">
-            <div className="eyebrow">FROM A DEMO TO A WORKFLOW</div>
             <h2>First 30 days at sunday.</h2>
             {[
               [

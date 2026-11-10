@@ -1,37 +1,46 @@
-import Link from "next/link";
 import { TableOfContents } from "@/components/table-of-contents";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { data, label, dateLabel } from "@/lib/data";
-import { PageHeading, Empty, Pill, SourceLink } from "@/components/ui";
+import { ArrowUpRight } from "lucide-react";
+import { PipelineTable } from "@/components/pipeline-table";
+import { scoreFeatureName } from "@/lib/prospect-details";
+import { data } from "@/lib/data";
+import { PageHeading, Empty, Pill } from "@/components/ui";
 export const metadata = {
   title: "How the data and scores work",
   description:
-    "Review data sources, restaurant grouping and scoring, collection coverage, costs, and checks still needed.",
+    "How public restaurant records and website evidence become group rankings and competitor summaries, and what still needs checking.",
+};
+const customerReasons: Record<string, string> = {
+  "Public customer seed name match": "Name matches the supplied public customer list",
+  sunday_link: "Restaurant website links to sunday",
+  aloha_pay_at_table: "Restaurant website mentions Aloha Pay-At-Table",
+  confirmed: "Customer match labelled confirmed; internal records not checked",
+  likely: "Likely customer match based on public information",
+  possible: "Possible customer match based on public information",
 };
 export default function Page() {
   const sources = [
     [
       "Overture Maps",
-      "Places / venue enumeration",
+      "Restaurant names, addresses and locations",
       "CDLA-Permissive-2.0 and per-source terms",
       "https://docs.overturemaps.org/attribution/",
     ],
     [
       "Foursquare OS Places",
-      "Secondary venue source / independent cross-check",
+      "Additional restaurant records and checks against Overture",
       "Apache 2.0; licence and notice files required with imported data",
       "https://docs.foursquare.com/data-products/docs/access-fsq-os-places",
     ],
     [
       "US Census CBP",
-      "Metro full-service establishments",
+      "Sit-down restaurant counts for the wider metro area",
       "US public data; NAICS 722511",
       "https://www.census.gov/programs-surveys/cbp.html",
     ],
     [
       "Restaurant websites",
-      "Short operational evidence snippets",
-      "Source links; snippets ≤ 20 words; robots respected",
+      "Clues about software, services and menu prices",
+      "Source links; excerpts of up to 20 words; website crawling rules respected",
       null,
     ],
     [
@@ -42,8 +51,8 @@ export default function Page() {
     ],
     [
       "sunday public case studies",
-      "Customer exclusion and context",
-      "Source-linked published claims; supplied in the spec",
+      "Public customer examples for research and customer checks",
+      "Linked customer examples supplied with the project",
       "https://sundayapp.com/digital-bill/",
     ],
   ];
@@ -52,61 +61,27 @@ export default function Page() {
       <PageHeading
         eyebrow="METHOD & SOURCES"
         title="How the data and scores work"
-        description="See where the restaurant and competitor data comes from, how restaurant groups are matched and scored, and what still needs checking. Review the source links, collection coverage, costs, and known limitations."
+        description="Table Radar combines public restaurant records, clues from restaurant websites and competitor announcements. This page explains how they become group rankings and news summaries, and where the results still need checking."
       />
       <div className="article-layout">
         <TableOfContents items={[
           {id:"pipeline",label:"The pipeline"},{id:"sources",label:"Data sources"},{id:"scoring",label:"Scoring"},
-          {id:"validation",label:"Validation"},{id:"customers",label:"Customer checks"},{id:"cost",label:"Build cost"},{id:"limits",label:"Known limits"}
+          {id:"validation",label:"Validation"},{id:"customers",label:"Customer checks"},{id:"limits",label:"Known limits"}
         ]} />
         <div className="article-body">
           <section className="article-section" id="pipeline">
-            <h2>How the data is collected</h2>
-            <div
-              className="pipeline-flow"
-              aria-label="Pipeline: Find, Classify, Read, Group, Customer check, Score, Watch, Digest"
-            >
-              {[
-                "Find",
-                "Classify",
-                "Read websites",
-                "Group",
-                "Check customers",
-                "Score",
-                "Watch",
-                "Digest",
-              ].map((s, i) => (
-                <span style={{ display: "contents" }} key={s}>
-                  <span className="pipeline-node">{s}</span>
-                  {i < 7 && <ArrowRight size={12} color="#aaa" />}
-                </span>
-              ))}
-            </div>
+            <h2>How the data becomes restaurant rankings and news</h2>
+            <p>The restaurant path finds locations, connects them into groups and ranks them for research. The news path collects competitor announcements and prepares summaries. Each row explains one step and the limits of its results.</p>
+            <PipelineTable />
             <p>
-              The Python pipeline collects public data locally. Shared SQL
-              exports JSON and Parquet. This site serves static files; SQL runs
-              in the visitor’s browser, and AI generation stays in the local
-              pipeline.
+              Collection and AI summaries are prepared before the website is published.
+              The site reads those saved results. On Ask, prepared questions and custom
+              SQL queries run in the reader’s browser against the collected data.
             </p>
-            <div className="build-status">
-              <h3>
-                {data._mock
-                  ? "Current state: illustrative preview"
-                  : "Current state: collected research snapshot"}
-              </h3>
-              <p>
-                Overture and Foursquare venue extracts, Census counts and a multi-venue
-                domain scan have been collected. SQL questions and competitor summaries were prepared locally.
-                Classification and grouping still need human review. Shared-domain
-                signals are group-level evidence; they are not confirmed at every
-                location. Competitor collection covers accessible primary sources
-                and is not an exhaustive news archive.
-              </p>
-            </div>
             {data.collection?.domains_attempted ? <p>
-              Website coverage: {data.collection.domains_fetched.toLocaleString()} of {data.collection.domains_attempted.toLocaleString()} attempted multi-venue domains returned pages.
-              Those shared sites represent {data.collection.venues_fetched.toLocaleString()} of {data.collection.venues_with_website.toLocaleString()} open-data candidates with websites.
-              This does not meet the full-study requirement to fetch 70% of all venues with websites.
+              Website coverage: pages were collected from {data.collection.domains_fetched.toLocaleString()} of {data.collection.domains_attempted.toLocaleString()} websites checked in the shared-website sample.
+              The collected websites are linked to {data.collection.venues_fetched.toLocaleString()} restaurant records; {data.collection.venues_with_website.toLocaleString()} records in the full dataset have a website.
+              Several locations can share one site. This is a partial sample and falls short of the project’s target to fetch websites for 70% of restaurant records with a website.
             </p> : null}
           </section>
           <section className="article-section" id="sources">
@@ -137,13 +112,13 @@ export default function Page() {
                             : name === "Overture Maps"
                               ? "Collected Nov 2, 2026; source version Oct 2026"
                               : name === "Restaurant websites"
-                                ? "Multi-venue shared-domain scan; Nov 3, 2026"
+                                ? "Shared websites for multiple locations; Nov 3, 2026"
                                 : name === "Foursquare OS Places"
-                                  ? "Collected Nov 3, 2026; Iceberg snapshot 4951497680500188670"
+                                  ? "Collected Nov 3, 2026; source snapshot recorded in the project files"
                                   : name === "US Census CBP"
-                                    ? "2023 official CBP bulk file; NAICS 722511"
+                                    ? "2023 US business counts; sit-down restaurants (NAICS 722511)"
                                     : name === "sunday public case studies"
-                                      ? "Unverified seeds supplied in the spec"
+                                      ? "Customer examples supplied with the project; not independently verified"
                                       : "Live public map tiles"}
                         </small>
                       </td>
@@ -167,35 +142,38 @@ export default function Page() {
               Overture release: 2026-10-21.0. Original provider IDs are retained in the venue view.
             </p>
             <p>
-              Overture is the primary venue source. Foursquare OS Places is the
-              secondary source for filling gaps and cross-checking
-              records, matched by source ID, name, domain and proximity. Restaurant
-              websites supply operational evidence; Census supplies market-size
-              denominators when available.
+              Overture provides the starting list of locations. Foursquare adds
+              records and helps check for duplicates. Records are compared using
+              their provider IDs, names, websites and distance from one another.
+              Restaurant websites provide clues about how each business operates.
             </p>
             <p>
-              Scan areas use configured city-core bounding boxes, while Census
-              describes entire metros. Those denominators are deliberately
-              labelled separately. Unknown market counts display “—”.
+              The restaurant sample covers selected city-centre areas. Census
+              counts cover the wider metropolitan areas, including surrounding
+              communities. The two counts describe different areas and should not
+              be treated as a like-for-like coverage measure. A missing Census count
+              is shown as “—”, not zero.
             </p>
           </section>
           <section className="article-section" id="scoring">
             <h2>How restaurant groups are scored</h2>
+            <p>Each group has two scores out of 100. Fit measures how closely its recorded characteristics match the restaurant profile used in this project. Opportunity measures services and software that may make sunday relevant. The calculation uses fixed rules, not an AI prediction of sales.</p>
             <div className="score-breakdown">
               {[
-                ["Fit", data.scoring.fit],
-                ["Opportunity", data.scoring.opportunity],
-              ].map(([name, weights]) => (
-                <div className="score-component" key={name as string}>
+                { name: "Fit", weights: data.scoring.fit, description: "Location count, menu price level, sit-down format and point-of-sale software (the system used to take orders and manage bills)." },
+                { name: "Opportunity", weights: data.scoring.opportunity, description: "Private dining or group events, loyalty and reservation software, brunch or bar service, and locations in several cities." },
+              ].map(({name, weights, description}) => (
+                <div className="score-component" key={name}>
                   <div>
-                    <b>{name as string}</b>
+                    <b>{name}</b>
                     <Pill tone="pink">0–100</Pill>
                   </div>
+                  <p>{description}</p>
                   <div className="detail-list">
-                    {Object.entries(weights as Record<string, number>).map(
+                    {Object.entries(weights).map(
                       ([k, v]) => (
                         <div key={k}>
-                          <span>{label(k)}</span>
+                          <span>{scoreFeatureName(k)}</span>
                           <b>{v * 100}%</b>
                         </div>
                       ),
@@ -204,97 +182,74 @@ export default function Page() {
                 </div>
               ))}
             </div>
+            <p>If menu prices or point-of-sale software are unknown, the rules use default values. A service not found on a website may score zero even if the restaurant offers it.</p>
+            <p>The percentages above show how much each factor contributes to its score. The final ranking combines {data.scoring.blend.fit * 100}% Fit and {data.scoring.blend.opportunity * 100}% Opportunity, with the adjustments below.</p>
             <div className="formula">
-              Total = (0.6 × Fit + 0.4 × Opportunity)
-              <br /> × competition multiplier + local proof bonus
+              Total = ({data.scoring.blend.fit} × Fit + {data.scoring.blend.opportunity} × Opportunity)
+              <br /> × existing-product adjustment + same-city customer bonus
             </div>
             <p>
-              Competition multiplier: {data.scoring.competition_multiplier} when
-              another pay-at-table product is detected; otherwise 1. Local proof
-              bonus: +{data.scoring.proof_bonus} only with a confirmed same-city
-              customer. Qualified at {data.scoring.threshold} points.
+              If another pay-at-table product is detected, the combined score is
+              multiplied by {data.scoring.competition_multiplier}, keeping {data.scoring.competition_multiplier * 100}% of its value. Otherwise it stays unchanged.
+              A customer match classified as confirmed in the same city adds {data.scoring.proof_bonus} points.
+              Groups scoring at least {data.scoring.threshold} are labelled “Qualified”: a starting point for closer research, not a confirmed sales opportunity.
             </p>
             <p>
-              Menu prices use the median of the upper 60% of detected prices,
-              with at least eight prices required. They are approximate
-              main-course proxies, not confirmed spend per head.
+              The menu price estimate needs at least eight detected prices. It
+              drops the cheapest 40% and takes the middle price of the remaining
+              values, to reduce the influence of cheaper items such as sides.
+              This estimates a main-course price level, not the total amount a guest spends.
             </p>
             <p>
-              Estimated subscription ARR uses observed venues × the supplied
-              monthly list price × 12. It excludes payment revenue. Pricing
-              supplied in the spec has not been reverified in this build.
+              Estimated annual subscription revenue is the number of observed
+              locations × the supplied monthly subscription price × 12 months.
+              It excludes payment-processing revenue and does not predict what a
+              group would buy. The supplied prices have not been reverified.
             </p>
           </section>
           <section className="article-section" id="validation">
             <h2>Data checks and accuracy</h2>
-            <div className="signal-grid">
-              <Empty title="Detector evaluation pending">
-                A human-labelled sample is required. Precision and recall are
-                not reported until those labels exist.
-              </Empty>
-              <div className="inline-note"><b>Customer backtest:</b> {data.backtest ? `${data.backtest.n_customers} public-seed groups; median fit percentile ${data.backtest.median_percentile.toFixed(1)}; ${(100 * data.backtest.share_top_quartile).toFixed(0)}% in the top quartile. Weights were not tuned. Scanned-group sample only; this does not establish field accuracy.` : "No measured observations yet."}</div>
-            </div>
+            <p>Website signals still need human review; their accuracy has not yet been measured.</p>
+            <div className="inline-note"><b>Check against public customer examples.</b> {data.backtest ? <>The Fit scores of {data.backtest.n_customers} groups matched to the project’s public customer list were compared with the sampled groups. The middle customer example ranks as high as or higher than {data.backtest.median_percentile.toFixed(1)}% of the sample; {(100 * data.backtest.share_top_quartile).toFixed(0)}% of the customer examples fall in the highest-scoring quarter. The weights were not changed to improve this result. These matches still need verification, and this comparison does not measure the accuracy of website detections.</> : "This comparison has not been measured yet."}</div>
             <p>
-              Pattern fixtures and logic tests check code behaviour. They do not
-              establish real-world accuracy. Sample 100 scanned venues locally,
-              label their websites, then score the detector.
+              Automated tests check that the code follows its rules. Measuring
+              real-world accuracy needs people to check the websites themselves.
+              The planned next check is a sample of 100 scanned restaurants,
+              comparing the recorded software and services with what a person
+              finds, including incorrect detections and missed evidence.
             </p>
           </section>
           <section className="article-section" id="customers">
             <h2>Checking for existing sunday customers</h2>
             <p>
-              Customer matching checks group, venue and brand names against
-              public seeds, then website links to sunday, then Aloha
-              Pay-At-Table. The strongest result propagates to the entire group.
-              Confirmed, likely and possible matches are all excluded.
+              The project compares group, restaurant and brand names with a
+              supplied list of publicly named sunday customers. It also looks for
+              links to sunday and references to Aloha Pay-At-Table on restaurant
+              websites. A match at one location applies to the group. Matches
+              labelled confirmed, likely or possible are all excluded from Prospects.
             </p>
             <p>
-              Publicly named customers are an incomplete list, and QR codes
-              often live on tables rather than websites. Some apparent prospects
-              may already be customers. sunday’s CRM is the final check.
+              “Confirmed” is a matching label in this dataset, not a check
+              against sunday’s internal records. Public customer lists are
+              incomplete, and restaurants may use table QR codes without mentioning
+              them online. Some listed prospects may therefore already be customers.
+              sunday’s customer records would be the final check.
             </p>
             {data.excluded.length ? (
               <div className="detail-list">
                 {data.excluded.map((g) => (
                   <div key={g.id}>
                     <b>{g.name}</b>
-                    <span>{g.customer_match?.reason || g.customer_status}</span>
+                    <span>{customerReasons[g.customer_match?.reason || g.customer_status] || g.customer_match?.reason || g.customer_status}</span>
                   </div>
                 ))}
               </div>
             ) : (
               <Empty title="No collected customer matches yet">
-                The public customer seed is included locally; matching results
-                require collected venue data.
+                Customer matching needs collected restaurant records to compare
+                with the supplied public customer list.
               </Empty>
             )}
-          </section>
-          <section className="article-section" id="cost">
-            <h2>Build cost and hosting</h2>
-            <div
-              className="profile-stat-grid"
-              style={{ gridTemplateColumns: "1fr 1fr" }}
-            >
-              <div>
-                <div className="eyebrow">AI COST + PENDING RESERVATIONS</div>
-                <b>${data.spend_usd.toFixed(2)}</b>
-              </div>
-              <div>
-                <div className="eyebrow">PIPELINE STOP</div>
-                <b>$9.00</b>
-              </div>
-            </div>
-            <p>
-              Every paid call reserves a conservative upper bound before execution.
-              The ledger then records token-based cost at verified model prices.
-              This is a local estimate, not a billing invoice. GPT-5.4 mini and
-              nano run only during the build; dry runs make no calls.
-            </p>
-            <p>
-              The live site has no model keys, API routes, server database or
-              scheduled jobs. DuckDB workers and WebAssembly are bundled locally
-              and load only when needed.
-            </p>
           </section>
           <section className="limits" id="limits">
             <h2>Data limitations</h2>
@@ -304,12 +259,12 @@ export default function Page() {
                 "Not every restaurant has a website.",
                 "Website signals can be stale or wrong.",
                 "Menu price levels are approximate.",
-                "Domain-based grouping can be wrong.",
+                "A shared website does not always mean shared ownership.",
                 "Some prospects may already be sunday customers.",
                 "Competitor coverage depends on published sources.",
                 "No internal sunday data is used.",
-                "A snapshot cannot show continuous change.",
-                "A score does not establish sales intent.",
+                "The pages show collected data, not continuous live updates.",
+                "A high score does not mean a restaurant wants to buy.",
               ].map((x) => (
                 <li key={x}>{x}</li>
               ))}

@@ -6,15 +6,15 @@ import { Select } from "./select";
 import { Disclosure } from "./disclosure";
 import { data, dateLabel, type Event } from "@/lib/data";
 import { PageHeading, Empty, Pill, SourceLink } from "./ui";
-import { EventCard } from "./competitors";
+import { NewsFeed } from "./news-feed";
 
-function AnnouncementFeed({ events, supporting = false }: { events: Event[]; supporting?: boolean }) {
-  const [limit, setLimit] = useState(5);
-  return <Disclosure title={supporting ? "News used in this summary" : "Company news and product updates"} level={supporting ? 3 : 2} variant={supporting ? "embedded" : "panel"}><div className="digest-announcements">
-    <p className="muted">{supporting ? "These announcements are cited in the summary above. Open each original article or company update to check the evidence." : "Browse the announcements collected for this date range. Each card links to the original article or company update."}</p>
-    <div className="event-feed">{events.slice(0, limit).map(event => <EventCard key={event.id} event={event} headingLevel={supporting ? 4 : 3} />)}</div>
-    <div className="list-loading"><p role="status">Showing {Math.min(limit, events.length)} of {events.length} announcements</p>{limit < events.length && <div className="list-loading-actions"><button className="button small" onClick={() => setLimit(value => value + 5)}>Show {Math.min(5, events.length - limit)} more announcements</button>{limit > 5 && <button className="button small outline" onClick={() => setLimit(events.length)}>Show all announcements</button>}</div>}</div>
-  </div></Disclosure>;
+function AnnouncementFeed({ events, supporting = false, preview = false }: { events: Event[]; supporting?: boolean; preview?: boolean }) {
+  const content = <div className="digest-announcements">
+    <p className="muted">{supporting ? "These announcements are cited in the summary above. Open each original article or company update to check the evidence." : "Announcements collected for this date range, with links to the original articles or company updates."}</p>
+    <NewsFeed events={events} initialLimit={preview ? 2 : 5} headingLevel={supporting ? 4 : 3} />
+  </div>;
+  if (preview) return <section className="digest-custom-news" aria-labelledby="custom-news-heading"><h2 id="custom-news-heading">Company news and product updates</h2>{content}</section>;
+  return <Disclosure title={supporting ? "News used in this summary" : "Company news and product updates"} level={supporting ? 3 : 2} variant={supporting ? "embedded" : "panel"}>{content}</Disclosure>;
 }
 function EventSources({ ids, level = 3 }: { ids: string[]; level?: 3 | 4 }) {
   const sources = [...new Set(ids)].flatMap(id => {
@@ -66,9 +66,9 @@ export default function Digest() {
           <div className="eyebrow">AT A GLANCE</div><h2>{computed.headline}</h2>
           <p className="muted">{computed.generation === "local-openai" ? "Build-time AI summary; independent editorial review is pending." : "Summary of the collected period."}</p>
           <ol>{summary.map((move,index) => <li key={index}><p>{move.text}</p><EventSources key={`${from}/${to}/${index}`} ids={move.event_ids} /></li>)}</ol>
-          {!!supportingEvents.length && <AnnouncementFeed key={`${from}/${to}`} events={supportingEvents} supporting />}
+          {!!supportingEvents.length && <AnnouncementFeed key={`${period}/${from}/${to}`} events={supportingEvents} supporting />}
         </section>}
-        {(!computed || !summary.length) && events.length > 0 && <AnnouncementFeed key={`${from}/${to}`} events={events} />}
+        {(!computed || !summary.length) && events.length > 0 && <AnnouncementFeed key={`${period}/${from}/${to}`} events={events} preview={period === "custom"} />}
         {!events.length && <Empty title="No events in this window">Another period may contain collected announcements. Missing items do not establish that a company was inactive.</Empty>}
         <Disclosure title="More context and coverage">
           {computed && computed.trends.length > 0 && <><h3>Patterns across the announcements</h3>{computed.trends.map((trend,index) => <div className="digest-context-item" key={index}><p>{trend.text}</p><EventSources key={`${from}/${to}/${index}`} ids={trend.event_ids} level={4} /></div>)}</>}

@@ -1,3 +1,13 @@
+# Method copy verification — 10 November 2026
+
+Production build, TypeScript and 53 unit tests passed. Both focused pipeline/navigation regressions pass on the final static build; an earlier dev navigation timeout is recorded in ui-review.md. Three production viewport visits passed with no overflow or page errors. The scoped audit reports raw 2 high / 0 medium / 6 low; assessed dispositions remain in ui-review.md. This writing change does not complete independent reader or accuracy checks.
+
+# Expandable Method pipeline verification — 10 November 2026
+
+- Production build and TypeScript passed. Three focused browser regressions passed for pipeline interactions and shared Digest disclosures. The added mobile full-width assertion passed in the final pipeline rerun.
+- Pipeline checks cover all eight controls, keyboard Enter/Space, whole-row activation, one-open-row behavior, hidden details and responsive layout at 375/768/1440px. Production visits confirm no overflow/page errors, and the final stage's expanded limitations are accessible.
+- Scoped Method audit: raw 2 high / 0 medium / 6 low; dispositions and builder visual review are recorded in ui-review.md. No new independent research acceptance or pipeline run is claimed.
+
 # Summary evidence, logos and layout verification — 10 November 2026
 
 - Production build and TypeScript passed; 53 unit tests and 25 focused browser tests passed. The final news-heading refinement was followed by a passing focused Digest browser check and production rebuild.
@@ -40,3 +50,9 @@ The news snapshot remains dated **9 November 2026**. These checks verify the sof
 - Entrants: 91 free-source records examined; six private candidates await human approval. None was silently promoted into the public directory.
 
 These are software checks, not human labels or proof of restaurant coverage, correct group membership, detector field accuracy, sales intent or exhaustive competitor coverage. The required human checks and unverified hosting/billing criteria remain in MILESTONES.md. No public deployment is claimed while Vercel sign-in is pending.
+
+# Final software verification — 10 November 2026
+
+See [FINAL_REVIEW.md](FINAL_REVIEW.md) for scope, corrections and limits. Production build/TypeScript and static credential/path/API scan pass; all 1,293 static HTML routes respond. 56 unit tests, 141 Python tests, 35 focused Chromium tests and eight WebKit checks pass. Responsive sweep covers 96 route/width combinations without page errors or overflow. Final full UI audit reports raw 0 high / 6 medium / 51 low; semantic dispositions and independent baseline versus builder resolution checks are recorded in ui-review.md. Dependency audit reports zero vulnerabilities. Native static map modules and map fallback pass in both browser engines.
+
+A Vercel-enabled build and stub SDK test validate single loading, pageview redaction and client-navigation wiring. No real dashboard receipt, public hosting result, physical-device coverage or independent research acceptance is claimed. Changes remain uncommitted.

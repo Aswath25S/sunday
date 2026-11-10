@@ -1,3 +1,37 @@
+# Plain-language Method explanations — 10 November 2026
+
+Reviewed Hyphenate's Method and stage explanations as a writing reference, then rewrote this project's Method introduction, source uses, coverage explanation, scoring descriptions, accuracy comparison, customer checks, limits and all eight expanded pipeline descriptions. The copy defines terms where needed and explains what figures mean: website counts versus restaurant records, city-centre samples versus metro counts, Fit/Opportunity weights, existing-product adjustment, annual subscription estimate and the public-customer comparison. Internal customer-reason codes now have readable labels. Score-feature names are shared with profiles through an extracted helper with unchanged labels.
+
+No data, score formula, classification/grouping logic or research acceptance changed. Attribution/licence notices remain. Pending human checks, unverified public customer examples, unknown-input defaults and the limits of revenue estimates remain explicit. Technical source snapshot identifiers remain in project records rather than interrupting the reader's explanation.
+
+# Plain-language validation note — 10 November 2026
+
+Method replaces the “Detector evaluation pending” box with the agreed sentence: “Website signals still need human review; their accuracy has not yet been measured.” The customer backtest remains separately identified and does not establish field accuracy. The unused two-column wrapper is removed from this section. No accuracy measurement or review is claimed.
+
+# Method status box removal — 10 November 2026
+
+Removed the “Current state: collected research snapshot” box from Method at the user's request. The expandable pipeline rows, website coverage figures and dedicated validation/limitations sections remain. This removes duplicated presentation, not the documented pending research checks.
+
+# Concrete pipeline explanations — 10 November 2026
+
+Method's abstract pipeline chips are replaced with eight table rows showing each stage and its output. Expansion reveals inputs, processing and limitations in plain language. Hyphenate's StageList informed the name/summary/expand interaction; its brand styling and project-specific content were not copied. The table reuses a shared Collapse primitive extracted from Disclosure. Copy reflects the current source/classification/grouping/customer/scoring/news/export implementation and preserves pending human validation and coverage limits. Restaurant research and competitor-news paths are described separately. No pipeline execution or research acceptance is implied.
+
+# Visible Custom-date news — 10 November 2026
+
+At the user's request, Custom Digest results now show two announcements immediately rather than hiding all results in a dropdown. Existing incremental/full-list controls are reused; changing either date resets the visible batch and updates the matching news. Saved summary evidence remains a disclosure. No collection, ranking or summary data changed.
+
+# About wording — 10 November 2026
+
+About section headings now describe their content: “The questions behind the project”, “How the project relates to the role”, “What still needs validation” and “Contact”. Supporting paragraphs explain the builder's motivation, supported features and planned validation in plain language. Explicit action labels remain on buttons and links. No new capability or research acceptance is claimed.
+
+# Findings label and About hierarchy — 10 November 2026
+
+Removed the “FROM A DEMO TO A WORKFLOW” eyebrow from Findings at the user's request. About's introduction now uses a 32px shared token, while the card's section headings use a 25px subheading token. The applicant name and role retain their highlighted emphasis, and the same size hierarchy holds on mobile. Copy and research data are unchanged.
+
+# Method page scope — 10 November 2026
+
+At the user's request, Method no longer displays “Build cost and hosting” or its in-page navigation link. Page descriptions no longer promise cost details. Local spending records and build/hosting documentation remain available as project records.
+
 # Compact Digest citations — 10 November 2026
 
 Repeated identical publisher links distracted from the at-a-glance summary. Each point now keeps its sources behind a compact count using the shared Disclosure; expanded links use article titles, with duplicate URLs suppressed. The same treatment applies to secondary context. Period changes close the citation lists. Underlying summary/event references and collected data remain unchanged.
@@ -123,3 +157,13 @@ This is a working static application and local pipeline with a **preliminary rea
 ## Optional generation commands
 
 Implemented local CLI orchestration for guarded outreach, resumable 52/12/4 digests, generated SQL validation/review, and Responses Batch classification. These paths have dry-run and unit checks but no paid live-API acceptance. The matching strict-output SDK format was checked against official OpenAI documentation: https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses . Pricing must identify the exact model configured in the environment; no alias may silently use another model’s rates. Successful drafts are checkpointed locally before moving to the next item.
+
+## Final consistency and deployment preparation — 10 November 2026
+
+Final UI corrections use shared components and preserve research data and ranking rules. Company archives reuse the progressive feed; the homepage tour invitation is in-flow; responsive result columns remain readable. See FINAL_REVIEW.md for coverage and limits. MapLibre was updated to patched 6.17.0 and its native modules/worker are copied to same-origin static assets at prebuild/predev; this avoids local build-path substitution while retaining static hosting. Installed dependencies report zero advisories at review time.
+
+Vercel Web Analytics uses the official Next integration, included only for Vercel builds. A beforeSend guard allows pageviews only and strips query strings/fragments. Local stub checks establish wiring, not dashboard receipt. Enablement and post-deployment verification remain external tasks; no deployment or repository commit was performed.
+
+## Shared chrome simplification — 10 November 2026
+
+Removed the Preliminary snapshot strip from the shared Shell and disabled the bottom-left Next.js development indicator. Method and existing validation records retain research limitations. Production build, static export scan and 16 main-page desktop/mobile checks pass; the development indicator is absent in a local browser check. No commit or deployment was performed.

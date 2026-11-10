@@ -4,7 +4,7 @@ The production app and local collection/generation pipeline work. Full research 
 
 | Milestone | Delivered | Outstanding acceptance |
 |---|---|---|
-| M0 Theme | All routes, responsive design, tour, disclaimer | Current performance audit recorded in VALIDATION.md |
+| M0 Theme | All routes, responsive design, tour, disclaimer | Final consistency/mobile software review in FINAL_REVIEW.md; performance history in VALIDATION.md |
 | M1 Sources | Five-city Overture + Foursquare conflation, real manifests, Census 2023 denominators | Independent 30-record classification check |
 | M2 Signals | Resumable robots-aware multi-venue domain scan, source snippets, HTML/PDF menu tests | ≥70% of all venues with websites fetched; human detector validation |
 | M3 Groups | Domain/text/override/name grouping, indexed conflation, propagated customer exclusion | Location-page address matching; independent 15-group accuracy check |
@@ -15,6 +15,6 @@ The production app and local collection/generation pipeline work. Full research 
 | M8 Digests | All 68 periods generated/empty as appropriate; reference checks; historical selector; custom dates; printable Digest summary (Brief retired) | Independent editorial review |
 | M9 Ask | 25 generated queries executed at export; browser SQL; 49 guard tests | Independent human library review |
 | M10 Explanation | Source links, score dialogs, findings copyedit, sources/licences/cost/limits, browser QA | Two independent cold-reader tests |
-| M11 Deployment | Static export and exact-secret scanner; Vercel-ready output; teardown | Vercel sign-in/public deployment; external OpenAI project cap not verified |
+| M11 Deployment | Static export and exact-secret scanner; Vercel-ready output; Web Analytics integration and deployment guide; teardown | Vercel Analytics enablement/public deployment/dashboard receipt; external OpenAI project cap not verified |
 
 No human labels, independent reviews, coverage claims or hosting results are invented.

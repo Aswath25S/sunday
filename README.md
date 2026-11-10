@@ -125,6 +125,8 @@ Some shared design tokens are still marked TBD in the theme contract. The contra
 
 A Vercel static deployment is not created by this local build. Import this repository with **Root Directory `web`**, build command `npm run build`, output directory `out`, and no environment variables. `web/vercel.json` supplies those static settings. Run the export secret check before deployment.
 
+Vercel Web Analytics is prepared in the shared layout. Enable **Analytics** in the Vercel project and deploy/redeploy; no analytics key is needed. Local builds leave collection off. Query strings and fragments are removed from page-view events. Setup and post-deployment verification are in [docs/VERCEL.md](docs/VERCEL.md).
+
 See [docs/TEARDOWN.md](docs/TEARDOWN.md) for removal and cache cleanup.
 
 Independent demo for the Founder’s Associate, Data & AI application at sunday. Not affiliated with or endorsed by sunday. See the Method page for source attribution and limitations.

@@ -8,7 +8,11 @@ export default function VenueMap({ groups }: { groups: Group[] }) {
   useEffect(() => {
     let cleanup = () => {};
     let disposed = false;
-    import("maplibre-gl").then(({ default: maplibre }) => {
+    setError("");
+    // Serve the native modules together so import.meta.url resolves on the
+    // deployed origin, rather than becoming a webpack build-machine file URL.
+    const moduleUrl = "/maplibre/maplibre-gl.mjs";
+    (import(/* webpackIgnore: true */ moduleUrl) as Promise<typeof import("maplibre-gl")>).then((maplibre) => {
       if (!ref.current || disposed) return;
       try {
         const map = new maplibre.Map({
@@ -19,12 +23,8 @@ export default function VenueMap({ groups }: { groups: Group[] }) {
           attributionControl: { compact: true },
         });
         map.addControl(new maplibre.NavigationControl(), "top-right");
-        let errors = 0;
         map.on("error", () => {
-          if (++errors > 3)
-            setError(
-              "Map tiles are unavailable. The ranked list and evidence remain available.",
-            );
+          setError("Some map data could not be loaded. Use the ranked list if the map is incomplete.");
         });
         map.on("load", () => {
           if (groups.length) {
@@ -61,6 +61,8 @@ export default function VenueMap({ groups }: { groups: Group[] }) {
           "This browser cannot display the map. Use the ranked list to explore groups.",
         );
       }
+    }).catch(() => {
+      if (!disposed) setError("The map could not be loaded. Use the ranked list to explore groups.");
     });
     return () => {
       disposed = true;

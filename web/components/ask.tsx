@@ -60,6 +60,7 @@ export default function Ask() {
   );
   const topics = Array.from(new Set(filtered.map((q) => q.topic)));
   const cols = rows[0] ? Object.keys(rows[0]) : [];
+  const numericCols = new Set(cols.filter(column => rows.some(row => typeof row[column] === "number" || typeof row[column] === "bigint")));
   return (
     <div className="container page-body">
       <PageHeading
@@ -149,7 +150,7 @@ export default function Ask() {
                 <thead>
                   <tr>
                     {cols.map((c) => (
-                      <th key={c} className={rows.some(row => typeof row[c] === "number" || typeof row[c] === "bigint") ? "numeric" : undefined}>{c.replaceAll("_", " ")}</th>
+                      <th key={c} className={numericCols.has(c) ? "numeric" : undefined}>{c.replaceAll("_", " ")}</th>
                     ))}
                   </tr>
                 </thead>
@@ -157,7 +158,7 @@ export default function Ask() {
                   {rows.map((row, i) => (
                     <tr key={i}>
                       {cols.map((c) => (
-                        <td key={c} className={typeof row[c] === "number" || typeof row[c] === "bigint" ? "numeric" : undefined}>
+                        <td key={c} className={numericCols.has(c) ? "numeric" : undefined}>
                           {row[c] === null
                             ? "—"
                             : typeof row[c] === "object"

@@ -11,19 +11,19 @@ export default function Page() {
       title={<>I’m <strong className="about-highlight">Aswath Suresh</strong>. I built Table Radar as part of my application for the <strong className="about-highlight">Founder’s Associate, Data &amp; AI</strong> role at sunday.</>}
       description="This project shows how I approach a business question and turn public data into a working product." />
     <article className="about-card">
-      <h2>Start with a useful business question</h2>
-      <p>Which restaurant groups should sunday research for its next sales conversations, and what are competitors announcing?</p>
-      <p>I wanted to make those questions practical: a shortlist you can filter, restaurant profiles with evidence you can check, and competitor news you can read by period. The aim is to help someone decide what to investigate next, with the reasoning close at hand.</p>
-      <h2>Why this project fits the role</h2>
-      <p>The role brings together business analysis, competitive research, and building useful tools with data and AI. I built Table Radar to demonstrate that combination through a product you can explore, rather than describing it only in an application.</p>
-      <p>The project connects public restaurant records and website evidence to group rankings, uses AI at build time to help prepare competitor summaries, and makes the collected data available for questions in the browser.</p>
+      <h2>The questions behind the project</h2>
+      <p>I started with two questions: which restaurant groups should sunday research for future sales conversations, and what are competitors announcing?</p>
+      <p>Table Radar turns those questions into a ranked shortlist of restaurant groups, profiles with supporting evidence, and competitor news organised by period. My aim was to make the next research decision easier, with the reasoning and sources close at hand.</p>
+      <h2>How the project relates to the role</h2>
+      <p>The role brings together business analysis, competitive research, and building useful tools with data and AI. I built Table Radar to show how I would combine those skills to investigate a practical business problem.</p>
+      <p>The project uses public restaurant records and website evidence to rank groups for further research. AI helps prepare competitor summaries during the build. Prepared questions and a SQL editor let readers explore the collected data in their browser.</p>
       <a className="source-link" href={role} target="_blank" rel="noreferrer">Read the role description <ArrowUpRight size={16} /></a>
-      <h2>What I’d validate next</h2>
-      <p>This is an independent prototype with a preliminary real-data snapshot. I’d next check the restaurant groupings and website signals with people who know the market, review the shortlist with a sales team, and test whether the ranking helps them find worthwhile conversations. The current scores are research priorities, not proven sales outcomes.</p>
+      <h2>What still needs validation</h2>
+      <p>This prototype uses a limited snapshot of public data. My next step would be to check the restaurant groupings and website signals with people who know the market, review the shortlist with a sales team, and test whether the ranking helps them find worthwhile conversations. The current scores indicate research priorities; they do not predict sales outcomes.</p>
       <Button href="/method/">Review the sources and limitations</Button>
       <section className="about-note" aria-labelledby="contact-heading">
         <div className="eyebrow">BUILT BY ASWATH SURESH</div>
-        <h2 id="contact-heading">Let’s connect</h2>
+        <h2 id="contact-heading">Contact</h2>
         <div className="contact-links">
           <a href="https://www.linkedin.com/in/aswathsuresh25/" target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn <ArrowUpRight size={16} /></a>
           <a href="https://github.com/Aswath25S" target="_blank" rel="noreferrer"><Github size={18} /> GitHub <ArrowUpRight size={16} /></a>

@@ -35,8 +35,7 @@
     "pre",
     "code",
     "nextjs-portal",
-    ".sr-only",
-    ".strip-separator"
+    ".sr-only"
   ],
   "openPopovers": 4,
   "screenshotSlices": 6
