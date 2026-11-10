@@ -55,7 +55,8 @@ def export(preview:bool=False)->dict:
         ('olo','2026-09-18','A new guest engagement capability','product_update',3,'Example: a restaurant technology provider adds a guest engagement feature.'),
         ('clover','2026-08-13','A product update for hospitality teams','product_update',3,'Example: a payment provider updates its restaurant point-of-sale experience.')])]
     # Only reviewed, classified events reach a real snapshot.
-    if not preview:events=[e for e in events if e.get('reviewed') and e.get('event_type')!='unclassified']
+    if not preview:events=[{k:v for k,v in e.items() if k not in {'raw_excerpt','article_text'}} for e in events if e.get('reviewed') and e.get('event_type')!='unclassified']
+    events.sort(key=lambda e:(e['event_date'],e.get('importance') or 0,e['id']),reverse=True)
     stamp=datetime.now(ZoneInfo('America/New_York')).date().isoformat()
     watchpath=ROOT/'data/raw/competitors/watch.json'
     watch=json.loads(watchpath.read_text()) if watchpath.exists() else {}
@@ -64,6 +65,8 @@ def export(preview:bool=False)->dict:
     data=dict(venue_source_policy=load('sources.yaml'),digests=list(state.get('digests',{}).values()) if not preview else [],collection=state.get('collection',{}) if not preview else {},source_runs=state.get('source_runs',[]),competitor_collection=state.get('competitor_collection',{}),watch=watch,_mock=preview,as_of=stamp,groups=groups,cities=cities,competitors=competitors,events=events,cases=cases,entrants=[e for e in state.get('entrants',[]) if e.get('status')=='approved'],excluded=[public_group(g) for g in state.get('excluded',[])],scoring=load('scoring.yaml'),eval=state.get('eval'),backtest=backtest,spend_usd=total(),ai_usage=usage(),collection_complete=False)
     data['overture_runs']={p.stem.replace('.metadata',''):json.loads(p.read_text()) for p in (ROOT/'data/raw/overture').glob('*.metadata.json')}
     data['census_markets']=state.get('markets',[])
+    data['restaurant_data_as_of']=state.get('restaurant_data_as_of')
+    data['news_as_of']=state.get('news_as_of')
     findings=ROOT/'data/raw/findings.json'
     data['findings']=json.loads(findings.read_text())['findings'] if findings.exists() and not preview else []
     conn=duckdb.connect(str(WAREHOUSE/('preview.duckdb' if preview else 'radar.duckdb')))

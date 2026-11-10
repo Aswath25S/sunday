@@ -1,6 +1,6 @@
 """Optional local generation workflows. All public output is guarded before export."""
 from __future__ import annotations
-import json, re
+import json, re, hashlib
 from datetime import date,timedelta
 from typing import Literal
 from pydantic import BaseModel,ConfigDict
@@ -61,28 +61,55 @@ def periods(as_of:date)->list[tuple[str,date,date]]:
     return result
 
 def digests(state:dict,dry_run:bool=True)->dict:
+    from concurrent.futures import ThreadPoolExecutor,as_completed
     from radar.competitors.digest import validate
     from zoneinfo import ZoneInfo
     from datetime import datetime
-    plans=[];output=state.setdefault('digests',{})
-    for kind,start,end in periods(datetime.now(ZoneInfo('America/New_York')).date()):
+    plans=[];tasks=[];output=state.setdefault('digests',{})
+    current=periods(datetime.now(ZoneInfo('America/New_York')).date())
+    if not dry_run:
+        valid={f'{kind}-{start}-{end}' for kind,start,end in current}
+        state['digests']=output={k:v for k,v in output.items() if k in valid}
+    for kind,start,end in current:
         key=f'{kind}-{start}-{end}'
-        events=sorted([e for e in state.get('events',[]) if e.get('reviewed') and start.isoformat()<=e['event_date']<=end.isoformat()],key=lambda e:e.get('importance',0) or 0,reverse=True)[:40]
+        all_events=sorted([e for e in state.get('events',[]) if e.get('reviewed') and start.isoformat()<=e['event_date']<=end.isoformat()],key=lambda e:(e.get('importance',0) or 0,e['event_date']),reverse=True)
+        # Include each observed company before filling the remaining summary slots.
+        selected=[];companies=set()
+        for event in all_events:
+            if event['competitor_id'] not in companies:selected.append(event);companies.add(event['competitor_id'])
+        selected_ids={e['id'] for e in selected}
+        events=sorted((selected+[e for e in all_events if e['id'] not in selected_ids])[:40],key=lambda e:(e.get('importance',0) or 0,e['event_date']),reverse=True)
         if not events:
             if not dry_run:output[key]={'period_type':kind,'start_date':str(start),'end_date':str(end),'headline':'No reviewed events in this period.','top_moves':[],'trends':[],'new_entrants':[],'so_what_for_sunday':[],'quiet_competitors':[],'generation':'deterministic-empty'}
             continue
-        if key in output and not dry_run:continue
-        inputs={'start_date':str(start),'end_date':str(end),'events':events,'approved_entrants':[e for e in state.get('entrants',[]) if e.get('status')=='approved']}
+        fields={'id','competitor_id','event_date','title','url','importance','summary','so_what_for_sunday','event_type'}
+        inputs={'start_date':str(start),'end_date':str(end),'events':[{k:v for k,v in e.items() if k in fields} for e in events],'collected_counts_by_company':{cid:sum(e['competitor_id']==cid for e in all_events) for cid in sorted(companies)},'approved_entrants':[e for e in state.get('entrants',[]) if e.get('status')=='approved']}
+        fingerprint=hashlib.sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()
+        if output.get(key,{}).get('input_hash')==fingerprint:continue
         tier='fast' if kind=='week' else 'smart'
         if dry_run:plans.append({'id':key,'estimate':request('digest',inputs,Digest,tier,1800,True)});continue
+        tasks.append((key,kind,start,end,events,inputs,tier,fingerprint))
+    def build(task):
+        key,kind,start,end,events,inputs,tier,fingerprint=task
         draft=Digest.model_validate(request('digest',inputs,Digest,tier,1800,False)).model_dump()
         safe=validate(draft,events,inputs['approved_entrants'])
+        # "Quiet" means no collected announcement, never no actual company activity.
+        observed={e['competitor_id'] for e in state.get('events',[]) if e.get('reviewed') and str(start)<=e['event_date']<=str(end)}
+        safe['quiet_competitors']=[c['id'] for c in load('competitors.yaml') if c['id'] not in observed]
         limits={'top_moves':30,'trends':35,'new_entrants':25,'so_what_for_sunday':30}
         for section,words in limits.items():safe[section]=[i for i in safe[section] if len(i['text'].split())<=words and not re.search(r'\b(fees?|lawsuit)\b',i['text'],re.I)]
         if len(safe['headline'].split())>14 or re.search(r'\b(fees?|lawsuit)\b',safe['headline'],re.I):safe['headline']='Reviewed competitor moves for this period'
         safe['quiet_competitors']=[c for c in safe['quiet_competitors'] if c in {c['id'] for c in load('competitors.yaml')}]
-        output[key]={**safe,'period_type':kind,'start_date':str(start),'end_date':str(end),'generation':'local-openai'}
-        checkpoint(state)
+        return key,{**safe,'period_type':kind,'start_date':str(start),'end_date':str(end),'generation':'local-openai','input_hash':fingerprint}
+    if not dry_run:
+        failures=[]
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for future in as_completed([pool.submit(build,task) for task in tasks]):
+                try:
+                    key,digest=future.result();output[key]=digest
+                    checkpoint(state)
+                except Exception as error:failures.append(error)
+        if failures:raise RuntimeError(f'{len(failures)} digest requests failed; completed periods are checkpointed') from failures[0]
     return {'dry_run':dry_run,'periods':68,'nonempty_calls':len(plans) if dry_run else sum(d.get('generation')=='local-openai' for d in output.values()),'plans':plans}
 
 def ask(state:dict,dry_run:bool=True)->dict:

@@ -1,6 +1,6 @@
 {
   "_mock": false,
-  "as_of": "2026-11-03",
+  "as_of": "2026-11-09",
   "rows": [
     {
       "id": "q1",
@@ -11797,104 +11797,104 @@
       "reviewed": false,
       "result_rows": [
         {
+          "competitor_name": "Toast",
+          "event_date": "2026-11-09",
+          "title": "Estimate guest count from the items ordered with calculated guest count",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Toast adds calculated guest count to estimate guests based on items ordered and assigned weights.",
+          "publisher": "Toast official source",
+          "url": "https://updates.toasttab.com/announcements/estimate-guest-count-from-the-items-ordered-with-calculated-guest-count"
+        },
+        {
+          "competitor_name": "Toast",
+          "event_date": "2026-11-05",
+          "title": "Ruby Tuesday Selects Toast to Drive Its Next Chapter",
+          "event_type": "partnership",
+          "importance": 4,
+          "summary": "Ruby Tuesday selected Toast, per Toast investor-relations news listing dated November 5, 2026.",
+          "publisher": "Toast investor relations",
+          "url": "https://investors.toasttab.com/overview/default.aspx"
+        },
+        {
+          "competitor_name": "Toast",
+          "event_date": "2026-10-29",
+          "title": "View real-time Uber Eats courier status in the Toast POS app",
+          "event_type": "partnership",
+          "importance": 4,
+          "summary": "Toast adds real-time Uber Eats courier status viewing in the Toast POS app for integrated locations.",
+          "publisher": "Toast official source",
+          "url": "https://updates.toasttab.com/announcements/view-real-time-uber-eats-courier-status-in-the-toast-pos-app"
+        },
+        {
+          "competitor_name": "Toast",
+          "event_date": "2026-10-29",
+          "title": "Find guests faster with redesigned search and filters in Guestbook",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Toast Guestbook redesign adds search and filters to help find guests faster.",
+          "publisher": "Toast official source",
+          "url": "https://updates.toasttab.com/announcements/find-guests-faster-with-redesigned-search-and-filters-in-guestbook"
+        },
+        {
+          "competitor_name": "Toast",
+          "event_date": "2026-10-29",
+          "title": "Choose a reason when you cancel an Uber Eats order",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "In Toast POS, canceling an Uber Eats order now requires selecting one of Uber\u2019s predefined cancellation reason codes.",
+          "publisher": "Toast official source",
+          "url": "https://updates.toasttab.com/announcements/select-a-reason-code-when-you-cancel-uber-eats-orders-in-the-toast-pos-app"
+        },
+        {
+          "competitor_name": "Toast",
+          "event_date": "2026-10-29",
+          "title": "Apply guest coupons to room charge payments during checkout",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Toast enables applying guest coupons to room charge payments during checkout with an integrated PMS.",
+          "publisher": "Toast official source",
+          "url": "https://updates.toasttab.com/announcements/apply-guest-coupons-to-room-charge-payments-during-checkout"
+        },
+        {
+          "competitor_name": "Toast",
+          "event_date": "2026-10-28",
+          "title": "Sign up guests for third-party loyalty and customize your guest-facing display",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Toast added guest sign-up for third-party loyalty directly from the guest-facing display and related customization options.",
+          "publisher": "Toast official source",
+          "url": "https://updates.toasttab.com/announcements/sign-up-guests-for-third-party-loyalty-and-customize-your-guest-facing-display"
+        },
+        {
+          "competitor_name": "Toast",
+          "event_date": "2026-10-28",
+          "title": "Auto-printed overview tickets show only the fulfilled item",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Auto-printed overview tickets now display only the fulfilled item.",
+          "publisher": "Toast official source",
+          "url": "https://updates.toasttab.com/announcements/auto-printed-overview-tickets-show-only-the-fulfilled-item"
+        },
+        {
           "competitor_name": "Square",
           "event_date": "2026-10-26",
           "title": "From Napoli to Martin Place: Salumerie Grows Sydney\u2019s House of Focaccia on Square",
           "event_type": "partnership",
           "importance": 4,
           "summary": "Salumerie expands in Sydney: a House of Focaccia business grows using Square.",
-          "publisher": "Square newsroom",
+          "publisher": "Square official source",
           "url": "https://squareup.com/us/en/press/from-napoli-to-martin-place-salumerie-grows-sydneys-house-of-focaccia-on-square"
         },
         {
           "competitor_name": "Lightspeed",
           "event_date": "2026-10-22",
-          "title": "Lightspeed Advances Its Connected Commerce Platform to Help Merchants Run Smarter and Capture More Demand - Lightspeed",
+          "title": "Lightspeed Advances Its Connected Commerce Platform to Help Merchants Run Smarter and Capture More Demand",
           "event_type": "product_update",
           "importance": 3,
           "summary": "Lightspeed advances its connected commerce platform to help merchants run smarter and capture more demand.",
-          "publisher": "Lightspeed newsroom",
+          "publisher": "Lightspeed official source",
           "url": "https://www.lightspeedhq.com/news/lightspeed-advances-its-connected-commerce-platform-to-help-merchants-run-smarter-and-capture-more-demand/"
-        },
-        {
-          "competitor_name": "Lightspeed",
-          "event_date": "2026-10-15",
-          "title": "Lightspeed AI Expands From Insights to Action With New Agentic Capabilities for Retail - Lightspeed",
-          "event_type": "product_update",
-          "importance": 3,
-          "summary": "Lightspeed AI expands from insights to action with new agentic capabilities for retail.",
-          "publisher": "Lightspeed newsroom",
-          "url": "https://www.lightspeedhq.com/news/lightspeed-ai-expands-from-insights-to-action-with-new-agentic-capabilities-for-retail/"
-        },
-        {
-          "competitor_name": "Square",
-          "event_date": "2026-10-14",
-          "title": "Square introduces a voice-enabled self-service kiosk",
-          "event_type": "product_launch",
-          "importance": 3,
-          "summary": "Square introduced a kiosk with conversational voice ordering, integrated payments and franchise management tools, aimed at quick-service restaurants.",
-          "publisher": "Square newsroom",
-          "url": "https://squareup.com/us/en/press/square-kiosk-self-service-reimagined"
-        },
-        {
-          "competitor_name": "Toast",
-          "event_date": "2026-10-06",
-          "title": "Toast expands its AI toolkit and guest checkout workflows",
-          "event_type": "product_update",
-          "importance": 5,
-          "summary": "Toast\u2019s fall release adds labor and marketing agents, plus automatic end-of-meal payment through Toast Tables reservations.",
-          "publisher": "Toast newsroom",
-          "url": "https://pos.toasttab.com/news/toast-fall-release-2026"
-        },
-        {
-          "competitor_name": "Square",
-          "event_date": "2026-10-05",
-          "title": "Seattle Icon Pike Place Fish Market Modernizes Its High Foot-Traffic Operations with Square",
-          "event_type": "product_update",
-          "importance": 3,
-          "summary": "Square newsroom: Pike Place Fish Market modernizes high foot-traffic operations with Square for payments and operations.",
-          "publisher": "Square newsroom",
-          "url": "https://squareup.com/us/en/press/pike-place-fish-market"
-        },
-        {
-          "competitor_name": "Square",
-          "event_date": "2026-10-01",
-          "title": "Americans Are Drinking More Coffee Than Ever. These Are the Country's Most Caffeinated Cities",
-          "event_type": "expansion",
-          "importance": 2,
-          "summary": "Square data report highlights U.S. coffee trends by city ahead of International Coffee Day.",
-          "publisher": "Square newsroom",
-          "url": "https://squareup.com/us/en/press/caffeinated-cities"
-        },
-        {
-          "competitor_name": "Square",
-          "event_date": "2026-09-30",
-          "title": "\u00c8tra and Caf\u00e9 Telegrama Run Two Restaurants with One Kitchen on Square",
-          "event_type": "product_update",
-          "importance": 3,
-          "summary": "Square newsroom announcement: Caf\u00e9 Telegrama and \u00c8tra run two restaurants with one kitchen on Square\u2019s unified commerce platform.",
-          "publisher": "Square newsroom",
-          "url": "https://squareup.com/us/en/press/etra-cafe-telegrama"
-        },
-        {
-          "competitor_name": "Square",
-          "event_date": "2026-09-24",
-          "title": "Square Integrates Apple Business to Help Local Businesses Stand Out on Apple Maps",
-          "event_type": "partnership",
-          "importance": 4,
-          "summary": "Square integrates with Apple Business to help local businesses manage their presence across Apple Maps, Siri, Apple Wallet, and other Apple apps.",
-          "publisher": "Square newsroom",
-          "url": "https://squareup.com/us/en/press/apple-business"
-        },
-        {
-          "competitor_name": "Square",
-          "event_date": "2026-09-18",
-          "title": "Ideal Nutrition Renews and Expands Its Partnership with Square as It Scales Booming Franchise Brand ",
-          "event_type": "partnership",
-          "importance": 4,
-          "summary": "Ideal Nutrition renews and expands its partnership with Square as it scales from 17 locations to a national footprint.",
-          "publisher": "Square newsroom",
-          "url": "https://squareup.com/us/en/press/ideal-nutrition"
         }
       ],
       "validation": "Executed against exported views; independent review pending",
@@ -11911,13 +11911,94 @@
       "reviewed": false,
       "result_rows": [
         {
-          "title": "Toast expands its AI toolkit and guest checkout workflows",
-          "event_date": "2026-10-06",
+          "title": "Estimate guest count from the items ordered with calculated guest count",
+          "event_date": "2026-11-09",
           "event_type": "product_update",
-          "importance": 5,
-          "summary": "Toast\u2019s fall release adds labor and marketing agents, plus automatic end-of-meal payment through Toast Tables reservations.",
-          "url": "https://pos.toasttab.com/news/toast-fall-release-2026",
-          "publisher": "Toast newsroom"
+          "importance": 3,
+          "summary": "Toast adds calculated guest count to estimate guests based on items ordered and assigned weights.",
+          "url": "https://updates.toasttab.com/announcements/estimate-guest-count-from-the-items-ordered-with-calculated-guest-count",
+          "publisher": "Toast official source"
+        },
+        {
+          "title": "Ruby Tuesday Selects Toast to Drive Its Next Chapter",
+          "event_date": "2026-11-05",
+          "event_type": "partnership",
+          "importance": 4,
+          "summary": "Ruby Tuesday selected Toast, per Toast investor-relations news listing dated November 5, 2026.",
+          "url": "https://investors.toasttab.com/overview/default.aspx",
+          "publisher": "Toast investor relations"
+        },
+        {
+          "title": "View real-time Uber Eats courier status in the Toast POS app",
+          "event_date": "2026-10-29",
+          "event_type": "partnership",
+          "importance": 4,
+          "summary": "Toast adds real-time Uber Eats courier status viewing in the Toast POS app for integrated locations.",
+          "url": "https://updates.toasttab.com/announcements/view-real-time-uber-eats-courier-status-in-the-toast-pos-app",
+          "publisher": "Toast official source"
+        },
+        {
+          "title": "Find guests faster with redesigned search and filters in Guestbook",
+          "event_date": "2026-10-29",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Toast Guestbook redesign adds search and filters to help find guests faster.",
+          "url": "https://updates.toasttab.com/announcements/find-guests-faster-with-redesigned-search-and-filters-in-guestbook",
+          "publisher": "Toast official source"
+        },
+        {
+          "title": "Choose a reason when you cancel an Uber Eats order",
+          "event_date": "2026-10-29",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "In Toast POS, canceling an Uber Eats order now requires selecting one of Uber\u2019s predefined cancellation reason codes.",
+          "url": "https://updates.toasttab.com/announcements/select-a-reason-code-when-you-cancel-uber-eats-orders-in-the-toast-pos-app",
+          "publisher": "Toast official source"
+        },
+        {
+          "title": "Apply guest coupons to room charge payments during checkout",
+          "event_date": "2026-10-29",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Toast enables applying guest coupons to room charge payments during checkout with an integrated PMS.",
+          "url": "https://updates.toasttab.com/announcements/apply-guest-coupons-to-room-charge-payments-during-checkout",
+          "publisher": "Toast official source"
+        },
+        {
+          "title": "Sign up guests for third-party loyalty and customize your guest-facing display",
+          "event_date": "2026-10-28",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Toast added guest sign-up for third-party loyalty directly from the guest-facing display and related customization options.",
+          "url": "https://updates.toasttab.com/announcements/sign-up-guests-for-third-party-loyalty-and-customize-your-guest-facing-display",
+          "publisher": "Toast official source"
+        },
+        {
+          "title": "Auto-printed overview tickets show only the fulfilled item",
+          "event_date": "2026-10-28",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Auto-printed overview tickets now display only the fulfilled item.",
+          "url": "https://updates.toasttab.com/announcements/auto-printed-overview-tickets-show-only-the-fulfilled-item",
+          "publisher": "Toast official source"
+        },
+        {
+          "title": "Reward Buy X, Get Y gift card promotions with a bonus gift card instead of a discount voucher",
+          "event_date": "2026-10-21",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "Toast adds Buy X, Get Y gift card promotions that reward gift card purchases with a bonus gift card.",
+          "url": "https://updates.toasttab.com/announcements/reward-buy-x-get-y-gift-card-promotions-with-a-bonus-gift-card-instead-of-a-discount-voucher",
+          "publisher": "Toast official source"
+        },
+        {
+          "title": "View and manage scheduled third-party delivery orders in the All To-Go view in Payment Terminal",
+          "event_date": "2026-10-16",
+          "event_type": "product_update",
+          "importance": 3,
+          "summary": "All To-Go now supports viewing and managing scheduled orders from third-party delivery services in the payment terminal.",
+          "url": "https://updates.toasttab.com/announcements/view-and-manage-scheduled-third-party-delivery-orders-in-the-all-to-go-view-in-payment-terminal",
+          "publisher": "Toast official source"
         }
       ],
       "validation": "Executed against exported views; independent review pending",

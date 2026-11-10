@@ -56,3 +56,11 @@ Already-active links keep the same presentation on hover (`findings-desktop-01.p
 ## Reusable rule learning
 
 The current local rules capture this feedback by sharpening **R-14** (scroll-aware, accessible in-page navigation), **P-5** (entity-specific recorded facts and accurate category scope) and **R-25** (concise first-time summary with optional secondary context). These are reusable behavior/content principles; no new brand or provider-specific rule is needed.
+
+## Addendum — Digest period controls, 9 November 2026
+
+Reviewed the shared `.tabs` CSS and all nine screenshots from `polish-report/digest-controls/`, desktop first and then mobile, including the open period selector and context disclosure. The targeted audit at 2026-11-10 01:43 UTC reports **0 high / 1 medium / 5 low**. No new confirmed high or medium issue: the medium button-variant count combines selected/unselected period controls and unrelated header, selector and skip-link patterns. Remaining low counts concern the existing unresolved theme scales.
+
+Week/Month/Quarter/Custom retain pill geometry, readable padding and the shared control minimum height in default, hover and selected states. All four fit at 375px; selected state uses fill plus weight/underline and `aria-pressed`, with token-based hover transitions, rounded focus outlines and the existing reduced-motion path. No collection, published data or research acceptance change is implied by this presentation update. The earlier four low refinements remain separate.
+
+Final builder verification for Digest controls: the three focused browser checks passed after waiting for selected text to settle and capturing controls with animations disabled. The refreshed 375px capture shows a rounded pink selected/hovered Week pill with white text, and padded rounded unselected controls. Production build passed and the updated preview returns 200. These changes do not add news or resolve the documented collection gaps; see NEWS_COVERAGE.md.

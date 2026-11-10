@@ -2,6 +2,8 @@
 
 > Historical record of the November 3 build. Email drafts and call openers were retired on November 9 and removed from public exports and generation. Historical spend and checks below are retained as evidence; current scope is in MILESTONES.md.
 
+> November 9 news refresh: 296 retained announcements and product updates, with all 13 companies checked and 68 digest periods refreshed. Current counts, costs, source review and remaining coverage gaps are in [NEWS_COVERAGE.md](NEWS_COVERAGE.md). The restaurant groups and scores were unchanged.
+
 This is a working static application with collected data, rather than an accepted full research study.
 
 - 1,270 candidate groups; 320 qualify under the configured score.

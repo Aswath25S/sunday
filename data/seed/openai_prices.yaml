@@ -1,5 +1,5 @@
 verified: true
-verified_on: '2026-11-03'
+verified_on: '2026-11-09'
 source_url: https://developers.openai.com/api/docs/models/gpt-5.4-mini
 fast:
   model: gpt-5.4-nano

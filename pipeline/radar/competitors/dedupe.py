@@ -8,7 +8,8 @@ def canonical(url:str)->str:
 
 def dedupe(events:list[dict])->list[dict]:
     result=[]
-    for event in sorted(events,key=lambda e:e.get('source_kind')!='newsroom'):
+    # A fresh discovery must not erase an already classified record on reruns.
+    for event in sorted(events,key=lambda e:(not e.get('reviewed',False),e.get('source_kind')!='newsroom')):
         if any(canonical(e['url'])==canonical(event['url']) or e['competitor_id']==event['competitor_id'] and abs((date.fromisoformat(e['event_date'])-date.fromisoformat(event['event_date'])).days)<=3 and token_set_ratio(e['title'],event['title'])>=88 for e in result): continue
         result.append(event)
     return result

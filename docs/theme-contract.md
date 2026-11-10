@@ -131,3 +131,7 @@ About highlights the applicant’s name and role with semantic strong text and t
 “Feature score” is the public score-component label. In-page navigation uses the accent plus a visible marker/underline and aria-current to follow the visible section; scrolling does not rewrite the hash. Group intros describe recorded footprint, cities, software, service signals and score. Brief is retired. Digest has one reading column, at most three summary points and five source announcements initially, with secondary context in the shared animated Disclosure. Competitors describes product scope across restaurant technology, using linked primary-source scope notes rather than assuming every provider is exclusively a restaurant-payment company or verified partner.
 
 At the horizontal-TOC breakpoint (1150px and below), the shared section bar stays below the measured header. `--site-header-height` and `--toc-scroll-offset` provide measured sticky/anchor offsets; active-link scrolling moves only the horizontal nav, not the document.
+
+## Digest period controls — 9 November 2026
+
+Shared period buttons use the pill radius, control-height and control-type tokens with horizontal padding in default, hover, selected and focus states. Selected controls also have stronger text and an underline; mobile controls wrap if necessary without losing their padding.

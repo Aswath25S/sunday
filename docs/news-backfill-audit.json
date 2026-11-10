@@ -1,0 +1,1004 @@
+{
+  "as_of": "2026-11-09",
+  "window_start": "2025-11-09",
+  "before_counts": {
+    "toast": 1,
+    "square": 43,
+    "lightspeed": 8,
+    "meandu": 0,
+    "clover": 0,
+    "ncr-voyix": 1,
+    "spoton": 4,
+    "shift4": 0,
+    "olo": 0,
+    "qodeup": 0,
+    "upngo": 0,
+    "eats365": 0,
+    "qu": 0
+  },
+  "after_counts": {
+    "toast": 146,
+    "ncr-voyix": 8,
+    "spoton": 13,
+    "qu": 15,
+    "square": 40,
+    "lightspeed": 12,
+    "shift4": 51,
+    "olo": 4,
+    "meandu": 2,
+    "clover": 3,
+    "eats365": 1,
+    "qodeup": 1
+  },
+  "companies": {
+    "toast": {
+      "sources": [
+        "https://pos.toasttab.com/news",
+        "https://pos.toasttab.com/news-archive",
+        "https://investors.toasttab.com/news/default.aspx",
+        "https://updates.toasttab.com/"
+      ],
+      "indexes": [
+        {
+          "url": "https://pos.toasttab.com/news",
+          "fetched": false
+        },
+        {
+          "url": "https://pos.toasttab.com/news-archive",
+          "fetched": false
+        },
+        {
+          "url": "https://investors.toasttab.com/news/default.aspx",
+          "fetched": false
+        },
+        {
+          "url": "https://updates.toasttab.com/",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2025-12-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-06-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-04-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-11-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-08-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-10-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-09-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-05-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-03-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-01-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-07-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2025-11-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-02-01",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2025-12-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-06-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-04-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-11-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-08-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-10-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-09-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-05-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-03-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-01-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-07-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2025-11-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-02-01&page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-06-01&page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-04-01&page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-08-01&page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-10-01&page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-09-01&page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-05-01&page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-03-01&page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-07-01&page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-06-01&page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-04-01&page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-08-01&page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-10-01&page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-09-01&page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-05-01&page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-03-01&page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-08-01&page=5",
+          "fetched": true
+        },
+        {
+          "url": "https://updates.toasttab.com?date=2026-10-01&page=5",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "candidate": 236,
+        "outside-window": 17
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 253,
+      "published_events": 146,
+      "accepted_in_this_review": 0
+    },
+    "square": {
+      "sources": [
+        "https://squareup.com/us/en/press"
+      ],
+      "indexes": [
+        {
+          "url": "https://squareup.com/us/en/press",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "candidate": 60,
+        "outside-window": 40,
+        "excluded-topic": 1,
+        "no-publication-date": 1
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 102,
+      "published_events": 40,
+      "accepted_in_this_review": 0
+    },
+    "lightspeed": {
+      "sources": [
+        "https://www.lightspeedhq.com/news/"
+      ],
+      "indexes": [
+        {
+          "url": "https://www.lightspeedhq.com/news/",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/16",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/2",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/3",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/14",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/15",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/17",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/18",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/4",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/5",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/12",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/13",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/6",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/7",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/10",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/11",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/8",
+          "fetched": true
+        },
+        {
+          "url": "https://www.lightspeedhq.com/news/page/9",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "candidate": 29,
+        "excluded-topic": 11,
+        "conflicting-publication-and-dateline": 1,
+        "outside-window": 166
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 207,
+      "published_events": 12,
+      "accepted_in_this_review": 0
+    },
+    "meandu": {
+      "sources": [
+        "https://www.meandu.com/resources",
+        "https://www.meandu.com/sitemap.xml"
+      ],
+      "indexes": [
+        {
+          "url": "https://www.meandu.com/resources",
+          "fetched": true
+        },
+        {
+          "url": "https://www.meandu.com/sitemap.xml",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "outside-window": 108,
+        "candidate": 7
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 115,
+      "published_events": 2,
+      "accepted_in_this_review": 0
+    },
+    "clover": {
+      "sources": [
+        "https://blog.clover.com/",
+        "https://blog.clover.com/feed/",
+        "https://investors.fiserv.com/news-events/news-releases"
+      ],
+      "indexes": [
+        {
+          "url": "https://blog.clover.com/",
+          "fetched": true
+        },
+        {
+          "url": "https://blog.clover.com/feed/",
+          "fetched": false
+        },
+        {
+          "url": "https://investors.fiserv.com/news-events/news-releases",
+          "fetched": false
+        }
+      ],
+      "decisions": {},
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 0,
+      "published_events": 3,
+      "accepted_in_this_review": 0
+    },
+    "ncr-voyix": {
+      "sources": [
+        "https://www.ncrvoyix.com/newsroom",
+        "https://investor.ncrvoyix.com/news-releases"
+      ],
+      "indexes": [
+        {
+          "url": "https://www.ncrvoyix.com/newsroom",
+          "fetched": true
+        },
+        {
+          "url": "https://investor.ncrvoyix.com/news-releases",
+          "fetched": false
+        },
+        {
+          "url": "https://www.ncrvoyix.com/newsroom?35fc662c_page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://www.ncrvoyix.com/newsroom?35fc662c_page=1",
+          "fetched": true
+        },
+        {
+          "url": "https://www.ncrvoyix.com/newsroom?35fc662c_page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://www.ncrvoyix.com/newsroom?35fc662c_page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://www.ncrvoyix.com/newsroom?35fc662c_page=5",
+          "fetched": true
+        },
+        {
+          "url": "https://www.ncrvoyix.com/newsroom?35fc662c_page=6",
+          "fetched": true
+        },
+        {
+          "url": "https://www.ncrvoyix.com/newsroom?35fc662c_page=7",
+          "fetched": true
+        },
+        {
+          "url": "https://www.ncrvoyix.com/newsroom?35fc662c_page=8",
+          "fetched": true
+        },
+        {
+          "url": "https://www.ncrvoyix.com/newsroom?35fc662c_page=9",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "no-publication-date": 15,
+        "candidate": 18,
+        "outside-window": 49,
+        "excluded-topic": 24
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 106,
+      "published_events": 8,
+      "accepted_in_this_review": 0
+    },
+    "spoton": {
+      "sources": [
+        "https://www.spoton.com/blog/tag/press-releases/"
+      ],
+      "indexes": [
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/2",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/3",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/4",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/5",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/6",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/7",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/8",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/9",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/10",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/11",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/12",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/13",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/14",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/15",
+          "fetched": true
+        },
+        {
+          "url": "https://www.spoton.com/blog/tag/press-releases/page/16",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "candidate": 16,
+        "outside-window": 77,
+        "no-publication-date": 1
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 94,
+      "published_events": 13,
+      "accepted_in_this_review": 0
+    },
+    "shift4": {
+      "sources": [
+        "https://releasenotes.shift4.com/",
+        "https://investors.shift4.com/news-events/press-releases"
+      ],
+      "indexes": [
+        {
+          "url": "https://releasenotes.shift4.com/",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=1",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=1",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=5",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=5",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=6",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=6",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=7",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=7",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=8",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=8",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=9",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=9",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=10",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=10",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=11",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=11",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=12",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=12",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=13",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=13",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=14",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=14",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=15",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=15",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=16",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=16",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=17",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=17",
+          "fetched": true
+        },
+        {
+          "url": "https://releasenotes.shift4.com?page=18",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=18",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=19",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=20",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=21",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=22",
+          "fetched": true
+        },
+        {
+          "url": "https://investors.shift4.com/news-events/press-releases?page=23",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "candidate": 176,
+        "excluded-topic": 64,
+        "no-publication-date": 1,
+        "conflicting-publication-and-dateline": 2,
+        "outside-window": 164
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 407,
+      "published_events": 51,
+      "accepted_in_this_review": 0
+    },
+    "olo": {
+      "sources": [
+        "https://www.olo.com/newsroom"
+      ],
+      "indexes": [
+        {
+          "url": "https://www.olo.com/newsroom",
+          "fetched": true
+        },
+        {
+          "url": "https://www.olo.com/newsroom?resources_page=1",
+          "fetched": true
+        },
+        {
+          "url": "https://www.olo.com/newsroom?resources_page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://www.olo.com/newsroom?resources_page=3",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "candidate": 25,
+        "outside-window": 27
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 52,
+      "published_events": 4,
+      "accepted_in_this_review": 0
+    },
+    "qodeup": {
+      "sources": [
+        "https://qodeup.com/",
+        "https://qodeup.com/it/",
+        "https://qodeup.com/it/blog/"
+      ],
+      "indexes": [
+        {
+          "url": "https://qodeup.com/",
+          "fetched": true
+        },
+        {
+          "url": "https://qodeup.com/it/",
+          "fetched": true
+        },
+        {
+          "url": "https://qodeup.com/it/blog/",
+          "fetched": false
+        }
+      ],
+      "decisions": {},
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 0,
+      "published_events": 1,
+      "accepted_in_this_review": 0
+    },
+    "upngo": {
+      "sources": [
+        "https://upngo.com/blog/"
+      ],
+      "indexes": [
+        {
+          "url": "https://upngo.com/blog/",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "outside-window": 5
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 5,
+      "published_events": 0,
+      "accepted_in_this_review": 0
+    },
+    "eats365": {
+      "sources": [
+        "https://www.eats365pos.com/us/blog/category/news-and-updates",
+        "https://www.eats365pos.com/sg/blog/category/news-and-updates",
+        "https://www.eats365pos.com/sitemap.xml",
+        "https://support.eats365pos.com/2026-updates",
+        "https://support.eats365pos.com/2025-updates"
+      ],
+      "indexes": [
+        {
+          "url": "https://www.eats365pos.com/us/blog/category/news-and-updates",
+          "fetched": true
+        },
+        {
+          "url": "https://www.eats365pos.com/sg/blog/category/news-and-updates",
+          "fetched": true
+        },
+        {
+          "url": "https://www.eats365pos.com/sitemap.xml",
+          "fetched": true
+        },
+        {
+          "url": "https://support.eats365pos.com/2026-updates",
+          "fetched": true
+        },
+        {
+          "url": "https://support.eats365pos.com/2025-updates",
+          "fetched": true
+        },
+        {
+          "url": "https://www.eats365pos.com/sg/blog/category/News & Updates-news-and-updates?page=1",
+          "fetched": true
+        },
+        {
+          "url": "https://www.eats365pos.com/sg?page=1",
+          "fetched": true
+        },
+        {
+          "url": "https://www.eats365pos.com/sg?page=2",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "outside-window": 11,
+        "candidate": 22,
+        "no-publication-date": 69,
+        "excluded-topic": 3
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 105,
+      "published_events": 1,
+      "accepted_in_this_review": 0
+    },
+    "qu": {
+      "sources": [
+        "https://www.qubeyond.com/resource-center"
+      ],
+      "indexes": [
+        {
+          "url": "https://www.qubeyond.com/resource-center",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=2",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=1",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=3",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=4",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=5",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=6",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=7",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=8",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=9",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=10",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=11",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=12",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=13",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=14",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=15",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=16",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=17",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=18",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=19",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=20",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=21",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=22",
+          "fetched": true
+        },
+        {
+          "url": "https://www.qubeyond.com/resource-center?ed0c8a13_page=23",
+          "fetched": true
+        }
+      ],
+      "decisions": {
+        "candidate": 49,
+        "outside-window": 151
+      },
+      "window_start": "2025-11-09",
+      "window_end": "2026-11-09",
+      "pagination_limit_reached": false,
+      "candidate_links": 200,
+      "published_events": 15,
+      "accepted_in_this_review": 0
+    }
+  },
+  "events": 296,
+  "digests": 68,
+  "restaurant_groups_unchanged": true,
+  "independent_human_review": false,
+  "exhaustive_coverage": false
+}

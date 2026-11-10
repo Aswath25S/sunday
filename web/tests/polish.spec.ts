@@ -287,3 +287,24 @@ test("mobile in-page navigation remains visible and does not scroll the page whe
   const heading=await page.locator("#venues h2").boundingBox();
   expect(heading!.y).toBeGreaterThanOrEqual(box.y+box.height);
 });
+
+test("Digest period controls keep rounded padded shapes in hover and selected states", async ({ page }) => {
+  for (const width of [375,1440]) {
+    await page.setViewportSize({width,height:950});
+    await page.goto("/digest/");
+    const week=page.getByRole("button",{name:"Week",exact:true});
+    for (const state of ["default","hover","selected"]) {
+      if(state==="hover") await week.hover();
+      if(state==="selected") await week.click();
+      const style=await week.evaluate(el=>{const s=getComputedStyle(el);return {radius:parseFloat(s.borderRadius),left:parseFloat(s.paddingLeft),right:parseFloat(s.paddingRight),height:el.getBoundingClientRect().height};});
+      expect(style.radius).toBeGreaterThan(20);
+      expect(style.left).toBeGreaterThanOrEqual(12);
+      expect(style.right).toBeGreaterThanOrEqual(12);
+      expect(style.height).toBeGreaterThanOrEqual(43);
+    }
+    await expect(week).toHaveAttribute("aria-pressed","true");
+    await expect(week).toHaveCSS("color", "rgb(255, 255, 255)");
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await page.locator("#digest-tabs").screenshot({path:`test-results/digest-period-controls-${width}.png`, animations:"disabled"});
+  }
+});
