@@ -1,3 +1,19 @@
+# Summary evidence, logos and layout verification — 10 November 2026
+
+- Production build and TypeScript passed; 53 unit tests and 25 focused browser tests passed. The final news-heading refinement was followed by a passing focused Digest browser check and production rebuild.
+- Static credential/API-route scan passed. All 13 locally bundled logo assets match their source manifest hashes; SVG files parse and contain no scripts or external image references.
+- Browser regressions verify summary-cited supporting news, keyboard disclosure activation, incremental loading/reset, removed entrant section, all company images loading and shared header/description/body edges on seven routes at 375/768/1440px.
+- Ten targeted production checks at 375/1440px passed with no page errors or overflow; all 24 full-route/viewport checks also passed. The latter recorded 136 cancelled HEAD checks separately.
+- Full polish audit at 07:19 UTC: raw 24 high / 10 medium / 51 low. See ui-review.md for assessed measurement categories and the non-reproduced 0.101 mobile About loading shift (three fresh-context follow-ups recorded zero shifts). No new confirmed high/medium defect was found in this scope; this is not independent research or exhaustive screenshot acceptance.
+- Managed UI rules match polish-agent's canonical rules, which retain 57 unique rule IDs. Learning records distinguish uncommitted observations from commit sightings. Changes remain uncommitted.
+
+# Reading simplification verification — 10 November 2026
+
+- Final production build and static credential/API-route scan passed; 53 unit tests and 24 focused browser checks passed.
+- Updated browser checks cover the renamed, initially closed announcement disclosure, keyboard opening, incremental loading, period reset, removed competitor timeline, About introduction and absence of selected-period underlines.
+- All eight targeted production page/state checks at 375/1440px passed with no overflow or page errors. Separate checks of all 12 audit routes at both widths also passed.
+- The full polish audit completed at 06:39 UTC. Raw 24 high / 9 medium / 52 low findings retain the documented dispositions in ui-review.md; no new confirmed high/medium defect was found in the requested changes. A dev-server audit attempt failed in the runner before the successful static-build rerun.
+
 # News backfill verification — 10 November 2026
 
 The news snapshot remains dated **9 November 2026**. These checks verify the software and exported data; they do not constitute independent human editorial acceptance.

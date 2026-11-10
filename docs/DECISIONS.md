@@ -1,3 +1,17 @@
+# Compact Digest citations — 10 November 2026
+
+Repeated identical publisher links distracted from the at-a-glance summary. Each point now keeps its sources behind a compact count using the shared Disclosure; expanded links use article titles, with duplicate URLs suppressed. The same treatment applies to secondary context. Period changes close the citation lists. Underlying summary/event references and collected data remain unchanged.
+
+# Summary evidence, company identity and page alignment — 10 November 2026
+
+The user clarified that Digest's detailed news supports the visible summary. Its closed disclosure now sits inside that summary panel, uses a nested heading, and lists only the event IDs cited by the visible summary points. Custom date ranges retain the complete collected-news browser. Competitors' new-entrant section is removed; underlying data/approval records and Ask views are unchanged.
+
+Official website marks/icons replace invented initials and glyphs across company cards, profiles and news. The shared CompanyLogo renderer preserves proportions, bundles files locally, and uses readable names for unknown identities. Sources and file hashes are recorded in COMPANY_LOGOS.md and the logo manifest. Shared content-width/gutter tokens align page headers, descriptions and outer body sections, including Digest and About; intentional inner panel padding and side navigation remain inside that grid. Project-agnostic hierarchy, alignment and image-handling lessons were applied to polish-agent and refreshed into the managed rules.
+
+# Reading simplification — 10 November 2026
+
+At the user's request, Digest's period controls retain selected fill, weight and `aria-pressed` without an underline. Individual announcements are now in a closed-by-default shared Disclosure titled “Company news and product updates”; opening it retains the existing incremental list controls, and a new date range resets it. The announcement timeline section is removed from Competitors. About promotes the applicant introduction to the main heading, with name and role emphasis, instead of the separate “Why I built Table Radar” title. These presentation changes do not alter the collected data or research acceptance status.
+
 # Per-company news backfill — 9 November 2026
 
 Backfill is bounded to 9 November 2025–9 November 2026. All 13 companies were checked through accessible archives, source-specific pagination, monthly updates, feeds/sitemaps and source-checked supplements. The final corpus contains 296 announcements/substantive updates; Up n’ Go has no verified dated announcement in the window. No count quota, publication dates inferred from last-modified fields, access bypass, or claim of exhaustive coverage was introduced. Automated classification remains distinct from independent human editorial review. Source gaps and before/after counts are in NEWS_COVERAGE.md and news-backfill-audit.json.

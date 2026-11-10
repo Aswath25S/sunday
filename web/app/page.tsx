@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { CompanyLogo } from "@/components/company-logo";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -186,7 +187,7 @@ export default function Home() {
             </p>
             <div className="competitor-mini-logos">
               {data.competitors.slice(0, 4).map((c) => (
-                <span key={c.id}>{c.initial}</span>
+                <CompanyLogo key={c.id} id={c.id} name={c.name} compact />
               ))}
               <small>+{data.competitors.length - 4} tracked</small>
             </div>

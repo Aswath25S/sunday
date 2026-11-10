@@ -11,6 +11,7 @@ import {
   SectionTitle,
 } from "@/components/ui";
 import { EventCard } from "@/components/competitors";
+import { CompanyLogo } from "@/components/company-logo";
 export function generateStaticParams() {
   return data.competitors.map((c) => ({ slug: c.slug }));
 }
@@ -49,12 +50,7 @@ export default async function Page({
         title={c.name}
         description={`${companyScope(c.id).description} Review the company’s collected news and any available website or hiring updates, with links to the original sources.`}
       >
-        <span
-          style={{ width: 80, height: 80, fontSize: 50 }}
-          className={"company-icon " + c.id}
-        >
-          {c.initial}
-        </span>
+        <CompanyLogo id={c.id} name={c.name} />
       </PageHeading>
       <div
         className="profile-badges"

@@ -53,9 +53,16 @@ Do not solve dense layouts by shrinking body copy below the approved scale. The 
 
 Base unit and allowed steps: **TBD**. The current CSS contains mixed raw spacing values and has no approved global spacing token scale. The audit's 4px base and [1, 2] exceptions are the agent's initial measurement defaults, not a claim of compliance.
 
-Observed values to preserve until reviewed:
+Shared page-width tokens:
 
-- Content container max-width 1280px; horizontal padding 48px desktop, 32px below 1150px, 22px below 650px. Navigation has its own 1450px maximum.
+- `--content-width: 1280px` sets the common outer content container.
+- `--page-gutter` is 48px desktop, 32px through 1150px and 22px through 650px.
+- Page headings, descriptions and body sections share those edges. Side navigation and deliberate panel insets stay inside the common grid. Digest and About have no independent outer width caps.
+- `--reading-panel-padding` is 28px desktop and 20px mobile for the Digest summary and About panel.
+
+Other observed values to preserve until reviewed:
+
+- Navigation retains its separate 1450px maximum; it does not redefine the page-content width.
 - Section padding 82px top/bottom desktop and 46px mobile.
 - Card padding varies by component, commonly 25px, 30px or 35px.
 - Table cells use 15px vertical / 14px horizontal padding, with 22px at the leading edge.
@@ -134,4 +141,18 @@ At the horizontal-TOC breakpoint (1150px and below), the shared section bar stay
 
 ## Digest period controls — 9 November 2026
 
-Shared period buttons use the pill radius, control-height and control-type tokens with horizontal padding in default, hover, selected and focus states. Selected controls also have stronger text and an underline; mobile controls wrap if necessary without losing their padding.
+Shared period buttons use the pill radius, control-height and control-type tokens with horizontal padding in default, hover, selected and focus states. Selected controls have stronger text and contrasting fill, with `aria-pressed`; mobile controls wrap if necessary without losing their padding. The user removed selected-text underlines on 10 November.
+
+## Reading simplification — 10 November 2026
+
+Digest's detailed news lives in a closed-by-default shared Disclosure titled “Company news and product updates”. Its five-item initial batch and expansion controls remain available after opening; changing the period resets the disclosure and batch. Competitors no longer includes the announcement timeline section. About promotes the applicant introduction to its main heading, preserving the accented name and role. The shared PageHeading introduction variant uses `--text-introduction: 1.5625rem` (25px, the existing compact heading size), 1.5 line-height and regular text with strong emphasis.
+
+## Summary relationships and company identity — 10 November 2026
+
+Saved Digest summaries contain an embedded “News used in this summary” Disclosure, using an h3 beneath the summary h2 and listing only the events cited by the visible summary points. Custom ranges retain the general collected-news browser. Summary evidence stays inside its parent panel rather than appearing as an unrelated peer section. The shared PageHeading grid places descriptions across the full content width and keeps actions below descriptions on mobile. Competitors' new-entrant section is retired by explicit request.
+
+Company identification uses original official website marks/icons through one CompanyLogo component. Brand assets retain their original colours as content, rather than adopting decorative theme colours. `--brand-width: 104px`, `--brand-height: 56px`, `--brand-mark-size: 40px` and `--brand-compact-size: 35px` reserve consistent slots and preserve image proportions. Asset sources and hashes are recorded in COMPANY_LOGOS.md and the shared logo manifest.
+
+## Compact source citations — 10 November 2026
+
+Digest summary/context citations use the shared Disclosure compact variant: borderless, no panel padding, compact text scale, existing minimum target and chevron/motion/focus behavior. One closed “View N sources” control replaces repeated publisher labels; expansion reveals distinct article titles. Duplicate URLs count once, and changing period resets citation disclosure state. Heading levels follow their parent summary/context hierarchy.

@@ -122,7 +122,7 @@ test("row hover, whole-row links, route cross-fade, and About contacts work", as
   await expect(page.getByRole("heading", { name: "Why this score?", exact: true })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { transitionCount: number }).transitionCount)).toBe(1);
   await page.getByRole("link", { name: "About this project", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Why I built Table Radar");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("I’m Aswath Suresh.");
   await expect(page.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/aswathsuresh25/");
   await expect(page.getByRole("link", { name: /aswathsureshjhu@gmail.com/ })).toHaveAttribute("href", "mailto:aswathsureshjhu@gmail.com");
 });
@@ -246,10 +246,31 @@ test("Digest starts concise and reveals additional context and sources on demand
   await page.goto("/digest/");
   const more=page.getByRole("button",{name:"More context and coverage",exact:true});
   await expect(more).toHaveAttribute("aria-expanded","false");
-  expect(await page.locator(".event-card").count()).toBeLessThanOrEqual(5);
+  const summary=page.locator(".digest-at-a-glance");
+  const news=summary.getByRole("button",{name:"News used in this summary",exact:true});
+  await expect(news).toHaveAttribute("aria-expanded","false");
+  await expect(page.locator(".event-card").first()).not.toBeVisible();
+  const citations=summary.locator(".digest-citations").first();
+  const sources=citations.getByRole("button");
+  await expect(sources).toHaveText(/^View \d+ sources?$/);
+  await expect(sources).toHaveAttribute("aria-expanded","false");
+  await expect(citations.locator("a").first()).not.toBeVisible();
+  await sources.focus();
+  await sources.press("Enter");
+  await expect(citations.getByRole("link").first()).toBeVisible();
+  await expect(citations.getByRole("link").first()).not.toContainText("official source");
+  expect(await citations.getByRole("link").count()).toBe(Number((await sources.textContent())?.match(/\d+/)?.[0]));
   await page.getByRole("combobox",{name:"Digest period"}).click();
   await page.getByRole("option").nth(1).click();
+  await expect(news).toHaveAttribute("aria-expanded","false");
+  await expect(sources).toHaveAttribute("aria-expanded","false");
+  await news.focus();
+  await news.press("Enter");
+  await expect(news).toHaveAttribute("aria-expanded","true");
   await expect(page.locator(".event-card")).toHaveCount(5);
+  await expect(page.locator(".event-card").first()).toBeVisible();
+  const citedUrls=await summary.locator("ol .signal-sources a").evaluateAll(links=>links.map(link=>link.getAttribute("href")));
+  for (const link of await summary.locator(".event-card a.source-link").all()) expect(citedUrls).toContain(await link.getAttribute("href"));
   const countText = await page.getByRole("status").textContent();
   const total = Number(countText?.match(/of (\d+)/)?.[1]);
   await page.getByRole("button",{name:/Show \d+ more announcements/}).click();
@@ -258,15 +279,43 @@ test("Digest starts concise and reveals additional context and sources on demand
   await expect(more).toHaveAttribute("aria-expanded","true");
   await expect(page.getByRole("heading",{name:"Companies without a collected announcement",exact:true})).toBeVisible();
   await expect(page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Brief",exact:true})).toHaveCount(0);
+  await page.getByRole("button",{name:"Week",exact:true}).click();
+  await expect(news).toHaveAttribute("aria-expanded","false");
+  await expect(page.locator(".event-card").first()).not.toBeVisible();
 });
 
 test("company scope labels distinguish commerce platforms and order-and-pay products", async ({ page }) => {
   await page.goto("/competitors/");
   await expect(page.getByRole("heading",{level:1})).toHaveText("Restaurant technology landscape");
+  await expect(page.getByRole("heading",{name:"Collected competitor announcements",exact:true})).toHaveCount(0);
+  await expect(page.locator(".timeline")).toHaveCount(0);
+  await expect(page.getByText("NEW-ENTRANT RADAR",{exact:true})).toHaveCount(0);
+  await expect(page.getByRole("heading",{name:"New companies to watch",exact:true})).toHaveCount(0);
+  const logos=page.locator(".competitor-card .company-logo img");
+  await expect(logos).toHaveCount(13);
+  await expect.poll(()=>logos.evaluateAll(images=>images.every(image=>(image as HTMLImageElement).complete&&(image as HTMLImageElement).naturalWidth>0))).toBe(true);
+  await expect(page.getByRole("img",{name:"Square logo",exact:true})).toHaveAttribute("src","/brands/square.svg");
   await expect(page.locator(".competitor-card").filter({hasText:"Square"})).toContainText("retail");
   await page.getByRole("combobox",{name:"Competitor category"}).click();
   await page.getByRole("option",{name:"Order-and-pay products",exact:true}).click();
   await expect(page.locator(".competitor-card")).toHaveCount(3);
+});
+
+test("page headings and bodies share outer content edges across widths", async ({ page }) => {
+  for (const width of [375,768,1440]) {
+    await page.setViewportSize({width,height:950});
+    for (const [route,body] of [["/digest/",".digest-reading"],["/about/",".about-card"],["/competitors/",".directory-grid"],["/prospects/",".prospect-explainer"],["/method/",".article-layout"],["/findings/",".article-layout"],["/ask/",".ask-layout"]]) {
+      await page.goto(route);
+      const header=await page.locator(".page-heading").boundingBox();
+      const content=await page.locator(body).boundingBox();
+      const description=await page.locator(".page-heading > p").boundingBox();
+      expect(Math.abs(header!.x-content!.x),route).toBeLessThanOrEqual(1);
+      expect(Math.abs(header!.width-content!.width),route).toBeLessThanOrEqual(1);
+      expect(Math.abs(description!.x-content!.x),route).toBeLessThanOrEqual(1);
+      expect(Math.abs(description!.width-content!.width),route).toBeLessThanOrEqual(1);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route).toBe(true);
+    }
+  }
 });
 
 test("mobile in-page navigation remains visible and does not scroll the page when its active link changes", async ({ page }) => {
@@ -303,6 +352,7 @@ test("Digest period controls keep rounded padded shapes in hover and selected st
       expect(style.height).toBeGreaterThanOrEqual(43);
     }
     await expect(week).toHaveAttribute("aria-pressed","true");
+    await expect(week).toHaveCSS("text-decoration-line", "none");
     await expect(week).toHaveCSS("color", "rgb(255, 255, 255)");
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.locator("#digest-tabs").screenshot({path:`test-results/digest-period-controls-${width}.png`, animations:"disabled"});

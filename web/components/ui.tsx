@@ -64,25 +64,23 @@ export function PageHeading({
   title,
   description,
   children,
+  variant = "default",
 }: {
   eyebrow: string;
-  title: string;
-  description: React.ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
   children?: React.ReactNode;
+  variant?: "default" | "introduction";
 }) {
   return (
-    <section className="page-heading">
+    <section className={`page-heading${variant === "introduction" ? " page-heading-introduction" : ""}${children ? " page-heading-has-actions" : ""}`}>
       <div className="eyebrow">
         <span className="pink-dot" />
         {eyebrow}
       </div>
-      <div className="page-heading-row">
-        <div>
-          <h1>{title}</h1>
-          <p>{description}</p>
-        </div>
-        {children}
-      </div>
+      <h1>{title}</h1>
+      {description && <p>{description}</p>}
+      {children && <div className="page-heading-actions">{children}</div>}
     </section>
   );
 }

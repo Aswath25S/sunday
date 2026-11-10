@@ -1,0 +1,106 @@
+{
+  "square": {
+    "file": "square.svg",
+    "page": "https://squareup.com",
+    "asset": "Official header inline SVG (LogoJewel)",
+    "checked_on": "2026-11-10",
+    "sha256": "4d3ea874b7ad5fa3b2aca582dc917c5b3d94f7abc430416aec5584b2136d22e3",
+    "kind": "icon"
+  },
+  "lightspeed": {
+    "file": "lightspeed.svg",
+    "page": "https://www.lightspeedhq.com",
+    "asset": "https://www.lightspeedhq.com/favicon.svg?v=5",
+    "checked_on": "2026-11-10",
+    "sha256": "406d1fe0c3b59a535d36a825159c9086e6da3deab3bccfb35af5bb7fbec130a0",
+    "kind": "icon"
+  },
+  "olo": {
+    "file": "olo.png",
+    "page": "https://www.olo.com",
+    "asset": "https://www.olo.com/hubfs/2024-Website/assets/logos/favicon-Olo.png",
+    "checked_on": "2026-11-10",
+    "sha256": "07fdc7f348423e0c0a8f1479bebed88fe56ddfe00c40d4f43a048fed33648fcc",
+    "kind": "icon"
+  },
+  "spoton": {
+    "file": "spoton.png",
+    "page": "https://www.spoton.com",
+    "asset": "https://www.spoton.com/favicon.png",
+    "checked_on": "2026-11-10",
+    "sha256": "5a8c3cfde14edb5b25c87ce6d247c8f1ac41341ad0216d0d91220bdd7a9c0915",
+    "kind": "icon"
+  },
+  "clover": {
+    "file": "clover.png",
+    "page": "https://www.clover.com",
+    "asset": "https://cloverstatic.com/content/icons/web/favicons/android-chrome-192x192.png",
+    "checked_on": "2026-11-10",
+    "sha256": "b510dafcb039e117677f72e397a322691e54afb260a024b72faef25baf6390b3",
+    "kind": "icon"
+  },
+  "qodeup": {
+    "file": "qodeup.svg",
+    "page": "https://qodeup.com",
+    "asset": "https://qodeup.com/icon.svg?66d5b1fff31671ab",
+    "checked_on": "2026-11-10",
+    "sha256": "a3034155a3a39a7d6f15897e4778d68ef154bff7456f08631d9c5a87eff29285",
+    "kind": "icon"
+  },
+  "eats365": {
+    "file": "eats365.ico",
+    "page": "https://www.eats365pos.com",
+    "asset": "https://www.eats365pos.com/themes/eats365/favicon.png",
+    "checked_on": "2026-11-10",
+    "sha256": "3a467cb8a6dfffaca4ac647662e634d3dda08f50a704e18e865b8c4e60e2400c",
+    "kind": "icon"
+  },
+  "meandu": {
+    "file": "meandu.svg",
+    "page": "https://www.meandu.com",
+    "asset": "Official inline header logo (.navbar_logo svg)",
+    "checked_on": "2026-11-10",
+    "sha256": "095ce410893f473eb8e05e3134d0e3965d20f11fe367fa18a656f18de1f641cf",
+    "kind": "wordmark"
+  },
+  "upngo": {
+    "file": "upngo.svg",
+    "page": "https://www.upngo.com",
+    "asset": "Official inline header logo (#nav__logo svg)",
+    "checked_on": "2026-11-10",
+    "sha256": "25cd44908cf29a47081225c24aaa16ab1d9229a5217e94f6b23bebf1d771d502",
+    "kind": "wordmark"
+  },
+  "qu": {
+    "file": "qu.svg",
+    "page": "https://www.qubeyond.com",
+    "asset": "Official inline header logo (.nav-logo svg)",
+    "checked_on": "2026-11-10",
+    "sha256": "2250292ee6f7004fe334985adc0fb5ae487d76c2624970a182b1b463a2062ade",
+    "kind": "wordmark"
+  },
+  "toast": {
+    "file": "toast.png",
+    "page": "https://updates.toasttab.com/",
+    "asset": "https://ik.imagekit.io/launchnotes/production/tr:w-152,h-152/6si2qvnsksysag1txgiv6lpjlrkx",
+    "checked_on": "2026-11-10",
+    "sha256": "5cf5ae41e1a6baf18e3d1394643aafd6d8592fbaf3ecdd490f5b7c99a5dad66d",
+    "kind": "icon"
+  },
+  "shift4": {
+    "file": "shift4.svg",
+    "page": "https://investors.shift4.com/",
+    "asset": "https://d1io3yog0oux5.cloudfront.net/_28959b6d05aed8f009b533bd30f7116c/shift4/files/theme/images/logo.svg",
+    "checked_on": "2026-11-10",
+    "sha256": "c9cbc55fb0d2dd6995155bb50f214de30990668196373cac6f2c1851e87ab9cc",
+    "kind": "wordmark"
+  },
+  "ncr-voyix": {
+    "file": "ncr-voyix.png",
+    "page": "https://www.ncrvoyix.com/",
+    "asset": "https://cdn.prod.website-files.com/69b1521dd603978b0f3d3f42/69c1acd5e6395f1c0daacf42_ncr-voyix-web-icon-256px-purple.png",
+    "checked_on": "2026-11-10",
+    "sha256": "b5256e117141bf47cc0ffce18daa7ff6983297035d2d1b57795763cdf5a08891",
+    "kind": "icon"
+  }
+}

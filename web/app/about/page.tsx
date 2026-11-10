@@ -1,15 +1,15 @@
-import Link from "next/link";
 import { ArrowUpRight, Github, Linkedin, Mail, Globe } from "lucide-react";
 import { PageHeading, Button } from "@/components/ui";
 const role = "https://careers.sundayapp.com/jobs/8430086-founder-s-associate-data-ai-full-time-or-vie-for-eligible-candidates";
 export const metadata = {
-  title: "Why I built Table Radar — Aswath Suresh",
+  title: "About Table Radar — Aswath Suresh",
   description: "A project by Aswath Suresh for his application to sunday’s Founder’s Associate, Data & AI role: turning public restaurant and competitor data into a useful working product.",
 };
 export default function Page() {
   return <div className="container page-body">
-    <PageHeading eyebrow="ABOUT THIS PROJECT" title="Why I built Table Radar"
-      description={<>I’m <strong className="about-highlight">Aswath Suresh</strong>. I built this project as part of my application for the <strong className="about-highlight">Founder’s Associate, Data &amp; AI</strong> role at sunday, to show how I approach a business question and turn data into a working product.</>} />
+    <PageHeading eyebrow="ABOUT THIS PROJECT" variant="introduction"
+      title={<>I’m <strong className="about-highlight">Aswath Suresh</strong>. I built Table Radar as part of my application for the <strong className="about-highlight">Founder’s Associate, Data &amp; AI</strong> role at sunday.</>}
+      description="This project shows how I approach a business question and turn public data into a working product." />
     <article className="about-card">
       <h2>Start with a useful business question</h2>
       <p>Which restaurant groups should sunday research for its next sales conversations, and what are competitors announcing?</p>

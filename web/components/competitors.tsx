@@ -1,20 +1,23 @@
 "use client";
 import { Select } from "./select";
 import { companyScope, scopeLabels } from "@/lib/competitor-scope";
+import { CompanyLogo } from "./company-logo";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { data, Event, label, dateLabel } from "@/lib/data";
-import { PageHeading, SectionTitle, Pill, SourceLink, Empty } from "./ui";
-export function EventCard({ event }: { event: Event }) {
+import { PageHeading, Pill, SourceLink, Empty } from "./ui";
+export function EventCard({ event, headingLevel = 3 }: { event: Event; headingLevel?: 3 | 4 }) {
   const c = data.competitors.find((c) => c.id === event.competitor_id);
+  const Heading = headingLevel === 4 ? "h4" : "h3";
   return (
     <article className="event-card">
       <Link
         href={"/competitors/" + c?.slug + "/"}
-        className={"company-icon " + c?.id}
+        className="company-logo-link"
+        aria-label={`View ${c?.name || event.competitor_id} profile`}
       >
-        {c?.initial || "·"}
+        <CompanyLogo id={event.competitor_id} name={c?.name || event.competitor_id} compact />
       </Link>
       <div>
         <div className="event-meta">
@@ -22,7 +25,7 @@ export function EventCard({ event }: { event: Event }) {
           <span>{dateLabel(event.event_date)}</span>
           <Pill>{label(event.event_type)}</Pill>
         </div>
-        <h3>{event.title}</h3>
+        <Heading>{event.title}</Heading>
         <p>{event.summary || "Summary not yet reviewed."}</p>
         <SourceLink url={event.url}>{event.publisher}</SourceLink>
       </div>
@@ -31,46 +34,6 @@ export function EventCard({ event }: { event: Event }) {
         <span className="sr-only">Importance {event.importance} of 5</span>
       </span>
     </article>
-  );
-}
-export function Timeline() {
-  const start = new Date(data.as_of + "T12:00:00");
-  const months = Array.from({ length: 12 }, (_, i) => {
-    const d = new Date(start.getFullYear(), start.getMonth() - 11 + i, 1);
-    return {
-      key: d.toISOString().slice(0, 7),
-      label: d.toLocaleDateString("en-US", { month: "short" }),
-    };
-  });
-  return (
-    <div className="timeline">
-      <div className="timeline-head">
-        <span>COMPETITOR</span>
-        {months.map((m) => (
-          <span key={m.key} style={{ textAlign: "center" }}>
-            {m.label.toUpperCase()}
-          </span>
-        ))}
-      </div>
-      {data.competitors
-        .filter((c) => data.events.some((e) => e.competitor_id === c.id))
-        .map((c) => (
-          <div className="timeline-row" key={c.id}>
-            <Link href={"/competitors/" + c.slug + "/"}>{c.name}</Link>
-            {months.map((m) => {
-              const events = data.events.filter(
-                (e) =>
-                  e.competitor_id === c.id && e.event_date.startsWith(m.key),
-              );
-              return (
-                <span key={m.key} title={events.map((e) => e.title).join("\n")}>
-                  {events.length > 0 && <span className="timeline-dot" />}
-                </span>
-              );
-            })}
-          </div>
-        ))}
-    </div>
   );
 }
 export default function Competitors() {
@@ -132,7 +95,7 @@ export default function Competitors() {
             href={"/competitors/" + c.slug + "/"}
           >
             <div className="competitor-card-top">
-              <span className={"company-icon " + c.id}>{c.initial}</span>
+              <CompanyLogo id={c.id} name={c.name} />
               <ArrowUpRight size={17} />
             </div>
             <h3>{c.name}</h3>
@@ -149,38 +112,6 @@ export default function Competitors() {
       {!filtered.length && (
         <Empty title="No companies match">
           Try a different category or market.
-        </Empty>
-      )}
-      <section className="section">
-        <SectionTitle
-          eyebrow="THE LAST 12 MONTHS"
-          title="Collected competitor announcements"
-          description={
-            data._mock
-              ? "Illustrative events show how the timeline works. They are not reported news."
-              : "Each dot marks a collected announcement for that company and month. Click a company name to open its profile. Coverage varies by source."
-          }
-        />
-        <Timeline />
-      </section>
-      <SectionTitle
-        eyebrow="NEW-ENTRANT RADAR"
-        title="New companies to watch"
-        description="Additional restaurant-technology companies appear here after a person reviews and approves their relevance."
-      />
-      {data.entrants.length ? (
-        <div className="directory-grid">
-          {data.entrants.map((e) => (
-            <a className="competitor-card" href={e.website} key={e.id}>
-              <h3>{e.name}</h3>
-              <p>{e.what_they_do}</p>
-            </a>
-          ))}
-        </div>
-      ) : (
-        <Empty title="No approved entrants in this snapshot">
-          The pipeline keeps candidates private until their evidence and market
-          relevance have been reviewed.
         </Empty>
       )}
     </div>

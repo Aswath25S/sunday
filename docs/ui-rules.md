@@ -34,7 +34,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ## Components and consistency
 
-- **B-08** Buttons come in a small fixed set of variants (primary, secondary, ghost, icon) with identical height, radius and padding per size. *Check: audit:button-variants*
+- **B-08** Buttons come in a small fixed set of variants (primary, secondary, ghost, icon) with identical height, radius and padding per size; preserve that geometry through default, hover, selected, focus and disabled states. *Check: audit:button-variants + visual*
 - **B-09** Corner radii come from the contract's radius tokens; nested elements use a smaller radius than their container. *Check: audit:radii*
 
 ## Tables and data
@@ -45,7 +45,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ## Forms and dropdowns
 
-- **B-13** Dropdowns use the shared Select/Menu component, never the native `<select>`. The menu opens below its trigger (flipping only when there's no room) at the trigger's width, radius and type, closes on outside click and Escape, supports arrows/Home/End/Enter, marks the selected option with a check icon, and animates in and out. *Check: audit:native-select + visual (popover screenshots)*
+- **B-13** Use the shared Select/Menu to choose an option and the shared Disclosure/Collapse (R-01) to reveal content; do not use an option picker for an expandable content section. Select/Menu opens below its trigger (flipping only when there's no room) at the trigger's width, radius and type, closes on outside click and Escape, supports arrows/Home/End/Enter, marks the selected option with a check icon, and animates in and out; never use native `<select>`. *Check: audit:native-select + visual (popover screenshots)*
 - **B-14** All text inputs, selects and comboboxes share one height, radius and border per size. *Check: audit:input-variants*
 
 ## Icons
@@ -54,7 +54,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 
 ## Interaction states
 
-- **B-16** Every interactive element has a visible hover state (pointer devices) and a visible keyboard focus state. Focus rings follow the control’s shape, including focus restored after a dialog closes. *Check: audit:hover, audit:focus*
+- **B-16** Every interactive element has a visible hover state (pointer devices) and a visible keyboard focus state. Focus rings follow the control’s shape, including disclosure triggers and focus restored after a dialog closes. *Check: audit:hover, audit:focus*
 - **B-17** Disabled, loading, empty and error states exist for every component that can be in them, and look the same across pages. *Check: visual*
 - **B-18** Touch targets are at least the contract's minimum size on mobile. *Check: audit:tap-targets*
 
@@ -73,7 +73,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 ## Accessibility
 
 - **B-25** Text meets WCAG AA contrast against its background (4.5:1 body, 3:1 large text). *Check: audit:contrast*
-- **B-26** Images have alt text (empty `alt=""` for decorative ones). *Check: audit:img-alt*
+- **B-26** Images have appropriate alt text (empty `alt=""` for decorative ones), preserve their proportions within consistent reserved slots, and provide a readable fallback when informative assets are unavailable. *Check: audit:img-alt + visual*
 
 ## Learned rules
 
@@ -83,7 +83,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 ### Layout and spacing
 
 - **R-09** Grid tracks use `minmax(0, …)` and flex children that hold text set a zero min-width, so long content wraps or truncates instead of widening the layout. *Check: visual*
-- **R-10** Every page shares one container width and one page-header block (spacing, h1 style, max measure, first-section offset). *Check: visual*
+- **R-10** Every page uses shared content-width and responsive-gutter tokens to align its header, description and body sections. Keep deliberate reading measures, side navigation and panel insets inside that common grid; use shared page-header variants for hierarchy and first-section spacing. *Check: visual*
 
 ### Typography
 
@@ -111,7 +111,7 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 ### Interaction states
 
 - **R-17** Tooltips open on focus as well as hover, close on Escape and are tied to their trigger with `aria-describedby`; anything shown on hover is also reachable by tap. Rich details go in a stable panel, never a cursor-chasing tooltip. *Check: visual*
-- **R-18** Selected state is distinct from hover and shown by more than colour (indicator, outline or check). *Check: visual*
+- **R-18** Use the theme contract’s selected treatment and expose selection semantically. Distinguish selection from hover with a non-colour cue such as weight, indicator, border or check; avoid stacking redundant decorations. *Check: visual*
 - **R-20** Arriving on a `#link` lands exactly on its target, with no smooth-scroll animation, after fonts and async content settle. *Check: visual*
 
 ### Motion
@@ -134,5 +134,5 @@ Colours, fonts, radii, shadows and motion *values* belong to each project's
 ### Explanations and large result sets
 
 - **P-5** Descriptive sections explain what the product does in plain language; action labels tell the user what to do. Describe supported capabilities and recorded facts accurately without implying unsupported inputs or data access; never present raw widget/asset URLs as prose or rephrase fragments as attributed quotations. Detail introductions reflect the entity’s recorded attributes, not only a substituted name; category labels describe the actual scope without implying unverified relationships. *Check: visual*
-- **R-25** First-time views lead with a concise summary and make secondary context optional. Long result lists render a bounded initial batch with a visible shown/total count and labelled incremental/full-list actions; filtering applies to the whole dataset and resets the visible batch. Preserve ordering and row actions across batches, and restore the expanded batch and reading position when returning from a detail page. *Check: visual*
+- **R-25** First-time views lead with a concise summary and make secondary context optional through clearly labelled shared disclosures where appropriate; keep the primary action and essential status visible. Keep supporting detail visibly tied to the summary or section it explains, with correctly nested headings. Long result lists render a bounded initial batch with a visible shown/total count and labelled incremental/full-list actions; filtering applies to the whole dataset and resets the visible batch. Reset result-specific expansion when its filter or date context changes, while preserving ordering and row actions across batches; restore the expanded batch and reading position when returning from a detail page. *Check: visual*
 - **R-26** Before a ranked result list, explain its input sources, inclusion/exclusion criteria, ordering, and what the result means; keep the explanation readable and link to deeper methodology. Weighted scores show recorded factors, weights and point contributions leading to the stored total, with defaults and unknowns distinguished from observed facts. *Check: visual*
